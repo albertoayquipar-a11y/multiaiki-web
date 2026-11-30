@@ -8,16 +8,21 @@
      · todo lo que se toca mide 48 px de alto como mínimo
    =========================================================== */
 
+/* Los tres colores salen del logo, muestreados pixel por pixel:
+   MULTI #283030 · AIKI #b85038 · fondo #fffff8.
+   El ladrillo del logo se usa tal cual en toda la web: medido, con letras
+   blancas encima da 4.95:1 de contraste, o sea que se lee bien. */
 :root {
   --fondo:        #ffffff;
   --superficie:   #ffffff;
-  --suave:        #f5f5f5;
-  --fuerte:       #111111;
-  --tinta:        #111111;
-  --tinta-suave:  #55595e;
-  --borde:        #e2e2e2;
-  --acento:       #9c0000;
-  --acento-claro: #f7eaea;
+  --suave:        #f6f5f2;
+  --fuerte:       #283030;
+  --tinta:        #283030;
+  --tinta-suave:  #5c6462;
+  --borde:        #e1e0db;
+  --marca-rojo:   #b85038;
+  --acento:       #b85038;
+  --acento-claro: #f6eae5;
 
   --titulo: "Archivo", "Arial Narrow", Arial, sans-serif;
   --texto:  "Inter", -apple-system, "Segoe UI", Roboto, system-ui, sans-serif;
@@ -30,15 +35,16 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --fondo:        #0e0e0e;
-    --superficie:   #161616;
-    --suave:        #141414;
-    --fuerte:       #000000;
-    --tinta:        #f2f2f2;
-    --tinta-suave:  #a6a6a6;
-    --borde:        #2b2b2b;
-    --acento:       #e0453a;   /* el #9c0000 no se lee sobre negro */
-    --acento-claro: #241414;
+    --fondo:        #101313;
+    --superficie:   #191d1d;
+    --suave:        #161a1a;
+    --fuerte:       #0a0c0c;
+    --tinta:        #f1f0ec;
+    --tinta-suave:  #a3a8a6;
+    --borde:        #2c3130;
+    --marca-rojo:   #d9714f;
+    --acento:       #d9714f;   /* el ladrillo del logo no se lee sobre negro */
+    --acento-claro: #241915;
   }
 }
 
@@ -119,11 +125,13 @@ img { max-width: 100%; }
 .barra-fila { display: flex; align-items: center; gap: 20px; min-height: 76px; }
 
 .marca { text-decoration: none; margin-right: 4px; flex: 0 0 auto; }
+/* Gorditas y bien juntas, como el logo */
 .marca-nombre {
-  font-family: var(--titulo); font-weight: 700; font-size: 27px;
-  letter-spacing: -0.03em; color: var(--tinta);
+  font-family: var(--titulo); font-weight: 900; font-size: 30px;
+  letter-spacing: -0.035em; color: var(--tinta); line-height: 1;
+  font-stretch: 95%;
 }
-.marca-nombre em { color: var(--acento); font-style: normal; }
+.marca-nombre em { color: var(--marca-rojo); font-style: normal; }
 
 .menu { display: flex; align-items: center; gap: 26px; margin-left: auto; }
 .menu > a { text-decoration: none; font-size: 16px; font-weight: 500; color: var(--tinta-suave); }
@@ -182,12 +190,12 @@ img { max-width: 100%; }
 .boton:active { transform: translateY(1px); }
 .boton-grande { min-height: 56px; padding: 15px 28px; font-size: 17px; }
 .boton-rojo { background: var(--acento); color: #fff; }
-.boton-rojo:hover { background: #7e0000; }
+.boton-rojo:hover { background: #94402c; }
 .boton-linea { border-color: var(--tinta); color: var(--tinta); background: transparent; }
 .boton-linea:hover { background: var(--tinta); color: var(--fondo); }
 .botones { display: flex; flex-wrap: wrap; gap: 12px; margin: 26px 0 0; }
 
-@media (prefers-color-scheme: dark) { .boton-rojo:hover { background: #ff6a5e; color: #111; } }
+@media (prefers-color-scheme: dark) { .boton-rojo:hover { background: #ef8468; color: #101313; } }
 
 /* ===========================================================
    Fotos (y el hueco cuando falta)
@@ -326,8 +334,8 @@ img { max-width: 100%; }
 .pie { background: var(--fuerte); color: #adadad; padding: 34px 0; font-size: 15px; border-top: 1px solid #2a2a2a; }
 .pie-fila { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
 .pie p { margin: 0; max-width: none; }
-.pie strong { color: #fff; font-family: var(--titulo); font-size: 18px; }
-.pie strong em { color: var(--acento); font-style: normal; }
+.pie strong { color: #fff; font-family: var(--titulo); font-weight: 900; font-size: 20px; letter-spacing: -0.035em; }
+.pie strong em { color: var(--marca-rojo); font-style: normal; }
 .pie a { color: #adadad; }
 
 /* ===========================================================

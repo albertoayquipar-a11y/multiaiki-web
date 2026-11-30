@@ -9,39 +9,43 @@ No una startup, no una tienda online genérica. El cliente (tapicero, taller,
 mueblero) decide por tres cosas: **qué material hay, a qué precio y si lo cortan
 hoy**. Todo el diseño empuja a eso y al WhatsApp.
 
-## Color — los corporativos: rojo, negro y blanco
+## Color — los corporativos, sacados del logo
 
-El rojo no se eligió a gusto: es el **#9c0000** del propio logo
-(`src/logo.png` del POS), sacado pixel por pixel. Negro y blanco completan.
+Los tres salen del logo de MULTIAIKI, muestreados pixel por pixel:
+**MULTI #283030**, **AIKI #b85038**, fondo #fffff8. El "negro" del logo no es
+negro puro: tiene un punto de verde. El "rojo" es un ladrillo terracota.
+Se usan tal cual.
 
 | Rol | Claro | Oscuro |
 |---|---|---|
-| Fondo | `#ffffff` | `#0e0e0e` |
-| Superficie / tarjeta | `#ffffff` | `#161616` |
-| Sección alterna | `#f5f5f5` | `#141414` |
-| Franja fuerte | `#111111` | `#000000` |
-| Tinta | `#111111` | `#f2f2f2` |
-| Tinta suave | `#5e5e5e` | `#a6a6a6` |
-| Borde | `#e2e2e2` | `#2b2b2b` |
-| Acento | `#9c0000` | `#e0453a` |
+| Fondo | `#ffffff` | `#101313` |
+| Superficie / tarjeta | `#ffffff` | `#191d1d` |
+| Sección alterna | `#f6f5f2` | `#161a1a` |
+| Franja fuerte | `#283030` | `#0a0c0c` |
+| Tinta | `#283030` | `#f1f0ec` |
+| Tinta suave | `#5c6462` | `#a3a8a6` |
+| Borde | `#e1e0db` | `#2c3130` |
+| Acento (ladrillo) | `#b85038` | `#d9714f` |
 
-El `#9c0000` sobre negro no se lee: queda por debajo del contraste mínimo. Por
-eso en modo oscuro el acento se aclara a `#e0453a`. Es el mismo rojo, no otro
-color.
+Contrastes medidos: texto sobre fondo 13.5:1, blanco sobre el ladrillo 4.95:1,
+gris suave 6.1:1. En modo oscuro el ladrillo se aclara a #d9714f (5.7:1), porque
+el del logo sobre negro no se lee.
 
-Reparto 60-30-10: 60 blanco, 30 negro y fotos, 10 rojo. El rojo se usa en el
-botón principal, en las etiquetas chicas, en el "Multi" de la marca y en nada
-más. Un rojo que está en todos lados deja de llamar la atención.
+Reparto 60-30-10: 60 blanco, 30 el oscuro del logo y fotos, 10 ladrillo. El
+acento va en el botón principal, las etiquetas chicas y el AIKI de la marca.
+Nada más: un color que está en todos lados deja de llamar la atención.
 
-**El botón de WhatsApp va rojo, no verde.** La paleta corporativa manda; el
+**El botón de WhatsApp va en el ladrillo, no en verde.** La paleta manda; el
 icono y la palabra ya dicen de qué se trata.
 
 ## Tipografía
 
 - Títulos: **Archivo** 700 — grotesca ancha y firme, de la misma familia visual
   que el logo.
+- La marca va en **Archivo 900** con `letter-spacing: -0.035em`: gorditas y bien
+  juntas, como en el logo. Ese peso es solo para la marca.
 - Texto: **Inter** 400/500/600.
-- La marca se escribe `MULTI` en negro y `AIKI` en rojo, sin itálica.
+- Se escribe `MULTI` en #283030 y `AIKI` en #b85038, sin itálica.
 - Escala: 13 / 15 / 17 / 20 / 26 / 34 / 48 px. Línea de texto máx. 62 caracteres.
 - Títulos con `letter-spacing: -0.02em`. Nada de MAYÚSCULAS salvo etiquetas
   pequeñas con `letter-spacing: .14em`.
