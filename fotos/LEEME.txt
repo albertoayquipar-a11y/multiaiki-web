@@ -1,28 +1,33 @@
-FOTOS DE LA WEB
-===============
+FOTOS DE LA WEB — MULTIAIKI
+===========================
 
-Suelta aquí las fotos con ESTOS nombres exactos y la web las toma sola:
+Mientras falte una foto, en su lugar sale un cuadro rayado que dice qué archivo
+falta. Es a propósito: nunca se pone una foto de banco de imágenes, se nota y
+resta. Suelta aquí las fotos con ESTOS nombres y la web las toma sola.
 
-  portada.jpg      el estante lleno o los rollos parados (lo primero que se ve)
-  cuerinas.jpg     cuerinas y vinilook en varios colores
-  cueros.jpg       rollos de cuero y napa
-  telas.jpg        telas para tapizar
-  esponjas.jpg     planchas de esponja
-  pegamentos.jpg   los envases de pegamento
-  accesorios.jpg   hilos, cierres, cintas, grapas
+LAS IMPORTANTES (sin estas la web se ve a medias)
+  portada.jpg      el estante lleno o los rollos parados
   tienda.jpg       la tienda por dentro, con gente atendiendo si se puede
+  espumas.jpg      planchas de espuma apiladas
+  telas.jpg        rollos de tela parados
+  cueros.jpg       rollos de cuerina / napa
 
-Mientras falte una, en su lugar sale un cuadro rayado que dice qué archivo
-falta. Nunca se pone una foto de banco de imágenes: se nota y resta.
+UNA POR PRODUCTO (van en las tarjetas del catálogo)
+  espuma-d18.jpg        espuma-d25.jpg        espuma-retazos.jpg
+  espuma-laminada.jpg   tela-chenille.jpg     tela-gamuza.jpg
+  tela-lino.jpg         tela-microfibra.jpg   cuero-vinilook.jpg
+  cuero-napa.jpg        cuero-automotriz.jpg  cuero-texturado.jpg
+
+Si cambias los nombres, cámbialos también en js/productos.js (campo "foto").
 
 CÓMO TOMARLAS (importa más que cualquier otra cosa de esta web)
 ---------------------------------------------------------------
 - De día, con la puerta abierta. Sin flash.
 - El celular de costado (horizontal), no parado.
 - Que se vea cantidad: muchos rollos juntos se ven mejor que uno solo.
-- Un primer plano de la textura del cuero vende más que una foto general.
-- Nada de fondo desordenado: cajas, bolsas, basura fuera del cuadro.
+- Un primer plano de la textura vende más que una foto general.
+- Nada de fondo desordenado: cajas, bolsas y basura fuera del cuadro.
 - No les pongas filtro.
 
-Desde el panel también puedes subirlas sin tocar esta carpeta: ahí se guardan
-en la nube y la web las usa de inmediato.
+Desde el panel también puedes subir las fotos de las secciones sin tocar esta
+carpeta: ahí se guardan en la nube. Las de los productos, por ahora, van aquí.

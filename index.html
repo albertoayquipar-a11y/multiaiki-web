@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Multi/ATE · Telas y materiales de tapicería en Ate, Lima</title>
-<meta name="description" content="Cuerinas, cueros, telas, esponjas, pegamentos y accesorios de tapicería. Cortamos al metro y vendemos por mayor. Tienda en Ate, Lima.">
-<meta property="og:title" content="Multi/ATE · Tapicería Real">
-<meta property="og:description" content="Telas y materiales de tapicería cortados al metro. Tienda en Ate, Lima.">
+<title>MULTIAIKI · Materiales, productos y soluciones</title>
+<meta name="description" content="Espumas, telas para tapicería y cueros sintéticos. Catálogo, corte a medida y atención directa por WhatsApp. Ate, Lima.">
+<meta property="og:title" content="MULTIAIKI · Materiales, productos y soluciones">
+<meta property="og:description" content="Espumas, telas para tapicería y cueros sintéticos. Catálogo y atención directa.">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#1c1915">
+<meta name="theme-color" content="#111111">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -17,70 +17,89 @@
 </head>
 <body>
 
-<a class="saltar" href="#contenido">Saltar al contenido</a>
+<a class="saltar" href="#catalogo">Saltar al catálogo</a>
 
 <header class="barra">
+  <p class="topline">
+    <span data-t="topline.1" data-etiqueta="Frase de la cinta negra de arriba">Materiales, productos y soluciones</span>
+    <span class="desktop" data-t="topline.2" data-etiqueta="Frase derecha de la cinta negra">Atención directa por WhatsApp · Corte a medida</span>
+  </p>
+
   <div class="contenedor barra-fila">
     <a class="marca" href="#inicio">
-      <span class="marca-nombre"><em>Multi</em><span class="marca-barra">/</span>ATE</span>
-      <span class="marca-bajo" data-t="marca.bajada" data-etiqueta="Frase bajo el logo">Tapicería Real</span>
+      <span class="marca-nombre">MULTI<em>AIKI</em></span>
     </a>
+
+    <form class="buscador buscador-barra desktop" role="search" onsubmit="return false">
+      <label class="solo-lectores" for="buscar-barra">Buscar un material</label>
+      <span class="lupa" aria-hidden="true">⌕</span>
+      <input type="search" id="buscar-barra" placeholder="Buscar: espuma, chenille, vinilook, negro..." autocomplete="off">
+    </form>
+
+    <nav class="menu" id="menu" aria-label="Principal">
+      <a href="#categorias">Categorías</a>
+      <a href="#catalogo">Catálogo</a>
+      <a href="#nosotros">Nosotros</a>
+      <button class="boton boton-rojo" data-contactar>Contactar</button>
+    </nav>
 
     <button class="menu-boton" aria-expanded="false" aria-controls="menu">
       <span class="menu-rayas" aria-hidden="true"></span>
       <span class="solo-lectores">Abrir menú</span>
     </button>
-
-    <nav class="menu" id="menu" aria-label="Principal">
-      <a href="#materiales">Materiales</a>
-      <a href="#comprar">Cómo comprar</a>
-      <a href="#tienda">La tienda</a>
-      <a href="#ubicacion">Ubicación</a>
-      <a class="boton boton-wasap" data-wasap href="#" rel="noopener">WhatsApp</a>
-    </nav>
   </div>
+
+  <form class="buscador buscador-movil movil" role="search" onsubmit="return false">
+    <label class="solo-lectores" for="buscar-movil">Buscar un material</label>
+    <span class="lupa" aria-hidden="true">⌕</span>
+    <input type="search" id="buscar-movil" placeholder="Buscar un material..." autocomplete="off">
+  </form>
 </header>
 
-<main id="contenido">
+<main id="inicio">
 
-  <!-- PORTADA -->
-  <section class="portada" id="inicio">
+  <!-- BANNER -->
+  <section class="portada">
     <div class="contenedor portada-reja">
       <div class="portada-texto">
-        <p class="etiqueta" data-t="hero.kicker" data-etiqueta="Etiqueta chica de arriba">Ate · Lima</p>
-        <h1 data-t="hero.titulo" data-etiqueta="Título grande de la portada">Telas y materiales de tapicería, cortados al metro.</h1>
-        <p class="entrada" data-t="hero.texto" data-etiqueta="Párrafo de la portada">Cuerinas, cueros, esponjas, pegamentos y accesorios para tapiceros, talleres y muebleras. Vendemos por metro y al por mayor, con el stock a la vista.</p>
+        <p class="etiqueta" data-t="hero.kicker" data-etiqueta="Etiqueta chica de la portada">Ate · Lima</p>
+        <h1 data-t="hero.titulo" data-etiqueta="Título grande de la portada">Espumas, telas y cueros. Cortados a tu medida.</h1>
+        <p class="entrada" data-t="hero.texto" data-etiqueta="Párrafo de la portada">Vendemos los materiales que el taller usa todos los días, por metro o al por mayor. Dinos qué necesitas y te decimos si hay y cuánto cuesta, el mismo día.</p>
         <div class="botones">
-          <a class="boton boton-wasap boton-grande" data-wasap href="#" rel="noopener">Pregunta por WhatsApp</a>
-          <a class="boton boton-linea boton-grande" href="#materiales">Ver materiales</a>
+          <button class="boton boton-rojo boton-grande" data-ir="#catalogo">Ver el catálogo</button>
+          <button class="boton boton-linea boton-grande" data-contactar>Contactar</button>
         </div>
-        <p class="pie-dato">
-          <span data-t="negocio.direccion" data-etiqueta="Dirección">Cal. Los Jazmines Mz. N Lt. 19B</span> ·
-          <span data-t="negocio.distrito" data-etiqueta="Distrito y ciudad">Ate, Lima</span>
-        </p>
       </div>
 
       <figure class="foto foto-portada">
-        <img data-img="hero.foto" data-etiqueta="Foto de la portada (rollos o estante)" src="fotos/portada.jpg" alt="Rollos de tela y cuerina en el estante de la tienda">
+        <img src="fotos/portada.jpg" alt="Estante con rollos de tela y cuerina" data-img="hero.foto" data-etiqueta="Foto de la portada">
         <figcaption class="falta">Falta la foto <code>fotos/portada.jpg</code></figcaption>
       </figure>
     </div>
   </section>
 
-  <!-- FRANJA DE CONFIANZA -->
+  <!-- AVISO / PROMOCIÓN (se escribe desde el panel; si se deja vacío, desaparece) -->
+  <aside class="aviso-tira" id="aviso-tira">
+    <div class="contenedor">
+      <strong data-t="aviso.titulo" data-etiqueta="Aviso o promoción — título (vacío = no se muestra)"></strong>
+      <span data-t="aviso.texto" data-etiqueta="Aviso o promoción — texto"></span>
+    </div>
+  </aside>
+
+  <!-- QUIÉNES SOMOS -->
   <section class="franja">
     <div class="contenedor franja-reja">
       <div>
-        <h2 data-t="franja.1.t" data-etiqueta="Ventaja 1 — título">Al metro o el rollo entero</h2>
-        <p data-t="franja.1.d" data-etiqueta="Ventaja 1 — texto">Cortamos la medida exacta que necesitas. Sin mínimos escondidos.</p>
+        <h2 data-t="franja.1.t" data-etiqueta="Ventaja 1 — título">Corte a tu medida</h2>
+        <p data-t="franja.1.d" data-etiqueta="Ventaja 1 — texto">Llevas el metraje exacto que necesitas. Sin mínimos escondidos.</p>
       </div>
       <div>
         <h2 data-t="franja.2.t" data-etiqueta="Ventaja 2 — título">Precio de mayorista</h2>
-        <p data-t="franja.2.d" data-etiqueta="Ventaja 2 — texto">Mientras más metros, mejor precio. Te lo decimos de frente, sin vueltas.</p>
+        <p data-t="franja.2.d" data-etiqueta="Ventaja 2 — texto">Mientras más metros, mejor precio. Te lo decimos de frente.</p>
       </div>
       <div>
-        <h2 data-t="franja.3.t" data-etiqueta="Ventaja 3 — título">Stock a la vista</h2>
-        <p data-t="franja.3.d" data-etiqueta="Ventaja 3 — texto">Lo que está en el estante es lo que hay. Si falta, te decimos cuándo llega.</p>
+        <h2 data-t="franja.3.t" data-etiqueta="Ventaja 3 — título">Te orientamos</h2>
+        <p data-t="franja.3.d" data-etiqueta="Ventaja 3 — texto">Si no sabes qué material va para tu trabajo, mándanos una foto y te decimos.</p>
       </div>
       <div>
         <h2 data-t="franja.4.t" data-etiqueta="Ventaja 4 — título">Boleta y factura</h2>
@@ -89,142 +108,110 @@
     </div>
   </section>
 
-  <!-- MATERIALES -->
-  <section class="seccion" id="materiales">
+  <!-- CATEGORÍAS -->
+  <section class="seccion" id="categorias">
     <div class="contenedor">
       <header class="seccion-cabeza">
         <p class="etiqueta">Lo que vendemos</p>
-        <h2 data-t="materiales.titulo" data-etiqueta="Título de la sección Materiales">Materiales para tapizar</h2>
-        <p class="entrada" data-t="materiales.texto" data-etiqueta="Texto de la sección Materiales">Trabajamos las líneas que el taller usa todos los días. Si buscas un color o una textura que no ves aquí, pregúntanos: casi siempre lo conseguimos.</p>
+        <h2 data-t="categorias.titulo" data-etiqueta="Título de Categorías">Tres familias, todo el stock a la vista</h2>
+        <p class="entrada" data-t="categorias.texto" data-etiqueta="Texto de Categorías">Empezamos por lo que de verdad tenemos en tienda. Si buscas algo que no está acá, pregúntanos: casi siempre lo conseguimos.</p>
       </header>
-
-      <div class="reja-materiales">
-        <article class="tarjeta">
-          <figure class="foto">
-            <img data-img="mat.1.foto" data-etiqueta="Foto — Cuerinas y vinilook" src="fotos/cuerinas.jpg" alt="Cuerinas y vinilook en varios colores">
-            <figcaption class="falta">Falta la foto <code>fotos/cuerinas.jpg</code></figcaption>
-          </figure>
-          <h3 data-t="mat.1.t" data-etiqueta="Material 1 — nombre">Cuerinas y vinilook</h3>
-          <p data-t="mat.1.d" data-etiqueta="Material 1 — descripción">Para muebles, sillas y respaldares. Aguantan el uso diario y se limpian con un paño húmedo.</p>
-        </article>
-
-        <article class="tarjeta">
-          <figure class="foto">
-            <img data-img="mat.2.foto" data-etiqueta="Foto — Cueros y napa" src="fotos/cueros.jpg" alt="Rollos de cuero y napa">
-            <figcaption class="falta">Falta la foto <code>fotos/cueros.jpg</code></figcaption>
-          </figure>
-          <h3 data-t="mat.2.t" data-etiqueta="Material 2 — nombre">Cueros y napa</h3>
-          <p data-t="mat.2.d" data-etiqueta="Material 2 — descripción">Colores de línea siempre en tienda: moca, capuchino, azul marino, potro plomo y más.</p>
-        </article>
-
-        <article class="tarjeta">
-          <figure class="foto">
-            <img data-img="mat.3.foto" data-etiqueta="Foto — Telas por metro" src="fotos/telas.jpg" alt="Telas para tapizar por metro">
-            <figcaption class="falta">Falta la foto <code>fotos/telas.jpg</code></figcaption>
-          </figure>
-          <h3 data-t="mat.3.t" data-etiqueta="Material 3 — nombre">Telas por metro</h3>
-          <p data-t="mat.3.d" data-etiqueta="Material 3 — descripción">Telas para forrar y tapizar, por metro suelto o en rollo completo para el taller.</p>
-        </article>
-
-        <article class="tarjeta">
-          <figure class="foto">
-            <img data-img="mat.4.foto" data-etiqueta="Foto — Esponjas" src="fotos/esponjas.jpg" alt="Planchas de esponja de distintos espesores">
-            <figcaption class="falta">Falta la foto <code>fotos/esponjas.jpg</code></figcaption>
-          </figure>
-          <h3 data-t="mat.4.t" data-etiqueta="Material 4 — nombre">Esponjas</h3>
-          <p data-t="mat.4.d" data-etiqueta="Material 4 — descripción">Planchas y retazos en distintos espesores y densidades, para asientos y respaldares.</p>
-        </article>
-
-        <article class="tarjeta">
-          <figure class="foto">
-            <img data-img="mat.5.foto" data-etiqueta="Foto — Pegamentos" src="fotos/pegamentos.jpg" alt="Envases de pegamento de contacto">
-            <figcaption class="falta">Falta la foto <code>fotos/pegamentos.jpg</code></figcaption>
-          </figure>
-          <h3 data-t="mat.5.t" data-etiqueta="Material 5 — nombre">Pegamentos</h3>
-          <p data-t="mat.5.d" data-etiqueta="Material 5 — descripción">Pegamento de contacto en varias presentaciones, del galón al envase chico.</p>
-        </article>
-
-        <article class="tarjeta">
-          <figure class="foto">
-            <img data-img="mat.6.foto" data-etiqueta="Foto — Accesorios" src="fotos/accesorios.jpg" alt="Hilos, cierres, cintas y grapas">
-            <figcaption class="falta">Falta la foto <code>fotos/accesorios.jpg</code></figcaption>
-          </figure>
-          <h3 data-t="mat.6.t" data-etiqueta="Material 6 — nombre">Accesorios</h3>
-          <p data-t="mat.6.d" data-etiqueta="Material 6 — descripción">Hilos, cierres, cintas, grapas y lo que falte para terminar el trabajo.</p>
-        </article>
-      </div>
-
-      <p class="nota-precio" data-t="materiales.nota" data-etiqueta="Nota bajo los materiales">Los precios cambian según el material y la cantidad. Escríbenos con el nombre o una foto y te pasamos el precio del día.</p>
+      <div class="reja-categorias" id="reja-categorias"></div>
     </div>
   </section>
 
-  <!-- CÓMO COMPRAR -->
-  <section class="seccion seccion-oscura" id="comprar">
+  <!-- CATÁLOGO -->
+  <section class="seccion seccion-clara" id="catalogo">
     <div class="contenedor">
       <header class="seccion-cabeza">
-        <p class="etiqueta">Así de simple</p>
-        <h2 data-t="pasos.titulo" data-etiqueta="Título de Cómo comprar">Cómo comprar</h2>
+        <p class="etiqueta">Catálogo</p>
+        <h2 data-t="catalogo.titulo" data-etiqueta="Título del Catálogo">Busca tu material</h2>
+        <p class="entrada" data-t="catalogo.texto" data-etiqueta="Texto del Catálogo">Escribe el nombre, el color o para qué lo necesitas. La lista se va filtrando sola mientras escribes.</p>
       </header>
-      <ol class="pasos">
-        <li>
-          <span class="paso-num" aria-hidden="true">1</span>
-          <h3 data-t="paso.1.t" data-etiqueta="Paso 1 — título">Mándanos la foto o el nombre</h3>
-          <p data-t="paso.1.d" data-etiqueta="Paso 1 — texto">Por WhatsApp. Si no sabes cómo se llama la tela, con una foto basta.</p>
-        </li>
-        <li>
-          <span class="paso-num" aria-hidden="true">2</span>
-          <h3 data-t="paso.2.t" data-etiqueta="Paso 2 — título">Te decimos precio y si hay</h3>
-          <p data-t="paso.2.d" data-etiqueta="Paso 2 — texto">Precio por metro, precio por rollo y cuánto queda en el estante.</p>
-        </li>
-        <li>
-          <span class="paso-num" aria-hidden="true">3</span>
-          <h3 data-t="paso.3.t" data-etiqueta="Paso 3 — título">Recoges o te lo mandamos</h3>
-          <p data-t="paso.3.d" data-etiqueta="Paso 3 — texto">Pasas por la tienda en Ate, o lo despachamos por la agencia que uses.</p>
-        </li>
-      </ol>
-      <div class="botones botones-centro">
-        <a class="boton boton-wasap boton-grande" data-wasap href="#" rel="noopener">Escríbenos ahora</a>
+
+      <form class="buscador buscador-grande" role="search" onsubmit="return false">
+        <label class="solo-lectores" for="buscar-catalogo">Buscar en el catálogo</label>
+        <span class="lupa" aria-hidden="true">⌕</span>
+        <input type="search" id="buscar-catalogo" placeholder="Por ejemplo: espuma para asiento, chenille plomo, cuero para auto..." autocomplete="off">
+        <button type="button" class="limpiar" id="limpiar-busqueda" hidden>Borrar</button>
+      </form>
+
+      <div class="filtros" id="filtros" role="group" aria-label="Filtrar por familia"></div>
+
+      <p class="conteo" id="conteo" role="status"></p>
+
+      <div class="reja-productos" id="reja-productos"></div>
+
+      <div class="vacio" id="vacio" hidden>
+        <h3>No encontramos ese material</h3>
+        <p>Puede que lo tengamos con otro nombre. Escríbenos y te decimos al toque.</p>
+        <button class="boton boton-rojo boton-grande" data-contactar>Preguntar por WhatsApp</button>
       </div>
+
+      <p class="nota-precio" data-t="catalogo.nota" data-etiqueta="Nota bajo el catálogo">Los precios no van en la web porque cambian seguido. Pregunta por el material que te interesa y te pasamos el precio del día.</p>
     </div>
   </section>
 
-  <!-- LA TIENDA -->
-  <section class="seccion" id="tienda">
+  <!-- NOSOTROS -->
+  <section class="seccion" id="nosotros">
     <div class="contenedor reja-dos">
       <figure class="foto">
-        <img data-img="tienda.foto" data-etiqueta="Foto de la tienda por dentro" src="fotos/tienda.jpg" alt="Interior de la tienda Multi/ATE">
+        <img src="fotos/tienda.jpg" alt="Interior de la tienda MULTIAIKI" data-img="tienda.foto" data-etiqueta="Foto de la tienda por dentro">
         <figcaption class="falta">Falta la foto <code>fotos/tienda.jpg</code></figcaption>
       </figure>
       <div>
-        <p class="etiqueta">La tienda</p>
-        <h2 data-t="tienda.titulo" data-etiqueta="Título de La tienda">Una tienda de verdad, no un catálogo</h2>
-        <p data-t="tienda.texto.1" data-etiqueta="La tienda — primer párrafo">Estamos en Ate y el estante está a la vista. Puedes tocar el material, compararlo con tu mueble y pedir que te corten la medida delante tuyo.</p>
-        <p data-t="tienda.texto.2" data-etiqueta="La tienda — segundo párrafo">Si eres tapicero y compras seguido, pregúntanos por el precio de mayorista y por la entrega de rollos completos.</p>
+        <p class="etiqueta">Nosotros</p>
+        <h2 data-t="tienda.titulo" data-etiqueta="Título de Nosotros">Una tienda de verdad, no un catálogo</h2>
+        <p data-t="tienda.texto.1" data-etiqueta="Nosotros — primer párrafo">Estamos en Ate y el estante está a la vista. Puedes tocar el material, compararlo con tu mueble y pedir que te corten la medida delante tuyo.</p>
+        <p data-t="tienda.texto.2" data-etiqueta="Nosotros — segundo párrafo">Atendemos a tapiceros, talleres, muebleras y también a quien está arreglando un solo mueble en su casa. La misma atención para los dos.</p>
+        <div class="botones">
+          <button class="boton boton-rojo boton-grande" data-contactar>Contactar</button>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- UBICACIÓN -->
-  <section class="seccion seccion-clara" id="ubicacion">
-    <div class="contenedor reja-dos">
-      <div>
-        <p class="etiqueta">Visítanos</p>
-        <h2 data-t="ubicacion.titulo" data-etiqueta="Título de Ubicación">Dónde estamos</h2>
-        <dl class="datos">
-          <dt>Dirección</dt>
-          <dd><span data-t="negocio.direccion2" data-etiqueta="Dirección (en Ubicación)">Cal. Los Jazmines Mz. N Lt. 19B</span><br><span data-t="negocio.distrito2" data-etiqueta="Distrito (en Ubicación)">Ate, Lima</span></dd>
-          <dt>Horario</dt>
-          <dd data-t="negocio.horario" data-etiqueta="Horario de atención">Lunes a sábado · 8:00 a. m. a 7:00 p. m.</dd>
-          <dt>Teléfono</dt>
-          <dd><a data-tel href="#" data-t="negocio.telefono" data-etiqueta="Teléfono / WhatsApp">987 548 044</a></dd>
-          <dt>RUC</dt>
-          <dd data-t="negocio.ruc" data-etiqueta="RUC">20608725939</dd>
-        </dl>
-        <div class="botones">
-          <a class="boton boton-wasap" data-wasap href="#" rel="noopener">Escribir por WhatsApp</a>
-          <a class="boton boton-linea" data-mapa href="#" target="_blank" rel="noopener">Cómo llegar</a>
-        </div>
+  <!-- CONTACTO -->
+  <section class="seccion seccion-oscura" id="contacto">
+    <div class="contenedor">
+      <header class="seccion-cabeza">
+        <p class="etiqueta">Contacto</p>
+        <h2 data-t="contacto.titulo" data-etiqueta="Título de Contacto">Escríbenos como te quede más cómodo</h2>
+      </header>
+
+      <div class="reja-contacto">
+        <a class="tarjeta-contacto" data-wasap href="#" rel="noopener">
+          <span class="icono" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="30" height="30"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.6-6.1c-.3-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.1-.2 0-.4.1-.5l.4-.5c.1-.2.2-.3.3-.5v-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.8.8-1 1.9-.6 3a9.3 9.3 0 0 0 4.1 4.6c1.6.9 2.7.9 3.4.8.6-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.5-.2Z"/></svg>
+          </span>
+          <strong>WhatsApp</strong>
+          <span>Se abre el chat con nosotros, ya escrito.</span>
+        </a>
+
+        <a class="tarjeta-contacto" data-tel href="#">
+          <span class="icono" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="30" height="30"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.4c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.6.1.3 0 .7-.2 1l-2.2 2.2Z"/></svg>
+          </span>
+          <strong>Llamar</strong>
+          <span data-t="negocio.telefono" data-etiqueta="Teléfono / WhatsApp">987 548 044</span>
+        </a>
+
+        <button class="tarjeta-contacto" data-contactar="datos">
+          <span class="icono" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="30" height="30"><path fill="currentColor" d="M4 4h16c.6 0 1 .4 1 1v14c0 .6-.4 1-1 1H4a1 1 0 0 1-1-1V5c0-.6.4-1 1-1Zm1 3v10h14V7l-7 4.5L5 7Zm.9-1 6.1 3.9L18.1 6H5.9Z"/></svg>
+          </span>
+          <strong>Dejar mis datos</strong>
+          <span>Te llamamos nosotros, cuando puedas.</span>
+        </button>
       </div>
+
+      <dl class="datos">
+        <dt>Dirección</dt>
+        <dd><span data-t="negocio.direccion" data-etiqueta="Dirección">Cal. Los Jazmines Mz. N Lt. 19B</span> · <span data-t="negocio.distrito" data-etiqueta="Distrito y ciudad">Ate, Lima</span></dd>
+        <dt>Horario</dt>
+        <dd data-t="negocio.horario" data-etiqueta="Horario de atención">Lunes a sábado · 8:00 a. m. a 7:00 p. m.</dd>
+      </dl>
+
       <div class="mapa">
         <iframe title="Mapa de la tienda" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Calle%20Los%20Jazmines%20Mz%20N%20Lt%2019B%20Ate%20Lima&amp;output=embed"></iframe>
       </div>
@@ -235,12 +222,85 @@
 
 <footer class="pie">
   <div class="contenedor pie-fila">
-    <p><strong><em>Multi</em><span class="marca-barra">/</span>ATE</strong> · <span data-t="pie.texto" data-etiqueta="Texto del pie de página">Tapicería Real — materiales de tapicería en Ate, Lima</span></p>
-    <p class="pie-legal">RUC <span data-t="negocio.ruc2" data-etiqueta="RUC (pie)">20608725939</span> · <a href="panel.html">Panel</a></p>
+    <p><strong>MULTI<em>AIKI</em></strong> · <span data-t="pie.texto" data-etiqueta="Texto del pie de página">Materiales, productos y soluciones — Ate, Lima</span></p>
+    <p class="pie-legal"><a href="panel.html">Panel</a></p>
   </div>
 </footer>
 
+<!-- ============ VENTANA: FICHA DEL PRODUCTO ============ -->
+<div class="ventana" id="ventana-producto" hidden>
+  <div class="ventana-fondo" data-cerrar></div>
+  <div class="ventana-caja" role="dialog" aria-modal="true" aria-labelledby="ficha-nombre">
+    <button class="ventana-cerrar" data-cerrar aria-label="Cerrar">✕</button>
+    <div class="ficha" id="ficha"></div>
+  </div>
+</div>
+
+<!-- ============ VENTANA: CONTACTO ============ -->
+<div class="ventana" id="ventana-contacto" hidden>
+  <div class="ventana-fondo" data-cerrar></div>
+  <div class="ventana-caja ventana-angosta" role="dialog" aria-modal="true" aria-labelledby="contacto-titulo">
+    <button class="ventana-cerrar" data-cerrar aria-label="Cerrar">✕</button>
+
+    <div id="contacto-opciones">
+      <h2 id="contacto-titulo">¿Cómo prefieres que hablemos?</h2>
+      <p class="ayuda" id="contacto-sobre"></p>
+      <div class="opciones">
+        <a class="opcion" data-wasap href="#" rel="noopener">
+          <strong>Escribir por WhatsApp</strong>
+          <span>Se abre el chat con el mensaje ya escrito</span>
+        </a>
+        <a class="opcion" data-tel href="#">
+          <strong>Llamar ahora</strong>
+          <span data-t="negocio.telefono2" data-etiqueta="Teléfono (en la ventana de contacto)">987 548 044</span>
+        </a>
+        <button class="opcion" id="ir-a-datos">
+          <strong>Dejar mis datos</strong>
+          <span>Los anotamos y te llamamos nosotros</span>
+        </button>
+      </div>
+    </div>
+
+    <form id="contacto-forma" hidden novalidate>
+      <h2>Déjanos tus datos</h2>
+      <p class="ayuda">Te llamamos nosotros. No usamos tus datos para nada más.</p>
+
+      <label>
+        <span>Tu nombre</span>
+        <input type="text" id="f-nombre" required autocomplete="name">
+        <em class="error" hidden>Escribe tu nombre.</em>
+      </label>
+
+      <label>
+        <span>Número de celular</span>
+        <input type="tel" id="f-celular" required inputmode="numeric" autocomplete="tel" placeholder="987 654 321">
+        <em class="error" hidden>Escribe un celular de 9 dígitos.</em>
+      </label>
+
+      <label>
+        <span>Material que te interesa</span>
+        <input type="text" id="f-producto" autocomplete="off">
+      </label>
+
+      <label>
+        <span>Mensaje <small>(opcional)</small></span>
+        <textarea id="f-mensaje" rows="3"></textarea>
+      </label>
+
+      <div class="forma-botones">
+        <button type="submit" class="boton boton-rojo boton-grande">Enviar mis datos</button>
+        <button type="button" class="boton boton-linea boton-grande" id="volver-opciones">Volver</button>
+      </div>
+
+      <p class="aviso-forma" id="aviso-forma" role="status" hidden></p>
+    </form>
+  </div>
+</div>
+
 <script src="js/config.js"></script>
+<script src="js/productos.js"></script>
 <script src="js/web.js"></script>
+<script src="js/catalogo.js"></script>
+<script src="js/contacto.js"></script>
 </body>
 </html>

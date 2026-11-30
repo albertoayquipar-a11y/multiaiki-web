@@ -1,4 +1,4 @@
-# Dirección visual — Multi/ATE
+# Dirección visual — MULTIAIKI
 
 Decidido antes de construir. Si algo nuevo no cumple esto, no entra.
 
@@ -41,7 +41,7 @@ icono y la palabra ya dicen de qué se trata.
 - Títulos: **Archivo** 700 — grotesca ancha y firme, de la misma familia visual
   que el logo.
 - Texto: **Inter** 400/500/600.
-- La marca va en **itálica**, como el logo: `Multi` en rojo, `/ATE` en negro.
+- La marca se escribe `MULTI` en negro y `AIKI` en rojo, sin itálica.
 - Escala: 13 / 15 / 17 / 20 / 26 / 34 / 48 px. Línea de texto máx. 62 caracteres.
 - Títulos con `letter-spacing: -0.02em`. Nada de MAYÚSCULAS salvo etiquetas
   pequeñas con `letter-spacing: .14em`.
@@ -69,3 +69,14 @@ foto de banco de imágenes.
 
 Solo `opacity` y `transform`, 150-200 ms, salida suave. Respeta
 `prefers-reduced-motion`. Nada se mueve al hacer scroll.
+
+## Accesibilidad (manda sobre el resto)
+
+La web la van a usar tapiceros de 25 y de 65 años. Dos reglas duras:
+
+- **Texto base 18 px**, no 16. Los textos secundarios no bajan de 15 px.
+- **Todo lo que se toca mide 48 px de alto como mínimo** — botones, filtros,
+  campos del buscador, tarjetas de contacto. Verificado: 37 de 37 cumplen.
+- Foco visible de 3 px en rojo, con `Escape` para cerrar cualquier ventana.
+- Las ventanas (ficha y contacto) se abren **dentro de la misma página**: nadie
+  pierde dónde estaba.
