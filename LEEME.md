@@ -34,6 +34,9 @@ servidor.
 | `js/web.js` | Arma los enlaces, abre el menú del celular y trae lo editado desde la nube. |
 | `panel.html` + `js/panel.js` | El panel para cambiar textos y fotos sin tocar código. |
 | `supabase/esquema.sql` | Lo que hay que correr una vez en Supabase. |
+| `CONECTAR-NUBE.bat` | Botón: pegas los dos datos de Supabase, los prueba y los guarda solo. |
+| `PROBAR-NUBE.bat` | Botón: revisa que la nube esté bien y avisa qué falta. No cambia nada. |
+| `VER-LA-WEB.bat` | Botón: prende el servidor y abre la web en el navegador. |
 | `fotos/` | Las fotos. Lee `fotos/LEEME.txt`, ahí están los nombres exactos. |
 | `DESIGN.md` | La guía visual. Si alguien cambia el diseño, que lea esto primero. |
 | `servidor.js` | Solo para mirar la web en la PC. En internet no se usa. |
@@ -83,13 +86,20 @@ desde Vercel en *Settings → Domains*. La web no cambia en nada.
 
 ### 4.1 Crear la base en la nube
 
-1. Entra a **supabase.com**, crea cuenta y un proyecto nuevo (plan gratis).
-   Elige la región más cercana: *South America (São Paulo)*.
+1. Entra a **supabase.com**, crea cuenta (lo más simple: *Continue with GitHub*,
+   así no inventas otra clave) y un proyecto nuevo con el plan gratis.
+   Región: *South America (São Paulo)*. Guarda la **Database Password** que te
+   pide: no se usa para el panel, pero sirve si algún día tocas la base directo.
 2. *SQL Editor* → pega todo el contenido de `supabase/esquema.sql` → **Run**.
 3. *Project Settings → API* → copia:
    - **Project URL** (algo como `https://abcdefgh.supabase.co`)
    - la clave **anon public**
-4. Pégalos en `js/config.js`, dentro de `nube`.
+4. Doble clic a **CONECTAR-NUBE.bat**, pegas los dos datos y él los prueba y los
+   guarda en `js/config.js` (deja una copia `.bak` por si acaso). Si prefieres,
+   también puedes escribirlos a mano en ese archivo.
+5. Doble clic a **PROBAR-NUBE.bat** para confirmar que todo quedó bien: revisa
+   que la tabla exista, que el balde de fotos se vea, y —lo importante— que
+   **nadie pueda escribir sin iniciar sesión**.
 
 > La clave `anon` es pública a propósito, va dentro de la web y la puede ver
 > cualquiera. No es la contraseña de nada: lo que protege los datos son las
