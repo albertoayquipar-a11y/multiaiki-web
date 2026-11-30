@@ -37,6 +37,7 @@ Y abres `http://localhost:4600`. Para parar: `Ctrl+C`.
 | `PROBAR-NUBE.bat` | Revisa que la nube esté bien. No cambia nada. |
 | `DESIGN.md` | La guía visual. Quien cambie el diseño, que lea esto primero. |
 | `fotos/` | Las fotos. Lee `fotos/LEEME.txt`: ahí están los nombres exactos. |
+| `logo-multiaiki*.png` | El logo, en dos versiones: la normal y la clara para fondo oscuro. |
 
 ---
 

@@ -38,6 +38,17 @@ Nada más: un color que está en todos lados deja de llamar la atención.
 **El botón de WhatsApp va en el ladrillo, no en verde.** La paleta manda; el
 icono y la palabra ya dicen de qué se trata.
 
+## El logo
+
+Va en archivo, no dibujado con tipografía:
+
+- `logo-multiaiki.png` (556×86, 4,7 KB) para fondo claro.
+- `logo-multiaiki-claro.png` para fondo oscuro: el #283030 ahí no se vería.
+
+Salieron de la imagen que mandó el usuario, quitándole el fondo crema pixel por
+pixel y recortando al borde de la tinta. **Si algún día aparece el original en
+SVG, reemplazarlos**: estos son del tamaño justo para la web, no para imprimir.
+
 ## Tipografía
 
 - Títulos: **Archivo** 700 — grotesca ancha y firme, de la misma familia visual

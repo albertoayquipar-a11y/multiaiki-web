@@ -125,6 +125,16 @@ img { max-width: 100%; }
 .barra-fila { display: flex; align-items: center; gap: 20px; min-height: 76px; }
 
 .marca { text-decoration: none; margin-right: 4px; flex: 0 0 auto; }
+/* El logo de verdad, en archivo. La version clara es para fondo oscuro.
+   El texto .marca-nombre queda como respaldo si la imagen no carga. */
+.logo { display: block; height: 34px; width: auto; }
+.logo-oscuro { display: none; }
+.logo-pie { height: 24px; margin-bottom: 4px; }
+@media (prefers-color-scheme: dark) {
+  .logo-claro { display: none; }
+  .logo-oscuro { display: block; }
+}
+
 /* Gorditas y bien juntas, como el logo */
 .marca-nombre {
   font-family: var(--titulo); font-weight: 900; font-size: 30px;
@@ -332,7 +342,7 @@ img { max-width: 100%; }
    Pie
    =========================================================== */
 .pie { background: var(--fuerte); color: #adadad; padding: 34px 0; font-size: 15px; border-top: 1px solid #2a2a2a; }
-.pie-fila { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.pie-fila { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; align-items: center; }
 .pie p { margin: 0; max-width: none; }
 .pie strong { color: #fff; font-family: var(--titulo); font-weight: 900; font-size: 20px; letter-spacing: -0.035em; }
 .pie strong em { color: var(--marca-rojo); font-style: normal; }
@@ -421,6 +431,7 @@ img { max-width: 100%; }
   .topline { font-size: 12px; justify-content: center; text-align: center; }
 
   .barra-fila { min-height: 64px; gap: 12px; }
+  .logo { height: 27px; }
   .menu-boton { display: inline-flex; }
   .menu {
     position: absolute; left: 0; right: 0; top: 100%;
