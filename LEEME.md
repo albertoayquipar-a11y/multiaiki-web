@@ -104,9 +104,9 @@ La clave **secret** nunca va en estos archivos.
 
 Para revisar que todo siga bien: **PROBAR-NUBE.bat**.
 
-**Pendiente de seguridad:** apagar *Allow new users to sign up* en
-Supabase → Authentication → Sign In / Providers → Email. Mientras esté
-encendido, cualquiera puede registrarse y editar los textos de la web.
+**Registros cerrados** (2026-11-29): *Allow new users to sign up* está apagado,
+así que nadie puede crearse una cuenta por su cuenta y entrar al panel. Si algún
+día necesitas sumar a alguien, créalo tú en Authentication → Users → Add user.
 
 ---
 
