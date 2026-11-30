@@ -83,15 +83,42 @@ dejas vacía en el panel, desaparece sola.
 
 ---
 
-## 5. Publicarla en internet (gratis)
+## 5. La web publicada
 
-1. Entra a **vercel.com** y crea la cuenta con tu GitHub.
-2. *Add New → Project* y elige el repositorio **multiate-web**.
-3. *Framework Preset*: **Other**. No hay nada que compilar: *Build Command*
-   vacío y *Output Directory* vacío.
-4. *Deploy*. En un minuto queda en algo como `multiaiki.vercel.app`.
+**Ya está en internet, gratis:**
 
-Desde ahí, cada `git push` vuelve a publicar sola.
+> ### https://albertoayquipar-a11y.github.io/multiaiki-web/
+
+La publica **GitHub Pages** desde la rama `main` del repositorio
+`albertoayquipar-a11y/multiaiki-web`, que para esto tuvo que quedar **público**:
+Pages gratis solo funciona con repositorios públicos. No hay nada que compilar,
+lo que está en la carpeta es lo que se ve.
+
+**Para actualizarla**, un `git push` y listo — en uno o dos minutos se ve sola:
+
+```bash
+git add -A
+git commit -m "lo que cambiaste"
+git push
+```
+
+Ojo: los textos y las fotos del **panel** no necesitan push. Esos salen de
+Supabase y cambian al instante.
+
+### Ponerle multiaiki.com
+
+Cuando compres el dominio:
+
+1. Crea un archivo llamado **`CNAME`** (sin extensión) en esta carpeta, con una
+   sola línea adentro: `multiaiki.com`. Haz `git push`.
+2. Donde compraste el dominio, en la zona DNS, pon:
+   - cuatro registros **A** para `@` apuntando a `185.199.108.153`,
+     `185.199.109.153`, `185.199.110.153` y `185.199.111.153`;
+   - un **CNAME** para `www` apuntando a `albertoayquipar-a11y.github.io`.
+3. En GitHub → Settings → Pages escribe el dominio y espera a que se pueda
+   marcar **Enforce HTTPS** (tarda hasta una hora, es normal).
+
+La dirección vieja sigue funcionando y redirige sola a la nueva.
 
 ---
 
