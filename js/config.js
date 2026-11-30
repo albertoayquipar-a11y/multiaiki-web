@@ -19,10 +19,12 @@ window.CONFIG = {
   // Mientras estén vacíos, la web funciona igual con los textos
   // que trae el archivo index.html. Cuando pegues estos dos datos,
   // los textos y fotos pasan a venir del panel.
-  // Están en Supabase > Project Settings > API.
-  // La "clave" es la anon/public: es pública a propósito, no es secreta.
+  // Están en Supabase > Project Settings > API Keys.
+  // La "clave" es la PUBLISHABLE: es pública a propósito y va dentro de la
+  // web. Lo que protege los datos son las reglas del esquema.sql (cualquiera
+  // lee, solo con sesión se escribe). La SECRET nunca se copia aquí.
   nube: {
-    url:   "",
-    clave: ""
+    url:   "https://mffzisbhymshoxktloit.supabase.co",
+    clave: "sb_publishable_VrePRZZoy8v8MYBqfbWNXQ_gwIStDfQ"
   }
 };
