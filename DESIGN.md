@@ -9,39 +9,42 @@ No una startup, no una tienda online genérica. El cliente (tapicero, taller,
 mueblero) decide por tres cosas: **qué material hay, a qué precio y si lo cortan
 hoy**. Todo el diseño empuja a eso y al WhatsApp.
 
-## Referencia de tono
+## Color — los corporativos: rojo, negro y blanco
 
-Casas de materiales y tiendas de tela buenas: foto grande del material,
-tipografía con carácter, poco color, mucho aire, cero adornos. El material es el
-protagonista; la interfaz se hace a un lado.
-
-## Color
-
-Papel cálido de fondo (no blanco puro) + tinta casi negra + un solo acento:
-terracota de cuero quemado. Verde solo para WhatsApp, porque la gente lo
-reconoce.
+El rojo no se eligió a gusto: es el **#9c0000** del propio logo
+(`src/logo.png` del POS), sacado pixel por pixel. Negro y blanco completan.
 
 | Rol | Claro | Oscuro |
 |---|---|---|
-| Fondo | `#faf7f2` hueso | `#14110f` |
-| Superficie / tarjeta | `#ffffff` | `#1e1a17` |
-| Superficie fuerte (franjas) | `#1c1915` | `#0d0b0a` |
-| Tinta | `#171310` | `#f4efe8` |
-| Tinta suave | `#6b625a` | `#a9a099` |
-| Borde | `#e3dbd0` | `#302a25` |
-| Acento (cuero) | `#a84a26` | `#e0794f` |
-| WhatsApp | `#1f8f5f` | `#2ba66f` |
+| Fondo | `#ffffff` | `#0e0e0e` |
+| Superficie / tarjeta | `#ffffff` | `#161616` |
+| Sección alterna | `#f5f5f5` | `#141414` |
+| Franja fuerte | `#111111` | `#000000` |
+| Tinta | `#111111` | `#f2f2f2` |
+| Tinta suave | `#5e5e5e` | `#a6a6a6` |
+| Borde | `#e2e2e2` | `#2b2b2b` |
+| Acento | `#9c0000` | `#e0453a` |
 
-Reparto 60-30-10: 60 fondo hueso, 30 tinta y fotos, 10 acento. El acento se usa
-en el botón principal, en los subrayados y en nada más.
+El `#9c0000` sobre negro no se lee: queda por debajo del contraste mínimo. Por
+eso en modo oscuro el acento se aclara a `#e0453a`. Es el mismo rojo, no otro
+color.
+
+Reparto 60-30-10: 60 blanco, 30 negro y fotos, 10 rojo. El rojo se usa en el
+botón principal, en las etiquetas chicas, en el "Multi" de la marca y en nada
+más. Un rojo que está en todos lados deja de llamar la atención.
+
+**El botón de WhatsApp va rojo, no verde.** La paleta corporativa manda; el
+icono y la palabra ya dicen de qué se trata.
 
 ## Tipografía
 
-- Títulos: **Fraunces** 600 — serif con carácter, da oficio. Un solo peso.
+- Títulos: **Archivo** 700 — grotesca ancha y firme, de la misma familia visual
+  que el logo.
 - Texto: **Inter** 400/500/600.
+- La marca va en **itálica**, como el logo: `Multi` en rojo, `/ATE` en negro.
 - Escala: 13 / 15 / 17 / 20 / 26 / 34 / 48 px. Línea de texto máx. 62 caracteres.
 - Títulos con `letter-spacing: -0.02em`. Nada de MAYÚSCULAS salvo etiquetas
-  pequeñas con `letter-spacing: .12em`.
+  pequeñas con `letter-spacing: .14em`.
 
 ## Espacio y forma
 

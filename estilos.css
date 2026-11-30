@@ -3,18 +3,21 @@
    La guía está en DESIGN.md. Si algo no está ahí, no se inventa aquí.
    =========================================================== */
 
+/* Rojo #9c0000 sacado del propio logo (src/logo.png del POS). Negro y blanco
+   completan la paleta corporativa. El acento se usa poco y a propósito. */
 :root {
-  --fondo:        #faf7f2;
+  --fondo:        #ffffff;
   --superficie:   #ffffff;
-  --fuerte:       #1c1915;
-  --tinta:        #171310;
-  --tinta-suave:  #6b625a;
-  --borde:        #e3dbd0;
-  --acento:       #a84a26;
-  --acento-claro: #f2e4dc;
-  --wasap:        #1f8f5f;
+  --suave:        #f5f5f5;
+  --fuerte:       #111111;
+  --tinta:        #111111;
+  --tinta-suave:  #5e5e5e;
+  --borde:        #e2e2e2;
+  --acento:       #9c0000;
+  --acento-claro: #f7eaea;
+  --wasap:        #9c0000;
 
-  --titulo: "Fraunces", Georgia, "Times New Roman", serif;
+  --titulo: "Archivo", "Arial Narrow", Arial, sans-serif;
   --texto:  "Inter", -apple-system, "Segoe UI", Roboto, system-ui, sans-serif;
 
   --radio: 4px;
@@ -24,15 +27,16 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --fondo:        #14110f;
-    --superficie:   #1e1a17;
-    --fuerte:       #0d0b0a;
-    --tinta:        #f4efe8;
-    --tinta-suave:  #a9a099;
-    --borde:        #302a25;
-    --acento:       #e0794f;
-    --acento-claro: #2a1d17;
-    --wasap:        #2ba66f;
+    --fondo:        #0e0e0e;
+    --superficie:   #161616;
+    --suave:        #141414;
+    --fuerte:       #000000;
+    --tinta:        #f2f2f2;
+    --tinta-suave:  #a6a6a6;
+    --borde:        #2b2b2b;
+    --acento:       #e0453a;   /* el #9c0000 no se lee sobre negro */
+    --acento-claro: #241414;
+    --wasap:        #e0453a;
   }
 }
 
@@ -59,7 +63,7 @@ body {
 
 h1, h2, h3 {
   font-family: var(--titulo);
-  font-weight: 600;
+  font-weight: 700;
   letter-spacing: -0.02em;
   line-height: 1.12;
   margin: 0 0 12px;
@@ -168,18 +172,18 @@ a { color: inherit; }
 .pie-dato { margin-top: 24px; font-size: 14px; color: var(--tinta-suave); }
 
 /* ---------- Franja de ventajas ---------- */
-.franja { background: var(--fuerte); color: #f4efe8; padding: 44px 0; }
+.franja { background: var(--fuerte); color: #f5f5f5; padding: 44px 0; }
 .franja-reja { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; }
 .franja h2 { font-size: 17px; font-family: var(--texto); font-weight: 600; letter-spacing: 0; margin-bottom: 6px; }
-.franja p { font-size: 14px; color: #b3a99f; margin: 0; }
+.franja p { font-size: 14px; color: #adadad; margin: 0; }
 
 /* ---------- Secciones ---------- */
 .seccion { padding: var(--aire) 0; }
-.seccion-clara { background: var(--superficie); border-top: 1px solid var(--borde); border-bottom: 1px solid var(--borde); }
-.seccion-oscura { background: var(--fuerte); color: #f4efe8; }
+.seccion-clara { background: var(--suave); border-top: 1px solid var(--borde); border-bottom: 1px solid var(--borde); }
+.seccion-oscura { background: var(--fuerte); color: #f5f5f5; }
 .seccion-oscura .etiqueta { color: var(--acento); }
 .seccion-cabeza { max-width: 640px; margin-bottom: 48px; }
-.seccion-oscura .entrada { color: #b3a99f; }
+.seccion-oscura .entrada { color: #adadad; }
 
 /* ---------- Materiales ---------- */
 .reja-materiales { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
@@ -193,7 +197,7 @@ a { color: inherit; }
 .pasos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px; }
 .pasos li { border-top: 2px solid var(--acento); padding-top: 20px; }
 .paso-num { font-family: var(--titulo); font-size: 15px; color: var(--acento); display: block; margin-bottom: 10px; }
-.pasos p { color: #b3a99f; font-size: 15px; margin: 0; }
+.pasos p { color: #adadad; font-size: 15px; margin: 0; }
 
 /* ---------- Dos columnas ---------- */
 .reja-dos { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 5vw, 64px); align-items: center; }
@@ -208,11 +212,11 @@ a { color: inherit; }
 .mapa iframe { display: block; width: 100%; height: 100%; border: 0; }
 
 /* ---------- Pie ---------- */
-.pie { background: var(--fuerte); color: #b3a99f; padding: 36px 0; font-size: 14px; }
+.pie { background: var(--fuerte); color: #adadad; padding: 36px 0; font-size: 14px; }
 .pie-fila { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
 .pie p { margin: 0; max-width: none; }
-.pie strong { color: #f4efe8; font-family: var(--titulo); font-weight: 600; font-size: 16px; }
-.pie a { color: #b3a99f; }
+.pie strong { color: #f5f5f5; font-family: var(--titulo); font-weight: 600; font-size: 16px; }
+.pie a { color: #adadad; }
 
 /* ===========================================================
    Tableta
@@ -252,3 +256,10 @@ a { color: inherit; }
   .datos dt { margin-top: 12px; }
   .pie-fila { flex-direction: column; }
 }
+
+/* ---------- Marca: igual que el logo (Multi rojo, /ATE negro, itálica) ---------- */
+.marca-nombre { font-style: italic; font-weight: 700; color: var(--tinta); }
+.marca-nombre em, .pie strong em { color: var(--acento); font-style: inherit; }
+.marca-barra { color: inherit; }
+.pie strong { font-style: italic; color: #ffffff; }
+.pie strong em { color: var(--acento); }
