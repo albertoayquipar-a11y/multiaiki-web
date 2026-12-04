@@ -16,6 +16,7 @@ window.COLORES_ENCONTRADOS = {
     { nombre: "Blanco nieve", tono: "#aba1a4", foto: "fotos/pranna-blanco-nieve.webp", mini: "fotos/pranna-blanco-nieve-mini.jpg" },
     { nombre: "Alaska", tono: "#929aa3", foto: "fotos/pranna-alaska.webp", mini: "fotos/pranna-alaska-mini.jpg" },
     { nombre: "Beige", tono: "#9f7e62", foto: "fotos/pranna-beige.webp", mini: "fotos/pranna-beige-mini.jpg" },
+    { nombre: "Ceniza", tono: "#878171", foto: "fotos/pranna-ceniza.webp", mini: "fotos/pranna-ceniza-mini.jpg" },
     { nombre: "Celeste", tono: "#5e8590", foto: "fotos/pranna-celeste.webp", mini: "fotos/pranna-celeste-mini.jpg" },
     { nombre: "Caramelo", tono: "#664b32", foto: "fotos/pranna-caramelo.webp", mini: "fotos/pranna-caramelo-mini.jpg" },
     { nombre: "Camel", tono: "#5f3c19", foto: "fotos/pranna-camel.webp", mini: "fotos/pranna-camel-mini.jpg" },
