@@ -186,9 +186,39 @@ function LimpiarNombre($nombre) {
   return $base + $ext
 }
 
+# El NOMBRE DE ARCHIVO va sin tildes ni ñ, porque internet se atora con
+# ellas. Pero el nombre que LEE EL CLIENTE sí las lleva: nadie vende un
+# cuero "Champana". Esta tabla se las devuelve.
+# Si falta alguna palabra, se agrega aquí y listo.
+$TILDES = @{
+  'champana'  = 'champaña';  'nacar'     = 'nácar'
+  'marron'    = 'marrón';    'petroleo'  = 'petróleo'
+  'zafran'    = 'zafrán';    'azafran'   = 'azafrán'
+  'cafe'      = 'café';      'limon'     = 'limón'
+  'salmon'    = 'salmón';    'carmin'    = 'carmín'
+  'jazmin'    = 'jazmín';    'ambar'     = 'ámbar'
+  'purpura'   = 'púrpura';   'anis'      = 'anís'
+  'rubi'      = 'rubí';      'bambu'     = 'bambú'
+  'indigo'    = 'índigo';    'melon'     = 'melón'
+  'verdin'    = 'verdín';    'turqui'    = 'turquí'
+  'orquidea'  = 'orquídea';  'almibar'   = 'almíbar'
+  'pistache'  = 'pistacho';  'borgona'   = 'borgoña'
+  'castano'   = 'castaño';   'otono'     = 'otoño'
+  'cana'      = 'caña';      'vicuna'    = 'vicuña'
+}
+
 function Bonito($texto) {
   $t = $texto -replace '-', ' '
   if ($t.Length -eq 0) { return $t }
+
+  # palabra por palabra, por si el nombre tiene dos ("verde limon")
+  $palabras = $t.Split(' ')
+  for ($i = 0; $i -lt $palabras.Count; $i++) {
+    $p = $palabras[$i].ToLower()
+    if ($TILDES.ContainsKey($p)) { $palabras[$i] = $TILDES[$p] }
+  }
+  $t = ($palabras -join ' ')
+
   return $t.Substring(0,1).ToUpper() + $t.Substring(1)
 }
 

@@ -267,6 +267,17 @@
         '<div class="ficha-columna-foto">' +
           '<figure class="foto ficha-foto">' +
             '<img id="ficha-foto" src="' + escapar(primera) + '" alt="' + escapar(p.nombre) + '">' +
+            (muestras.length > 1
+              ? '<button type="button" class="flecha flecha-antes" id="color-antes"' +
+                  ' aria-label="Color anterior">\u2039</button>' +
+                '<button type="button" class="flecha flecha-sigue" id="color-sigue"' +
+                  ' aria-label="Color siguiente">\u203a</button>' +
+                '<p class="contador-color" id="contador-color">' +
+                  '<b id="contador-nombre">' + escapar(muestras[0].nombre) + '</b>' +
+                  '<span class="contador-n"><b id="contador-n">1</b> / ' +
+                    muestras.length + '</span>' +
+                '</p>'
+              : "") +
             '<figcaption class="falta">Falta la foto <code>' + escapar(primera) + '</code></figcaption>' +
           '</figure>' +
         '</div>' +
@@ -303,7 +314,10 @@
   // ---- Muestrario de colores ----
   // Cada color es un botón con su foto chiquita. Al tocarlo, la foto
   // grande cambia. Nadie sale de la ficha ni se pierde dónde estaba.
-  var colorElegido = null;
+  var colorElegido     = null;
+  var productoAbierto  = null;
+  var coloresAbiertos  = [];
+  var indiceColor      = 0;
 
   // Para buscar sin que estorben las tildes: "burdeos" encuentra "Burdeós".
   function sinTildes(s) {
@@ -358,36 +372,109 @@
   }
 
   function armarMuestrario(p, muestras) {
-    colorElegido = muestras[0];
+    productoAbierto = p;
+    coloresAbiertos = muestras;
+    indiceColor     = 0;
+    colorElegido    = muestras[0];
+
     engancharBuscador();
-    var grande = document.getElementById("ficha-foto");
-    var letra  = document.getElementById("color-elegido");
-    var caja   = grande.closest(".foto");
+    engancharFlechas();
+    engancharDedo();
 
     ficha.querySelectorAll(".muestra").forEach(function (b) {
       b.addEventListener("click", function () {
-        var c = muestras[Number(b.dataset.i)];
-        colorElegido = c;
-
-        ficha.querySelectorAll(".muestra").forEach(function (otro) {
-          otro.classList.remove("activa");
-          otro.setAttribute("aria-pressed", "false");
-        });
-        b.classList.add("activa");
-        b.setAttribute("aria-pressed", "true");
-
-        if (caja) caja.classList.remove("sin-foto");
-        grande.src = c.foto;
-        grande.alt = p.nombre + " " + c.nombre;
-        letra.innerHTML = letreroColor(c);
-
-        var nota = document.getElementById("aviso-encargo");
-        if (nota) nota.hidden = !c.encargo;
-
-        var consultar = document.getElementById("ficha-consultar");
-        if (consultar) consultar.textContent = textoDelBoton(c);
+        elegirColor(Number(b.dataset.i), false);
       });
     });
+  }
+
+  // ---- El deslizador ----
+  // Un solo sitio donde se cambia de color. Da igual si vino de un clic
+  // en la muestra, de las flechas, de deslizar con el dedo o del teclado.
+  function elegirColor(i, traerALaVista) {
+    var cs = coloresAbiertos;
+    if (!cs.length) return;
+
+    if (i < 0) i = cs.length - 1;            // del primero salta al último
+    if (i >= cs.length) i = 0;               // y del último al primero
+
+    var c = cs[i];
+    indiceColor  = i;
+    colorElegido = c;
+
+    ficha.querySelectorAll(".muestra").forEach(function (otro) {
+      otro.classList.remove("activa");
+      otro.setAttribute("aria-pressed", "false");
+    });
+
+    var boton = ficha.querySelector('.muestra[data-i="' + i + '"]');
+    if (boton) {
+      boton.classList.add("activa");
+      boton.setAttribute("aria-pressed", "true");
+      boton.hidden = false;                  // si el buscador lo tenía oculto
+      if (traerALaVista) asomar(boton);
+    }
+
+    var grande = document.getElementById("ficha-foto");
+    var caja   = grande ? grande.closest(".foto") : null;
+    if (caja) caja.classList.remove("sin-foto");
+    if (grande) {
+      grande.src = c.foto;
+      grande.alt = productoAbierto.nombre + " " + c.nombre;
+    }
+
+    var letra = document.getElementById("color-elegido");
+    if (letra) letra.innerHTML = letreroColor(c);
+
+    var cuenta = document.getElementById("contador-n");
+    if (cuenta) cuenta.textContent = String(i + 1);
+
+    // en el celular el nombre de abajo queda lejos: va también en la foto
+    var rotulo = document.getElementById("contador-nombre");
+    if (rotulo) rotulo.textContent = c.nombre;
+
+    var nota = document.getElementById("aviso-encargo");
+    if (nota) nota.hidden = !c.encargo;
+
+    var consultar = document.getElementById("ficha-consultar");
+    if (consultar) consultar.textContent = textoDelBoton(c);
+  }
+
+  // Traer la muestra a la vista SIN mover la ventana entera: scrollIntoView
+  // arrastra también a los contenedores de arriba y la ficha se va de sitio.
+  function asomar(el) {
+    var cont = el.parentElement;
+    if (!cont || cont.scrollHeight <= cont.clientHeight) return;
+    var c = cont.getBoundingClientRect();
+    var e = el.getBoundingClientRect();
+    if (e.top < c.top) cont.scrollTop -= (c.top - e.top) + 10;
+    else if (e.bottom > c.bottom) cont.scrollTop += (e.bottom - c.bottom) + 10;
+  }
+
+  function engancharFlechas() {
+    var antes = document.getElementById("color-antes");
+    var sigue = document.getElementById("color-sigue");
+    if (antes) antes.addEventListener("click", function () { elegirColor(indiceColor - 1, true); });
+    if (sigue) sigue.addEventListener("click", function () { elegirColor(indiceColor + 1, true); });
+  }
+
+  // Deslizar con el dedo sobre la foto, como en la galería del celular.
+  function engancharDedo() {
+    var caja = document.querySelector(".ficha-foto");
+    if (!caja) return;
+    var x0 = null;
+
+    caja.addEventListener("touchstart", function (e) {
+      x0 = e.changedTouches[0].clientX;
+    }, { passive: true });
+
+    caja.addEventListener("touchend", function (e) {
+      if (x0 === null) return;
+      var corrido = e.changedTouches[0].clientX - x0;
+      x0 = null;
+      if (Math.abs(corrido) < 40) return;     // un roce no cuenta
+      elegirColor(indiceColor + (corrido < 0 ? 1 : -1), true);
+    }, { passive: true });
   }
 
   // Escribir "rojo" deja a la vista solo los rojos. No saca al elegido de
@@ -439,6 +526,8 @@
   }
 
   function cerrarFicha() {
+    coloresAbiertos = [];
+    productoAbierto = null;
     ventana.hidden = true;
     document.body.classList.remove("sin-scroll");
     if (ultimoFoco) ultimoFoco.focus();
@@ -448,6 +537,17 @@
     ventana.querySelectorAll("[data-cerrar]").forEach(function (b) {
       b.addEventListener("click", cerrarFicha);
     });
+    document.addEventListener("keydown", function (e) {
+      if (ventana.hidden || !coloresAbiertos.length) return;
+
+      // si está escribiendo en el buscador, las flechas son suyas
+      var don = document.activeElement;
+      if (don && /^(INPUT|TEXTAREA|SELECT)$/.test(don.tagName)) return;
+
+      if (e.key === "ArrowLeft")  { e.preventDefault(); elegirColor(indiceColor - 1, true); }
+      if (e.key === "ArrowRight") { e.preventDefault(); elegirColor(indiceColor + 1, true); }
+    });
+
     document.addEventListener("keydown", function (e) {
       if (e.key === "Escape" && !ventana.hidden) cerrarFicha();
     });
