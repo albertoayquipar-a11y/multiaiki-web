@@ -996,3 +996,15 @@ img { max-width: 100%; }
   .asesor-opcion { transition: none; }
   .asesor-opcion:hover { transform: none; }
 }
+
+/* Cuando la búsqueda da con un color ("pranna negro"), la tarjeta
+   enseña ESE color y lo dice con todas sus letras. */
+.color-hallado {
+  margin: 0 0 6px;
+  font-size: 17px;
+  color: var(--tinta-suave);
+}
+.color-hallado b {
+  color: var(--tinta);
+  font-weight: 700;
+}

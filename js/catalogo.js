@@ -165,6 +165,39 @@
     return palabras.every(function (w) { return limpio.indexOf(w) !== -1; });
   }
 
+  // "pranna negro" no es lo mismo que "pranna". Si una de las palabras
+  // es el nombre de un color, hay que enseñarle ESE color, no el primero
+  // del muestrario. Gana el nombre exacto: "rojo" antes que "rojo cerezo".
+  function colorBuscado(p, palabras) {
+    var cs = conFoto(p);
+    if (!cs.length || !palabras.length) return null;
+
+    var frase = palabras.join(" ");
+
+    // 1. el nombre completo del color está dentro de lo que escribió.
+    //    Gana el más largo: "verde esmeralda" le gana a "verde".
+    var dentro = null;
+    cs.forEach(function (c) {
+      var nombre = sinTildes(c.nombre);
+      if (frase.indexOf(nombre) === -1) return;
+      if (!dentro || nombre.length > sinTildes(dentro.nombre).length) dentro = c;
+    });
+    if (dentro) return dentro;
+
+    // 2. si no, basta con que una palabra aparezca en el nombre del
+    //    color: quien escribe "esmer" encuentra "Verde esmeralda".
+    var parcial = null;
+    cs.forEach(function (c) {
+      if (parcial) return;
+      var nombre = sinTildes(c.nombre);
+      palabras.forEach(function (w) {
+        if (!parcial && w.length >= 3 && nombre.indexOf(w) !== -1) parcial = c;
+      });
+    });
+
+    return parcial;
+  }
+
   function sinTildes(s) {
     return (s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
   }
@@ -184,11 +217,16 @@
   function dibujar() {
     var palabras = sinTildes(texto).split(/\s+/).filter(Boolean);
 
+    // se limpia en TODOS, no solo en los que pasan el filtro
+    productos.forEach(function (p) { p.colorHallado = null; });
+
     var lista = productos.filter(function (p) {
       if (filtro !== "todas" && p.familia !== filtro) return false;
       if (palabras.length && !coincide(p, palabras)) return false;
       return true;
     });
+
+    lista.forEach(function (p) { p.colorHallado = colorBuscado(p, palabras); });
 
     lista.sort(function (a, b) { return (b.destacado ? 1 : 0) - (a.destacado ? 1 : 0); });
 
@@ -206,18 +244,26 @@
   }
 
   function tarjeta(p) {
+    var hallado = p.colorHallado;
+    var foto = hallado ? hallado.foto : p.foto;
+
     var art = document.createElement("article");
     art.className = "tarjeta-producto";
     art.innerHTML =
       '<figure class="foto">' +
-        '<img src="' + p.foto + '" alt="' + p.nombre + '">' +
-        '<figcaption class="falta">Falta la foto <code>' + p.foto + '</code></figcaption>' +
+        '<img src="' + escapar(foto) + '" alt="' + escapar(p.nombre) +
+          (hallado ? " " + escapar(hallado.nombre) : "") + '">' +
+        '<figcaption class="falta">Falta la foto <code>' + escapar(foto) + '</code></figcaption>' +
         (p.destacado ? '<span class="sello">Destacado</span>' : '') +
       '</figure>' +
       '<div class="cuerpo">' +
         '<p class="familia">' + nombreFamilia(p.familia) + ' · ' + p.codigo + '</p>' +
         '<h3>' + p.nombre + '</h3>' +
-        '<p class="resumen">' + p.descripcion + '</p>' +
+        (hallado
+          ? '<p class="color-hallado">Lo tenemos en <b>' + escapar(hallado.nombre) + '</b>' +
+            (hallado.encargo ? ' <span class="sello-encargo">Por encargo</span>' : "") +
+            '</p>'
+          : '<p class="resumen">' + p.descripcion + '</p>') +
         tiraDeColores(p) +
         '<div class="acciones">' +
           '<button class="boton boton-linea" data-ver>Ver detalles</button>' +
@@ -225,9 +271,11 @@
         '</div>' +
       '</div>';
 
-    art.querySelector("[data-ver]").addEventListener("click", function () { abrirFicha(p); });
+    art.querySelector("[data-ver]").addEventListener("click", function () {
+      abrirFicha(p, hallado);
+    });
     art.querySelector("[data-consultar]").addEventListener("click", function () {
-      window.CONTACTO.abrir(p);
+      window.CONTACTO.abrir(hallado ? conColor(p, hallado) : p);
     });
     return art;
   }
@@ -255,11 +303,18 @@
   }
 
   /* ---------- Ficha en ventana (no se cambia de página) ---------- */
-  function abrirFicha(p) {
+  function abrirFicha(p, colorInicial) {
     ultimoFoco = document.activeElement;
 
     var muestras = conFoto(p);
-    var elegido  = muestras.length ? muestras[0] : null;
+
+    // si vino buscando "pranna negro", la ficha arranca en Negro
+    var i0 = 0;
+    if (colorInicial) {
+      muestras.forEach(function (c, i) { if (c.id === colorInicial.id) i0 = i; });
+    }
+
+    var elegido  = muestras.length ? muestras[i0] : null;
     var primera  = elegido ? elegido.foto : p.foto;
 
     ficha.innerHTML =
@@ -273,8 +328,8 @@
                 '<button type="button" class="flecha flecha-sigue" id="color-sigue"' +
                   ' aria-label="Color siguiente">\u203a</button>' +
                 '<p class="contador-color" id="contador-color">' +
-                  '<b id="contador-nombre">' + escapar(muestras[0].nombre) + '</b>' +
-                  '<span class="contador-n"><b id="contador-n">1</b> / ' +
+                  '<b id="contador-nombre">' + escapar(muestras[i0].nombre) + '</b>' +
+                  '<span class="contador-n"><b id="contador-n">' + (i0 + 1) + '</b> / ' +
                     muestras.length + '</span>' +
                 '</p>'
               : "") +
@@ -285,7 +340,7 @@
           '<p class="etiqueta">' + nombreFamilia(p.familia) + ' · ' + p.codigo + '</p>' +
           '<h2 id="ficha-nombre">' + p.nombre + '</h2>' +
           '<p class="resumen">' + p.descripcion + '</p>' +
-          muestrario(p, muestras) +
+          muestrario(p, muestras, i0) +
           bloque("Características", (p.caracteristicas || []).join(" · ")) +
           (muestras.length ? "" : bloque("Colores", nombresColor(p).join(", "))) +
           bloque("Medidas", p.medidas) +
@@ -298,7 +353,7 @@
         '</div>' +
       '</div>';
 
-    if (muestras.length) armarMuestrario(p, muestras);
+    if (muestras.length) armarMuestrario(p, muestras, i0);
 
     document.getElementById("ficha-consultar").addEventListener("click", function () {
       cerrarFicha();
@@ -309,6 +364,11 @@
     ventana.hidden = false;
     document.body.classList.add("sin-scroll");
     ventana.querySelector(".ventana-cerrar").focus();
+
+    // recién ahora la ventana tiene alto: ahora sí se puede asomar la
+    // muestra elegida (si vino buscando "pranna negro", está por el 52)
+    var activa = ficha.querySelector(".muestra.activa");
+    if (activa) asomar(activa);
   }
 
   // ---- Muestrario de colores ----
@@ -325,12 +385,13 @@
       .normalize("NFD").replace(/[̀-ͯ]/g, "");
   }
 
-  function muestrario(p, muestras) {
+  function muestrario(p, muestras, i0) {
     if (!muestras.length) return "";
+    i0 = i0 || 0;
     var botones = muestras.map(function (c, i) {
-      return '<button type="button" class="muestra' + (i === 0 ? " activa" : "") +
+      return '<button type="button" class="muestra' + (i === i0 ? " activa" : "") +
              (c.encargo ? " encargo" : "") + '"' +
-             ' data-i="' + i + '" aria-pressed="' + (i === 0) + '"' +
+             ' data-i="' + i + '" aria-pressed="' + (i === i0) + '"' +
              ' data-busca="' + escapar(sinTildes(c.nombre)) + '"' +
              ' title="' + escapar(c.nombre) + (c.encargo ? " (por encargo)" : "") + '">' +
              '<span class="muestra-foto" style="background-color:' +
@@ -361,25 +422,31 @@
                'Ningún color se llama así. Borra lo escrito para verlos todos.' +
              '</p>' +
              '<p class="color-elegido" id="color-elegido" role="status">' +
-               letreroColor(muestras[0]) +
+               letreroColor(muestras[i0]) +
              '</p>' +
              '<p class="aviso-encargo" id="aviso-encargo"' +
-               (muestras[0].encargo ? "" : " hidden") + '>' +
+               (muestras[i0].encargo ? "" : " hidden") + '>' +
                'Este color lo trabajamos, pero hoy no está en tienda. ' +
                'Escríbenos y te decimos en cuánto lo conseguimos.' +
              '</p>' +
            '</div>';
   }
 
-  function armarMuestrario(p, muestras) {
+  function armarMuestrario(p, muestras, i0) {
+    i0 = i0 || 0;
     productoAbierto = p;
     coloresAbiertos = muestras;
-    indiceColor     = 0;
-    colorElegido    = muestras[0];
+    indiceColor     = i0;
+    colorElegido    = muestras[i0];
 
     engancharBuscador();
     engancharFlechas();
     engancharDedo();
+
+    var cuenta = document.getElementById("contador-n");
+    if (cuenta) cuenta.textContent = String(i0 + 1);
+    var rotulo = document.getElementById("contador-nombre");
+    if (rotulo) rotulo.textContent = muestras[i0].nombre;
 
     ficha.querySelectorAll(".muestra").forEach(function (b) {
       b.addEventListener("click", function () {
