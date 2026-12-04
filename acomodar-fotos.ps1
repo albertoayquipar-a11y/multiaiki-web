@@ -4,6 +4,13 @@
 #  Agarra lo que haya en la carpeta "fotos", lo endereza, lo
 #  achica para que la web cargue rápido y lo sube a internet.
 #
+#  Hace dos cosas:
+#    1. Las fotos sueltas de la web (portada, tienda, categorías
+#       y las de cada producto).
+#    2. Los MUESTRARIOS de color. Cualquier archivo que se llame
+#       "pranna-<color>.webp" se vuelve un color de Pranna, solo.
+#       No hay que tocar código: se deja la foto y listo.
+#
 #  No se usa a mano: se abre con el botón PONER-FOTOS.bat
 # ============================================================
 
@@ -20,11 +27,12 @@ $raiz    = Split-Path -Parent $MyInvocation.MyCommand.Path
 $carpeta = Join-Path $raiz "fotos"
 $guarda  = Join-Path $carpeta "originales"
 
-$ANCHO_MAX = 1600       # px — más que esto no se nota en pantalla
-$PESO_MAX  = 500KB      # arriba de esto la web empieza a arrastrarse
-$CALIDAD   = 82
+$ANCHO_MAX  = 1600      # px — más que esto no se nota en pantalla
+$ANCHO_MINI = 400       # px — el botoncito del muestrario
+$PESO_MAX   = 500KB     # arriba de esto la web empieza a arrastrarse
+$CALIDAD    = 82
 
-# Las fotos que la web espera, en el orden en que importan.
+# Las fotos sueltas que la web espera, en el orden en que importan.
 $esperadas = @(
   @{ n = "portada";          q = "LA PORTADA"; d = "el estante lleno o los rollos parados" },
   @{ n = "tienda";           q = "LA PORTADA"; d = "la tienda por dentro" },
@@ -48,18 +56,19 @@ $esperadas = @(
 $EXT = @(".jpg", ".jpeg", ".png", ".bmp", ".webp")
 
 Add-Type -AssemblyName System.Drawing
+Add-Type -AssemblyName PresentationCore
+Add-Type -AssemblyName WindowsBase
 
 function Escribir($texto, $color) {
   if ($color) { Write-Host $texto -ForegroundColor $color } else { Write-Host $texto }
 }
 
+if (-not (Test-Path -LiteralPath $carpeta)) { New-Item -ItemType Directory -Path $carpeta | Out-Null }
+
 # Se lista la carpeta una sola vez. Importa leer el nombre REAL del archivo:
 # si uno pregunta por "telas.jpg", Windows contesta igual aunque en el disco
 # diga "TELAS.JPG" — y en internet esas dos no son la misma.
-$enLaCarpeta = @()
-if (Test-Path -LiteralPath $carpeta) {
-  $enLaCarpeta = @(Get-ChildItem -LiteralPath $carpeta -File)
-}
+$enLaCarpeta = @(Get-ChildItem -LiteralPath $carpeta -File)
 
 function Buscar-Foto($nombre) {
   foreach ($e in $EXT) {
@@ -116,15 +125,61 @@ function Acomodar($archivo, $destino) {
   finally { $img.Dispose() }
 }
 
+# Hace el botoncito del muestrario y saca el color promedio.
+# Usa el decodificador de Windows, que sí entiende .webp.
+function Hacer-Mini($archivo, $destinoMini) {
+  $dec = [System.Windows.Media.Imaging.BitmapDecoder]::Create(
+            (New-Object System.Uri($archivo.FullName)), 'None', 'OnLoad')
+  $fr = $dec.Frames[0]
+
+  $e = $ANCHO_MINI / $fr.PixelWidth
+  if ($e -gt 1) { $e = 1 }
+  $tr = New-Object System.Windows.Media.ScaleTransform $e, $e
+  $chico = New-Object System.Windows.Media.Imaging.TransformedBitmap $fr, $tr
+
+  $enc = New-Object System.Windows.Media.Imaging.JpegBitmapEncoder
+  $enc.QualityLevel = $CALIDAD
+  $enc.Frames.Add([System.Windows.Media.Imaging.BitmapFrame]::Create($chico))
+  $fs = [System.IO.File]::Create($destinoMini)
+  $enc.Save($fs)
+  $fs.Close()
+
+  # 16x9 pixeles para el color promedio
+  $sx = 16 / $fr.PixelWidth
+  $sy = 9  / $fr.PixelHeight
+  $tr2 = New-Object System.Windows.Media.ScaleTransform $sx, $sy
+  $tiny = New-Object System.Windows.Media.Imaging.TransformedBitmap $fr, $tr2
+  $conv = New-Object System.Windows.Media.Imaging.FormatConvertedBitmap $tiny, ([System.Windows.Media.PixelFormats]::Bgra32), $null, 0
+  $stride = $conv.PixelWidth * 4
+  $px = New-Object byte[] ($stride * $conv.PixelHeight)
+  $conv.CopyPixels($px, $stride, 0)
+  $r = 0; $g = 0; $b = 0
+  for ($i = 0; $i -lt $px.Length; $i += 4) { $b += $px[$i]; $g += $px[$i+1]; $r += $px[$i+2] }
+  $n = $px.Length / 4
+  $rr = [int]($r/$n); $gg = [int]($g/$n); $bb = [int]($b/$n)
+
+  return @{
+    tono = "#" + ("{0:x2}" -f $rr) + ("{0:x2}" -f $gg) + ("{0:x2}" -f $bb)
+    luz  = 0.2126*$rr + 0.7152*$gg + 0.0722*$bb
+  }
+}
+
+function Bonito($texto) {
+  $t = $texto -replace '-', ' '
+  if ($t.Length -eq 0) { return $t }
+  return $t.Substring(0,1).ToUpper() + $t.Substring(1)
+}
+
 Escribir ""
 Escribir "  ================================================" "Cyan"
 Escribir "   FOTOS DE LA WEB MULTIAIKI" "Cyan"
 Escribir "  ================================================" "Cyan"
 Escribir ""
 Escribir "  Carpeta: $carpeta"
-Escribir ""
 
-if (-not (Test-Path -LiteralPath $carpeta)) { New-Item -ItemType Directory -Path $carpeta | Out-Null }
+# =============================================================
+#  PARTE 1 — las fotos sueltas
+# =============================================================
 
 $listas   = @()
 $faltan   = @()
@@ -147,7 +202,6 @@ foreach ($f in $esperadas) {
     continue
   }
 
-  # ¿Hay dos con el mismo nombre y distinta extensión?
   $repetidas = @()
   foreach ($e in $EXT) {
     foreach ($a in $enLaCarpeta) {
@@ -166,14 +220,13 @@ foreach ($f in $esperadas) {
     continue
   }
 
-  # ¿Hace falta acomodarla? (pesada, grandota, o no es .jpg)
   $medidas = $null
   try {
     $probe = [System.Drawing.Image]::FromFile($archivo.FullName)
     $medidas = @{ w = $probe.Width; h = $probe.Height }
     $probe.Dispose()
   } catch {
-    $avisos += "No pude abrir '$($archivo.Name)'. ¿Está dañada o es un formato raro (webp)? La web la va a mostrar igual, pero sin achicar."
+    $avisos += "No pude abrir '$($archivo.Name)' para achicarla. La web la va a mostrar igual."
     $listas += $f
     Escribir ("  [x]  {0,-20} {1}  (no la pude achicar)" -f $f.n, $archivo.Name) "Green"
     continue
@@ -194,8 +247,6 @@ foreach ($f in $esperadas) {
 
   $r = Acomodar $archivo $destino
   if (-not (Test-Path -LiteralPath $guarda)) { New-Item -ItemType Directory -Path $guarda | Out-Null }
-
-  # El original se guarda, nunca se pierde.
   Move-Item -LiteralPath $archivo.FullName -Destination (Join-Path $guarda $archivo.Name) -Force
   Move-Item -LiteralPath $r.temporal -Destination $destino -Force
 
@@ -206,16 +257,142 @@ foreach ($f in $esperadas) {
             $f.n, $r.ancho, $r.alto, [int]($nuevo.Length/1KB), [int]($archivo.Length/1KB)) "Green"
 }
 
+# =============================================================
+#  PARTE 2 — los muestrarios de color
+# =============================================================
+
+$jsProductos = Join-Path $raiz "js\productos.js"
+$prefijos = @()
+if (Test-Path -LiteralPath $jsProductos) {
+  $txt = Get-Content -Raw -LiteralPath $jsProductos
+  $prefijos = @([regex]::Matches($txt, 'carpetaColores:\s*"([a-z0-9\-]+)"') |
+                ForEach-Object { $_.Groups[1].Value } | Select-Object -Unique)
+}
+
+$nombresSueltos = $esperadas | ForEach-Object { $_.n }
+$grupos = @{}
+$huerfanas = @()
+
+# Se vuelve a listar: la parte 1 pudo renombrar archivos.
+$enLaCarpeta = @(Get-ChildItem -LiteralPath $carpeta -File |
+                 Where-Object { $EXT -contains $_.Extension.ToLower() -and $_.BaseName -notlike "*-mini" })
+
+foreach ($a in $enLaCarpeta) {
+  $base = $a.BaseName.ToLower()
+  if ($nombresSueltos -contains $base) { continue }
+
+  $mio = $null
+  foreach ($p in $prefijos) {
+    if ($base.StartsWith("$p-")) { $mio = $p; break }
+  }
+  if ($null -eq $mio) { $huerfanas += $a.Name; continue }
+
+  if (-not $grupos.ContainsKey($mio)) { $grupos[$mio] = @() }
+  $grupos[$mio] += $a
+}
+
+$lineasJs = @()
+$nuevosColores = @()
+
+foreach ($p in ($grupos.Keys | Sort-Object)) {
+  Escribir ""
+  Escribir "  --- MUESTRARIO: $p ---" "DarkGray"
+
+  $colores = @()
+  foreach ($a in ($grupos[$p] | Sort-Object Name)) {
+    $base = $a.BaseName.ToLower()
+    $mini = Join-Path $carpeta "$base-mini.jpg"
+    $hayQueHacerlo = (-not (Test-Path -LiteralPath $mini)) -or
+                     ((Get-Item -LiteralPath $mini).LastWriteTime -lt $a.LastWriteTime)
+
+    if ($SoloRevisar) { $hayQueHacerlo = $false }
+
+    try {
+      if ($hayQueHacerlo) {
+        $info = Hacer-Mini $a $mini
+        $nuevosColores += $base
+      } else {
+        $info = Hacer-Mini $a ($mini + ".tmp")   # solo para el tono
+        Remove-Item -LiteralPath ($mini + ".tmp") -Force -ErrorAction SilentlyContinue
+      }
+    } catch {
+      $avisos += "No pude leer '$($a.Name)': $($_.Exception.Message)"
+      continue
+    }
+
+    $nombre = Bonito ($base.Substring($p.Length + 1))
+    $colores += [pscustomobject]@{
+      nombre = $nombre
+      tono   = $info.tono
+      luz    = $info.luz
+      foto   = "fotos/$($a.Name)"
+      mini   = "fotos/$base-mini.jpg"
+    }
+
+    $marca = if ($hayQueHacerlo) { "nuevo" } else { "ya estaba" }
+    Escribir ("  [x]  {0,-18} {1}  ({2})" -f $nombre, $info.tono, $marca) "Green"
+  }
+
+  if ($colores.Count -eq 0) { continue }
+
+  # Del más claro al más oscuro: queda ordenado sin que nadie lo ordene.
+  $colores = $colores | Sort-Object -Property luz -Descending
+
+  $items = $colores | ForEach-Object {
+    '    { nombre: "' + $_.nombre + '", tono: "' + $_.tono +
+    '", foto: "' + $_.foto + '", mini: "' + $_.mini + '" }'
+  }
+  $lineasJs += '  "' + $p + '": [' + "`r`n" + ($items -join ",`r`n") + "`r`n  ]"
+}
+
+if (-not $SoloRevisar) {
+  $js = @"
+/* ===========================================================
+   MULTIAIKI — los colores que hay en la carpeta de fotos
+
+   ¡ESTE ARCHIVO SE ESCRIBE SOLO! Lo genera PONER-FOTOS.bat
+   mirando la carpeta "fotos". No lo edites a mano: en la
+   próxima corrida se pierde lo que escribas.
+
+   ¿Quieres un color nuevo? Deja la foto en fotos\ con el
+   nombre "<producto>-<color>.webp" y aprieta el botón.
+   =========================================================== */
+
+window.COLORES_ENCONTRADOS = {
+$($lineasJs -join ",`r`n")
+};
+"@
+  [System.IO.File]::WriteAllText((Join-Path $raiz "js\colores.js"), $js,
+                                 (New-Object System.Text.UTF8Encoding($false)))
+}
+
+# =============================================================
+#  Resumen
+# =============================================================
+
 Escribir ""
 Escribir "  ------------------------------------------------"
-Escribir ("   Listas: {0} de {1}" -f $listas.Count, $esperadas.Count) "Cyan"
+Escribir ("   Fotos sueltas: {0} de {1}" -f $listas.Count, $esperadas.Count) "Cyan"
+foreach ($p in ($grupos.Keys | Sort-Object)) {
+  Escribir ("   Muestrario {0}: {1} colores" -f $p, $grupos[$p].Count) "Cyan"
+}
 if ($tocadas.Count -gt 0) {
   Escribir ("   Acomodadas ahora: {0}" -f ($tocadas -join ", "))
   Escribir "   Los originales quedaron en fotos\originales\"
 }
+if ($nuevosColores.Count -gt 0) {
+  Escribir ("   Colores nuevos: {0}" -f ($nuevosColores -join ", ")) "Green"
+}
 if ($faltan.Count -gt 0) {
-  Escribir ("   Faltan {0}:" -f $faltan.Count) "Yellow"
+  Escribir ("   Faltan {0} fotos sueltas:" -f $faltan.Count) "Yellow"
   foreach ($f in $faltan) { Escribir ("     - {0}.jpg   {1}" -f $f.n, $f.d) "Yellow" }
+}
+if ($huerfanas.Count -gt 0) {
+  Escribir ""
+  Escribir "   No sé de qué producto son estas fotos:" "Magenta"
+  foreach ($h in $huerfanas) { Escribir "     - $h" "Magenta" }
+  Escribir "   Para que entren a un muestrario, el nombre tiene que empezar" "Magenta"
+  Escribir "   con el prefijo del producto. Hoy existen: $($prefijos -join ', ')" "Magenta"
 }
 foreach ($a in $avisos) { Escribir "   OJO: $a" "Magenta" }
 Escribir "  ------------------------------------------------"
@@ -223,7 +400,7 @@ Escribir ""
 
 if ($SoloRevisar) { exit 0 }
 
-if ($listas.Count -eq 0) {
+if ($listas.Count -eq 0 -and $grupos.Count -eq 0) {
   Escribir "  Todavía no hay ninguna foto en la carpeta." "Yellow"
   Escribir "  Copia tus fotos ahí con los nombres de arriba y vuelve a correr esto."
   Escribir ""
@@ -250,7 +427,7 @@ Escribir ""
 Escribir "  Subiendo..." "Cyan"
 Push-Location $raiz
 try {
-  git add fotos
+  git add fotos js/colores.js
   $hay = git diff --cached --name-only
   if ([string]::IsNullOrWhiteSpace($hay)) {
     Escribir "  No hay fotos nuevas que subir: la web ya tiene estas." "Yellow"

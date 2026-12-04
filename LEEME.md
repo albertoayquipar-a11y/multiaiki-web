@@ -37,6 +37,7 @@ Y abres `http://localhost:4600`. Para parar: `Ctrl+C`.
 | `PROBAR-NUBE.bat` | Revisa que la nube esté bien. No cambia nada. |
 | `DESIGN.md` | La guía visual. Quien cambie el diseño, que lea esto primero. |
 | `PONER-FOTOS.bat` | **El botón de las fotos.** Abre la carpeta, acomoda lo que pongas y lo sube. |
+| `js/colores.js` | **Se escribe solo.** Los colores que el botón encontró en `fotos/`. |
 | `fotos/` | Las fotos. Lee `fotos/LEEME.txt`: ahí están los nombres exactos. |
 | `logo-multiaiki*.png` | El logo, en dos versiones: la normal y la clara para fondo oscuro. |
 
@@ -60,11 +61,15 @@ Hay **dos listas** en ese archivo:
 - `PRODUCTOS_DEMO` — los 12 de relleno. Su ficha avisa "datos de demostración".
   Se borran el día que ya no hagan falta.
 
-**Un producto con muchos colores**: en vez de una lista de nombres, el campo
-`colores` lleva `{ nombre, tono, foto, mini }` por color. La ficha arma sola el
-muestrario: se toca un color y cambia la foto grande, sin salir de la ventana.
-El `tono` es el color promedio (se ve mientras carga la foto) y `mini` es la
-misma foto chiquita para el botón.
+**Un producto con muchos colores** (como Pranna) no lleva los colores escritos
+aquí: lleva `carpetaColores: "pranna"`. Los colores salen SOLOS de la carpeta
+de fotos — cada archivo `pranna-<color>.webp` es un color.
+
+Para agregar uno: deja la foto en `fotos/` con ese nombre y aprieta
+**PONER-FOTOS.bat**. El botón le hace la versión chiquita, le mide el color
+promedio, los ordena del más claro al más oscuro y escribe `js/colores.js`.
+Ese archivo **se genera solo**, no se edita a mano. Para quitar un color,
+borra su foto y vuelve a apretar el botón.
 
 > No hay precios a propósito: cambian seguido y una web con precios viejos hace
 > perder clientes.

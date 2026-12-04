@@ -10,12 +10,28 @@ falta. Es a propósito: nunca se pone una foto de banco de imágenes, se nota y
 resta.
 
 
-YA ESTÁN: PRANNA
------------------
-Las 12 fotos de los colores de Pranna ya están aquí, como pranna-<color>.webp
-más su pranna-<color>-mini.jpg (la chiquita del botón del muestrario).
-Para agregar un color nuevo: pon la foto con ese mismo patrón de nombre y
-agrega la línea en js/productos.js, dentro de "colores" de Pranna.
+MUESTRARIOS DE COLOR (lo de Pranna)
+-----------------------------------
+Un producto puede tener muchos colores con su foto. En la ficha salen como
+botoncitos: se toca uno y cambia la foto grande.
+
+PARA AGREGAR UN COLOR NUEVO, tú solo:
+  1. Deja la foto en esta carpeta con el nombre  pranna-<color>.webp
+     (ejemplos: pranna-verde-militar.jpg, pranna-gris-perla.png)
+     Vale .jpg, .png o .webp. Las palabras van con guion, sin tildes.
+  2. Doble clic a PONER-FOTOS.bat.
+  3. Responde S cuando pregunte si sube.
+
+Eso es todo. El botón le saca la foto chiquita para el botón, le mide el
+color promedio, lo ordena del más claro al más oscuro y lo escribe en
+js/colores.js. Ese archivo SE ESCRIBE SOLO: no lo edites.
+
+Para QUITAR un color: borra su foto de esta carpeta y vuelve a apretar el
+botón. Desaparece de la web.
+
+Si dejas una foto con un prefijo que no existe (por ejemplo chenille-rojo),
+el botón te avisa que no sabe de qué producto es. Un producto NUEVO con
+muestrario sí necesita que lo demos de alta una vez en js/productos.js.
 
 LOS NOMBRES
 -----------

@@ -20,12 +20,13 @@
      familia       espumas | telas | cueros
      descripcion   una o dos líneas, en criollo
      caracteristicas  lista corta
-     colores       o bien nombres sueltos:  ["Negro", "Blanco"]
-                   o bien colores CON FOTO, y entonces la ficha
-                   arma el muestrario para tocar y cambiar:
-                     { nombre, tono, foto, mini }
-                   tono = el color promedio, se ve mientras carga
-                   mini = la misma foto chiquita, para el botoncito
+     colores       nombres sueltos:  ["Negro", "Blanco"]
+     carpetaColores  para los que tienen muchos colores con foto.
+                   Dices el prefijo ("pranna") y los colores salen
+                   SOLOS de la carpeta de fotos: cada archivo
+                   "pranna-<color>.webp" se vuelve un color del
+                   muestrario. Los arma PONER-FOTOS.bat y los deja
+                   escritos en js/colores.js (ese no se toca a mano).
      medidas       ancho, espesor, presentación...
      aplicaciones  para qué se usa (también se busca por aquí)
      foto          ruta dentro de fotos/  (si no existe, sale el hueco marcado)
@@ -43,21 +44,10 @@ window.PRODUCTOS_REALES = [
     codigo: "PRANNA",
     nombre: "Pranna",
     familia: "cueros",
-    descripcion: "Doce colores. Las fotos son del material real, tomadas de cerca: toca un color y lo ves en grande.",
-    colores: [
-      { nombre: "Blanco puro", tono: "#c7bfb9", foto: "fotos/pranna-blanco-puro.webp", mini: "fotos/pranna-blanco-puro-mini.jpg" },
-      { nombre: "Blanco nieve", tono: "#aba1a4", foto: "fotos/pranna-blanco-nieve.webp", mini: "fotos/pranna-blanco-nieve-mini.jpg" },
-      { nombre: "Almendra", tono: "#aead99", foto: "fotos/pranna-almendra.webp", mini: "fotos/pranna-almendra-mini.jpg" },
-      { nombre: "Alaska", tono: "#929aa3", foto: "fotos/pranna-alaska.webp", mini: "fotos/pranna-alaska-mini.jpg" },
-      { nombre: "Beige", tono: "#9f7e62", foto: "fotos/pranna-beige.webp", mini: "fotos/pranna-beige-mini.jpg" },
-      { nombre: "Camel", tono: "#5f3c19", foto: "fotos/pranna-camel.webp", mini: "fotos/pranna-camel-mini.jpg" },
-      { nombre: "Caramelo", tono: "#664b32", foto: "fotos/pranna-caramelo.webp", mini: "fotos/pranna-caramelo-mini.jpg" },
-      { nombre: "Capuchino", tono: "#4d3c2c", foto: "fotos/pranna-capuchino.webp", mini: "fotos/pranna-capuchino-mini.jpg" },
-      { nombre: "Bronce", tono: "#432e25", foto: "fotos/pranna-bronce.webp", mini: "fotos/pranna-bronce-mini.jpg" },
-      { nombre: "Azul rey", tono: "#042957", foto: "fotos/pranna-azul-rey.webp", mini: "fotos/pranna-azul-rey-mini.jpg" },
-      { nombre: "Azul", tono: "#1d2b3c", foto: "fotos/pranna-azul.webp", mini: "fotos/pranna-azul-mini.jpg" },
-      { nombre: "Azul oscuro", tono: "#1e262e", foto: "fotos/pranna-azul-oscuro.webp", mini: "fotos/pranna-azul-oscuro-mini.jpg" }
-    ],
+    descripcion: "Las fotos son del material real, tomadas de cerca. Toca un color y lo ves en grande.",
+    // Los colores NO se escriben aquí: salen solos de la carpeta de fotos.
+    // Basta con dejar ahí "pranna-<color>.webp" y apretar PONER-FOTOS.bat.
+    carpetaColores: "pranna",
     foto: "fotos/pranna-camel.webp",
     destacado: true
   }
@@ -221,6 +211,25 @@ window.PRODUCTOS_DEMO = [
 // Lo de demostración queda marcado, para que su ficha lo avise.
 window.PRODUCTOS_DEMO.forEach(function (p) { p.demo = true; });
 
+// A los productos con "carpetaColores" se les pegan los colores que el
+// botón encontró en la carpeta de fotos (js/colores.js). Si ese archivo
+// no está, el producto sale igual, nomás sin muestrario.
+function pegarColoresDeLaCarpeta(lista) {
+  var hallados = window.COLORES_ENCONTRADOS || {};
+  lista.forEach(function (p) {
+    if (!p.carpetaColores) return;
+    var cs = hallados[p.carpetaColores];
+    if (cs && cs.length) {
+      p.colores = cs;
+      // Si no se eligió una foto a mano, manda el primer color.
+      if (!p.foto) p.foto = cs[0].foto;
+    }
+  });
+  return lista;
+}
+
 window.traerProductos = async function () {
-  return window.PRODUCTOS_REALES.concat(window.PRODUCTOS_DEMO);
+  return pegarColoresDeLaCarpeta(
+    window.PRODUCTOS_REALES.concat(window.PRODUCTOS_DEMO)
+  );
 };
