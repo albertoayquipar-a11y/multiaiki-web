@@ -26,11 +26,12 @@ Y abres `http://localhost:4600`. Para parar: `Ctrl+C`.
 | Archivo | Qué es |
 |---|---|
 | `index.html` | **La página entera.** Todos los textos están aquí adentro. |
-| `js/productos.js` | **El catálogo.** Los 12 materiales de demostración. Es el archivo que más vas a tocar. |
+| `js/productos.js` | **El catálogo.** Pranna (real) y 12 materiales de demostración. Es el archivo que más vas a tocar. |
 | `estilos.css` | Colores, tipografías y acomodo. |
 | `js/config.js` | WhatsApp, dirección y los datos de la nube. |
 | `js/web.js` | Enlaces, menú del celular, fotos que faltan y textos de la nube. |
 | `js/catalogo.js` | Categorías, buscador, filtros y la ficha del producto. |
+| `js/asesoria.js` | **Qué material le conviene al cliente.** La tabla de recomendaciones; se edita a mano. |
 | `js/contacto.js` | La ventana de contacto y el formulario. |
 | `panel.html` | El panel para cambiar textos y fotos sin tocar código. |
 | `CONECTAR-NUBE.bat` | Pega los datos de Supabase, los prueba y los guarda. |
@@ -80,7 +81,49 @@ no se entera.
 
 ---
 
-## 4. Los textos y las fotos (el panel)
+## 4. La asesoría (qué material le conviene al cliente)
+
+El que entra a la web casi nunca sabe qué es un chenille o una napa.
+Sabe que va a tapizar los asientos de su auto. Por eso arriba del
+catálogo hay una sección que le pregunta dos cosas y le responde.
+
+Todo lo que dice sale de **`js/asesoria.js`**. Ese archivo SÍ se edita a
+mano (a diferencia de `js/colores.js`, que se escribe solo).
+
+Está escrito para que se entienda sin saber programar. Cada trabajo es
+un bloque así:
+
+```js
+{
+  id: "asientos",
+  nombre: "Asientos",                       // lo que ve el cliente
+  frase: "los asientos de mi auto",         // va en el mensaje de WhatsApp
+  recomienda: [
+    { familia: "cueros", porque: "Es lo que más se usa en asientos..." }
+  ]
+}
+```
+
+- **`familia`** solo puede ser `espumas`, `telas` o `cueros` (las de
+  `js/productos.js`). Si se escribe otra cosa, ese renglón sale con el
+  nombre crudo.
+- **`porque`** es la explicación que lee el cliente. Es lo más
+  importante del archivo: tiene que decir lo mismo que dirías tú en el
+  mostrador.
+- Para **agregar un trabajo nuevo** (carpas, colchones, lo que sea) se
+  copia un bloque entero de `proyectos` y se cambia. No hay que tocar
+  nada más.
+
+El título y el texto de arriba de esa sección sí se cambian desde el
+panel, como todo lo demás.
+
+El botón de WhatsApp manda el trabajo ya escrito: *"Voy a tapizar los
+asientos de mi auto y no sé qué material me conviene"*. Así sabes qué
+quiere el cliente antes de contestarle.
+
+---
+
+## 5. Los textos y las fotos (el panel)
 
 Entras a `tudominio.com/panel.html` con tu correo y clave de Supabase. Cambias
 lo que quieras y tocas **Guardar cambios**: la web pública lo muestra al
@@ -113,7 +156,7 @@ dejas vacía en el panel, desaparece sola.
 
 ---
 
-## 5. La web publicada
+## 6. La web publicada
 
 **Ya está en internet, gratis:**
 
@@ -152,7 +195,7 @@ La dirección vieja sigue funcionando y redirige sola a la nueva.
 
 ---
 
-## 6. La nube (Supabase) — ya está conectada
+## 7. La nube (Supabase) — ya está conectada
 
 Proyecto `multiate-web`. En `js/config.js` está la URL y la clave
 **publishable**, que es pública a propósito: lo que protege los datos son las
@@ -167,7 +210,7 @@ día necesitas sumar a alguien, créalo tú en Authentication → Users → Add 
 
 ---
 
-## 7. Lo que falta
+## 8. Lo que falta
 
 - **Las fotos.** Es lo que más cambia el resultado. Doble clic a
   **PONER-FOTOS.bat** y el resto va solo. Detalle en `fotos/LEEME.txt`.
