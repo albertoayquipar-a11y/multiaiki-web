@@ -18,7 +18,9 @@ botoncitos: se toca uno y cambia la foto grande.
 PARA AGREGAR UN COLOR NUEVO, tú solo:
   1. Deja la foto en esta carpeta con el nombre  pranna-<color>.webp
      (ejemplos: pranna-verde-militar.jpg, pranna-gris-perla.png)
-     Vale .jpg, .png o .webp. Las palabras van con guion, sin tildes.
+     Vale .jpg, .png o .webp.
+     TRANQUILO CON EL NOMBRE: si le pones espacios, mayúsculas o tildes
+     ("Pranna Celeste.webp"), el botón lo arregla solo y te avisa.
   2. Doble clic a PONER-FOTOS.bat.
   3. Responde S cuando pregunte si sube.
 

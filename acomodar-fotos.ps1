@@ -164,6 +164,28 @@ function Hacer-Mini($archivo, $destinoMini) {
   }
 }
 
+# Deja el nombre como lo necesita internet: minúsculas, sin tildes,
+# sin espacios. "Pranna Celeste.WEBP" -> "pranna-celeste.webp"
+function LimpiarNombre($nombre) {
+  $ext  = [System.IO.Path]::GetExtension($nombre).ToLower()
+  $base = [System.IO.Path]::GetFileNameWithoutExtension($nombre)
+
+  # separar las tildes de su letra y botarlas (á -> a, ñ -> n)
+  $base = $base.Normalize([System.Text.NormalizationForm]::FormD)
+  $sb = New-Object System.Text.StringBuilder
+  foreach ($ch in $base.ToCharArray()) {
+    $cat = [System.Globalization.CharUnicodeInfo]::GetUnicodeCategory($ch)
+    if ($cat -ne [System.Globalization.UnicodeCategory]::NonSpacingMark) {
+      [void]$sb.Append($ch)
+    }
+  }
+
+  $base = $sb.ToString().ToLower()
+  $base = $base -replace '[^a-z0-9]+', '-'
+  $base = $base -replace '^-+|-+$', ''
+  return $base + $ext
+}
+
 function Bonito($texto) {
   $t = $texto -replace '-', ' '
   if ($t.Length -eq 0) { return $t }
@@ -186,6 +208,37 @@ $faltan   = @()
 $tocadas  = @()
 $avisos   = @()
 $grupo    = ""
+
+# --- Antes que nada: arreglar los nombres ---
+# Nadie tiene por qué saber que en internet "Pranna Celeste.webp" y
+# "pranna-celeste.webp" no son lo mismo. Aquí se arregla solo.
+$renombradas = @()
+foreach ($a in @(Get-ChildItem -LiteralPath $carpeta -File)) {
+  if ($EXT -notcontains $a.Extension.ToLower()) { continue }
+
+  $limpio = LimpiarNombre $a.Name
+  if ($limpio -ceq $a.Name) { continue }
+
+  $yaHay = @(Get-ChildItem -LiteralPath $carpeta -File |
+             Where-Object { $_.Name -eq $limpio -and $_.FullName -ne $a.FullName })
+  if ($yaHay.Count -gt 0) {
+    $avisos += "No pude renombrar '$($a.Name)' a '$limpio' porque ese ya existe. Borra el que no sirva."
+    continue
+  }
+
+  # en dos pasos, porque Windows no distingue mayúsculas de minúsculas
+  $paso = Join-Path $carpeta ($limpio + ".renombrando")
+  Rename-Item -LiteralPath $a.FullName -NewName ($limpio + ".renombrando")
+  Rename-Item -LiteralPath $paso -NewName $limpio
+  $renombradas += "$($a.Name)  ->  $limpio"
+}
+
+if ($renombradas.Count -gt 0) {
+  Escribir ""
+  Escribir "  --- NOMBRES ARREGLADOS ---" "DarkGray"
+  foreach ($r in $renombradas) { Escribir "  $r" "Green" }
+  $enLaCarpeta = @(Get-ChildItem -LiteralPath $carpeta -File)
+}
 
 foreach ($f in $esperadas) {
   if ($f.q -ne $grupo) {
