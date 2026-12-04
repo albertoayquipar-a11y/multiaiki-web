@@ -437,6 +437,9 @@ try {
     Escribir ""
     Escribir "  LISTO. En uno o dos minutos se ven en:" "Green"
     Escribir "  https://albertoayquipar-a11y.github.io/multiaiki-web/" "Green"
+    Escribir ""
+    Escribir "  Si entras y lo ves igual que antes, el navegador te guardó la"
+    Escribir "  pagina vieja: recarga con Ctrl+F5 y ya."
   }
 }
 catch {
