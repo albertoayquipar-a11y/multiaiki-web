@@ -53,10 +53,19 @@ function Escribir($texto, $color) {
   if ($color) { Write-Host $texto -ForegroundColor $color } else { Write-Host $texto }
 }
 
+# Se lista la carpeta una sola vez. Importa leer el nombre REAL del archivo:
+# si uno pregunta por "telas.jpg", Windows contesta igual aunque en el disco
+# diga "TELAS.JPG" — y en internet esas dos no son la misma.
+$enLaCarpeta = @()
+if (Test-Path -LiteralPath $carpeta) {
+  $enLaCarpeta = @(Get-ChildItem -LiteralPath $carpeta -File)
+}
+
 function Buscar-Foto($nombre) {
   foreach ($e in $EXT) {
-    $p = Join-Path $carpeta ($nombre + $e)
-    if (Test-Path -LiteralPath $p) { return (Get-Item -LiteralPath $p) }
+    foreach ($a in $enLaCarpeta) {
+      if ($a.Name -eq ($nombre + $e)) { return $a }
+    }
   }
   return $null
 }
@@ -141,8 +150,9 @@ foreach ($f in $esperadas) {
   # ¿Hay dos con el mismo nombre y distinta extensión?
   $repetidas = @()
   foreach ($e in $EXT) {
-    $p = Join-Path $carpeta ($f.n + $e)
-    if (Test-Path -LiteralPath $p) { $repetidas += ($f.n + $e) }
+    foreach ($a in $enLaCarpeta) {
+      if ($a.Name -eq ($f.n + $e)) { $repetidas += $a.Name }
+    }
   }
   if ($repetidas.Count -gt 1) {
     $avisos += "Hay más de una '$($f.n)': $($repetidas -join ', '). La web usa $($archivo.Name); borra las otras."
@@ -172,8 +182,11 @@ foreach ($f in $esperadas) {
   $pesada  = $archivo.Length -gt $PESO_MAX
   $grandota= ([math]::Max($medidas.w, $medidas.h)) -gt $ANCHO_MAX
   $noEsJpg = $archivo.Extension.ToLower() -ne ".jpg"
+  # "FOTO.JPG" en internet NO es lo mismo que "foto.jpg": hay que pasarla
+  # a minúsculas o el servidor no la encuentra.
+  $malEscrita = $archivo.Name -cne ($f.n + ".jpg")
 
-  if (-not ($pesada -or $grandota -or $noEsJpg)) {
+  if (-not ($pesada -or $grandota -or $noEsJpg -or $malEscrita)) {
     $listas += $f
     Escribir ("  [x]  {0,-20} {1}  ({2}x{3}, {4} KB)" -f $f.n, $archivo.Name, $medidas.w, $medidas.h, [int]($archivo.Length/1KB)) "Green"
     continue

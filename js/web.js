@@ -69,7 +69,7 @@ window.WEB = (function () {
   // En vez de un cuadro roto, se ve un hueco rayado que dice qué falta.
   // Si la foto se llama .png o .jpeg en vez de .jpg, la buscamos igual.
   // Así nadie tiene que renombrar nada a mano.
-  var EXTENSIONES = [".jpg", ".jpeg", ".png", ".webp", ".JPG", ".JPEG", ".PNG"];
+  var EXTENSIONES = [".jpg", ".jpeg", ".png", ".webp", ".JPG"];
 
   function marcarFotos(raiz) {
     (raiz || document).querySelectorAll(".foto img").forEach(function (img) {
