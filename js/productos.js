@@ -1,11 +1,14 @@
 /* ===========================================================
    MULTIAIKI — los productos del catálogo
 
-   ⚠️ TODO LO DE ABAJO ES DEMOSTRACIÓN. Los nombres son reales del
-   rubro, pero las medidas, colores y características hay que
-   confirmarlas una por una antes de publicar. Ninguno lleva precio
-   a propósito: los precios cambian y una web con precios viejos
-   hace perder clientes.
+   Hay DOS listas:
+     PRODUCTOS_REALES  — material de verdad, con fotos del rollo.
+     PRODUCTOS_DEMO    — relleno mientras llegan los datos buenos.
+                         Sale con un aviso de "datos de demostración"
+                         en su ficha. Se borra cuando ya no haga falta.
+
+   Ninguno lleva precio a propósito: los precios cambian y una web
+   con precios viejos hace perder clientes.
 
    Esta lista vive aparte del resto del código justamente para que
    mañana salga de otro lado sin tocar la página: ver traerProductos()
@@ -17,7 +20,12 @@
      familia       espumas | telas | cueros
      descripcion   una o dos líneas, en criollo
      caracteristicas  lista corta
-     colores       lista de nombres de color
+     colores       o bien nombres sueltos:  ["Negro", "Blanco"]
+                   o bien colores CON FOTO, y entonces la ficha
+                   arma el muestrario para tocar y cambiar:
+                     { nombre, tono, foto, mini }
+                   tono = el color promedio, se ve mientras carga
+                   mini = la misma foto chiquita, para el botoncito
      medidas       ancho, espesor, presentación...
      aplicaciones  para qué se usa (también se busca por aquí)
      foto          ruta dentro de fotos/  (si no existe, sale el hueco marcado)
@@ -28,6 +36,31 @@ window.FAMILIAS = [
   { id: "espumas", nombre: "Espumas",             descripcion: "Planchas y retazos para asientos, respaldares y cojines." },
   { id: "telas",   nombre: "Telas para tapicería", descripcion: "Telas para forrar y tapizar, por metro o en rollo completo." },
   { id: "cueros",  nombre: "Cueros sintéticos",    descripcion: "Cuerinas y napa para muebles y tapicería automotriz." }
+];
+
+window.PRODUCTOS_REALES = [
+  {
+    codigo: "PRANNA",
+    nombre: "Pranna",
+    familia: "cueros",
+    descripcion: "Doce colores. Las fotos son del material real, tomadas de cerca: toca un color y lo ves en grande.",
+    colores: [
+      { nombre: "Blanco puro", tono: "#c7bfb9", foto: "fotos/pranna-blanco-puro.webp", mini: "fotos/pranna-blanco-puro-mini.jpg" },
+      { nombre: "Blanco nieve", tono: "#aba1a4", foto: "fotos/pranna-blanco-nieve.webp", mini: "fotos/pranna-blanco-nieve-mini.jpg" },
+      { nombre: "Almendra", tono: "#aead99", foto: "fotos/pranna-almendra.webp", mini: "fotos/pranna-almendra-mini.jpg" },
+      { nombre: "Alaska", tono: "#929aa3", foto: "fotos/pranna-alaska.webp", mini: "fotos/pranna-alaska-mini.jpg" },
+      { nombre: "Beige", tono: "#9f7e62", foto: "fotos/pranna-beige.webp", mini: "fotos/pranna-beige-mini.jpg" },
+      { nombre: "Camel", tono: "#5f3c19", foto: "fotos/pranna-camel.webp", mini: "fotos/pranna-camel-mini.jpg" },
+      { nombre: "Caramelo", tono: "#664b32", foto: "fotos/pranna-caramelo.webp", mini: "fotos/pranna-caramelo-mini.jpg" },
+      { nombre: "Capuchino", tono: "#4d3c2c", foto: "fotos/pranna-capuchino.webp", mini: "fotos/pranna-capuchino-mini.jpg" },
+      { nombre: "Bronce", tono: "#432e25", foto: "fotos/pranna-bronce.webp", mini: "fotos/pranna-bronce-mini.jpg" },
+      { nombre: "Azul rey", tono: "#042957", foto: "fotos/pranna-azul-rey.webp", mini: "fotos/pranna-azul-rey-mini.jpg" },
+      { nombre: "Azul", tono: "#1d2b3c", foto: "fotos/pranna-azul.webp", mini: "fotos/pranna-azul-mini.jpg" },
+      { nombre: "Azul oscuro", tono: "#1e262e", foto: "fotos/pranna-azul-oscuro.webp", mini: "fotos/pranna-azul-oscuro-mini.jpg" }
+    ],
+    foto: "fotos/pranna-camel.webp",
+    destacado: true
+  }
 ];
 
 window.PRODUCTOS_DEMO = [
@@ -185,6 +218,9 @@ window.PRODUCTOS_DEMO = [
    o leer un Google Sheet publicado. El resto de la página no se
    entera: solo pide la lista y la dibuja.
    ----------------------------------------------------------- */
+// Lo de demostración queda marcado, para que su ficha lo avise.
+window.PRODUCTOS_DEMO.forEach(function (p) { p.demo = true; });
+
 window.traerProductos = async function () {
-  return window.PRODUCTOS_DEMO;
+  return window.PRODUCTOS_REALES.concat(window.PRODUCTOS_DEMO);
 };

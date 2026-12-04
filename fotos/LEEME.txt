@@ -10,6 +10,13 @@ falta. Es a propósito: nunca se pone una foto de banco de imágenes, se nota y
 resta.
 
 
+YA ESTÁN: PRANNA
+-----------------
+Las 12 fotos de los colores de Pranna ya están aquí, como pranna-<color>.webp
+más su pranna-<color>-mini.jpg (la chiquita del botón del muestrario).
+Para agregar un color nuevo: pon la foto con ese mismo patrón de nombre y
+agrega la línea en js/productos.js, dentro de "colores" de Pranna.
+
 LOS NOMBRES
 -----------
 Lo único que importa es el NOMBRE. La extensión da igual: puede ser .jpg, .png

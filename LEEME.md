@@ -53,10 +53,21 @@ características, medidas y para qué sirve. Si un cliente escribe
 "cuero para auto", encuentra el automotriz aunque esas tres palabras no estén
 juntas en ningún lado.
 
-> ⚠️ Los 12 productos de hoy son **de demostración**. Los nombres son reales del
-> rubro, pero **las medidas y los colores hay que confirmarlos uno por uno**
-> antes de publicar. No hay precios a propósito: cambian seguido y una web con
-> precios viejos hace perder clientes.
+Hay **dos listas** en ese archivo:
+
+- `PRODUCTOS_REALES` — material de verdad, con fotos del rollo. Hoy: **Pranna**,
+  con sus 12 colores.
+- `PRODUCTOS_DEMO` — los 12 de relleno. Su ficha avisa "datos de demostración".
+  Se borran el día que ya no hagan falta.
+
+**Un producto con muchos colores**: en vez de una lista de nombres, el campo
+`colores` lleva `{ nombre, tono, foto, mini }` por color. La ficha arma sola el
+muestrario: se toca un color y cambia la foto grande, sin salir de la ventana.
+El `tono` es el color promedio (se ve mientras carga la foto) y `mini` es la
+misma foto chiquita para el botón.
+
+> No hay precios a propósito: cambian seguido y una web con precios viejos hace
+> perder clientes.
 
 El día que los productos salgan de la nube o de un Google Sheet, se cambia una
 sola función: `traerProductos()`, al final de ese archivo. El resto de la página

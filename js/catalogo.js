@@ -129,13 +129,34 @@
     }
   }
 
+  // Un color puede ser un texto suelto ("Negro") o venir con su foto
+  // ({ nombre, tono, foto, mini }). Aquí siempre salen los nombres.
+  function nombresColor(p) {
+    return (p.colores || []).map(function (c) {
+      return typeof c === "string" ? c : c.nombre;
+    });
+  }
+
+  // Solo los que traen foto arman muestrario.
+  function conFoto(p) {
+    return (p.colores || []).filter(function (c) {
+      return c && typeof c === "object" && c.foto;
+    });
+  }
+
+  function escapar(s) {
+    return String(s === undefined || s === null ? "" : s)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+
   // Busca en todo lo que el cliente podría escribir: nombre, código,
   // familia, color, características y para qué sirve.
   function coincide(p, palabras) {
     var paja = [
       p.nombre, p.codigo, p.descripcion,
-      nombreFamilia(p.familia),
-      (p.colores || []).join(" "),
+      nombreFamilia(p.familia), descripcionFamilia(p.familia),
+      nombresColor(p).join(" "),
       (p.caracteristicas || []).join(" "),
       (p.aplicaciones || []).join(" "),
       p.medidas
@@ -146,6 +167,12 @@
 
   function sinTildes(s) {
     return (s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+  }
+
+  // Así quien escribe "cuerina" encuentra los cueros sintéticos.
+  function descripcionFamilia(id) {
+    var f = familias.find(function (x) { return x.id === id; });
+    return f ? f.descripcion : "";
   }
 
   function nombreFamilia(id) {
@@ -191,6 +218,7 @@
         '<p class="familia">' + nombreFamilia(p.familia) + ' · ' + p.codigo + '</p>' +
         '<h3>' + p.nombre + '</h3>' +
         '<p class="resumen">' + p.descripcion + '</p>' +
+        tiraDeColores(p) +
         '<div class="acciones">' +
           '<button class="boton boton-linea" data-ver>Ver detalles</button>' +
           '<button class="boton boton-rojo" data-consultar>Consultar</button>' +
@@ -204,40 +232,123 @@
     return art;
   }
 
+  // Los cuadraditos de color de la tarjeta: se ve de un vistazo que hay
+  // surtido, sin cargar las fotos grandes.
+  function tiraDeColores(p) {
+    var cs = conFoto(p);
+    if (cs.length < 2) return "";
+    var puntos = cs.map(function (c) {
+      return '<span style="background:' + escapar(c.tono || "#999") + '"' +
+             ' title="' + escapar(c.nombre) + '"></span>';
+    }).join("");
+    return '<p class="tira-colores" aria-hidden="true">' + puntos + '</p>' +
+           '<p class="cuantos-colores">' + cs.length + ' colores</p>';
+  }
+
   /* ---------- Ficha en ventana (no se cambia de página) ---------- */
   function abrirFicha(p) {
     ultimoFoco = document.activeElement;
 
+    var muestras = conFoto(p);
+    var elegido  = muestras.length ? muestras[0] : null;
+    var primera  = elegido ? elegido.foto : p.foto;
+
     ficha.innerHTML =
       '<div class="ficha-reja">' +
-        '<figure class="foto ficha-foto">' +
-          '<img src="' + p.foto + '" alt="' + p.nombre + '">' +
-          '<figcaption class="falta">Falta la foto <code>' + p.foto + '</code></figcaption>' +
-        '</figure>' +
+        '<div>' +
+          '<figure class="foto ficha-foto">' +
+            '<img id="ficha-foto" src="' + escapar(primera) + '" alt="' + escapar(p.nombre) + '">' +
+            '<figcaption class="falta">Falta la foto <code>' + escapar(primera) + '</code></figcaption>' +
+          '</figure>' +
+        '</div>' +
         '<div>' +
           '<p class="etiqueta">' + nombreFamilia(p.familia) + ' · ' + p.codigo + '</p>' +
           '<h2 id="ficha-nombre">' + p.nombre + '</h2>' +
           '<p class="resumen">' + p.descripcion + '</p>' +
+          muestrario(p, muestras) +
           bloque("Características", (p.caracteristicas || []).join(" · ")) +
-          bloque("Colores", (p.colores || []).join(", ")) +
+          (muestras.length ? "" : bloque("Colores", nombresColor(p).join(", "))) +
           bloque("Medidas", p.medidas) +
           bloque("Se usa para", (p.aplicaciones || []).join(", ")) +
-          '<p class="demo">Datos de demostración: confirma medidas y colores antes de publicar.</p>' +
+          (p.demo ? '<p class="demo">Datos de demostración: confirma medidas y colores antes de publicar.</p>' : "") +
           '<div class="botones">' +
             '<button class="boton boton-rojo boton-grande" id="ficha-consultar">Consultar este material</button>' +
           '</div>' +
         '</div>' +
       '</div>';
 
+    if (muestras.length) armarMuestrario(p, muestras);
+
     document.getElementById("ficha-consultar").addEventListener("click", function () {
       cerrarFicha();
-      window.CONTACTO.abrir(p);
+      window.CONTACTO.abrir(colorElegido ? conColor(p, colorElegido) : p);
     });
 
     window.WEB.marcarFotos(ficha);
     ventana.hidden = false;
     document.body.classList.add("sin-scroll");
     ventana.querySelector(".ventana-cerrar").focus();
+  }
+
+  // ---- Muestrario de colores ----
+  // Cada color es un botón con su foto chiquita. Al tocarlo, la foto
+  // grande cambia. Nadie sale de la ficha ni se pierde dónde estaba.
+  var colorElegido = null;
+
+  function muestrario(p, muestras) {
+    if (!muestras.length) return "";
+    var botones = muestras.map(function (c, i) {
+      return '<button type="button" class="muestra' + (i === 0 ? " activa" : "") + '"' +
+             ' data-i="' + i + '" aria-pressed="' + (i === 0) + '"' +
+             ' style="background-color:' + escapar(c.tono || "#999") + '">' +
+             '<img src="' + escapar(c.mini || c.foto) + '" alt="" loading="lazy">' +
+             '<span class="solo-lectores">' + escapar(c.nombre) + '</span>' +
+             '</button>';
+    }).join("");
+
+    return '<div class="dato dato-colores">' +
+             '<span>Colores (' + muestras.length + ')</span>' +
+             '<div class="muestrario" role="group" aria-label="Colores de ' + escapar(p.nombre) + '">' +
+               botones +
+             '</div>' +
+             '<p class="color-elegido" id="color-elegido" role="status">' +
+               escapar(muestras[0].nombre) +
+             '</p>' +
+           '</div>';
+  }
+
+  function armarMuestrario(p, muestras) {
+    colorElegido = muestras[0];
+    var grande = document.getElementById("ficha-foto");
+    var letra  = document.getElementById("color-elegido");
+    var caja   = grande.closest(".foto");
+
+    ficha.querySelectorAll(".muestra").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var c = muestras[Number(b.dataset.i)];
+        colorElegido = c;
+
+        ficha.querySelectorAll(".muestra").forEach(function (otro) {
+          otro.classList.remove("activa");
+          otro.setAttribute("aria-pressed", "false");
+        });
+        b.classList.add("activa");
+        b.setAttribute("aria-pressed", "true");
+
+        if (caja) caja.classList.remove("sin-foto");
+        grande.src = c.foto;
+        grande.alt = p.nombre + " " + c.nombre;
+        letra.textContent = c.nombre;
+      });
+    });
+  }
+
+  // Para el WhatsApp: que el mensaje diga el color que estaba mirando.
+  function conColor(p, c) {
+    var copia = {};
+    Object.keys(p).forEach(function (k) { copia[k] = p[k]; });
+    copia.nombre = p.nombre + " · " + c.nombre;
+    return copia;
   }
 
   function bloque(titulo, valor) {
