@@ -521,3 +521,43 @@ img { max-width: 100%; }
   .muestra { transition: none; }
   .muestra:hover { transform: none; }
 }
+
+/* ---------- Por encargo ----------
+   El material se trabaja, pero hoy no está en tienda. Se marca sin
+   gritar: nadie compra lo que parece un error. */
+.sello-encargo,
+.ficha .dato .sello-encargo {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 3px 8px;
+  border: 1px solid var(--acento);
+  border-radius: var(--radio);
+  color: var(--acento);
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  vertical-align: 2px;
+}
+
+.aviso-encargo {
+  margin: 8px 0 0;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--tinta-suave);
+}
+
+/* La esquinita del botoncito: una muesca, no una cruz roja. */
+.muestra.encargo::after {
+  content: "";
+  position: absolute;
+  top: 0; right: 0;
+  border-width: 0 16px 16px 0;
+  border-style: solid;
+  border-color: transparent var(--acento) transparent transparent;
+}
+
+.tira-colores .punto-encargo {
+  border-color: var(--acento);
+  opacity: .55;
+}

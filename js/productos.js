@@ -228,8 +228,50 @@ function pegarColoresDeLaCarpeta(lista) {
   return lista;
 }
 
+// Qué colores están "por encargo" lo decide el panel y vive en la nube:
+// una fila por producto, con los colores separados por coma.
+//     clave: "encargo.pranna"     valor: "azul-rey,ceniza"
+// Si no hay nube, o falla, no se marca nada y la web sale igual.
+async function traerPorEncargo() {
+  var n = (window.CONFIG || {}).nube || {};
+  if (!n.url || !n.clave) return {};
+  try {
+    var r = await fetch(
+      n.url.replace(/\/+$/, "") + "/rest/v1/contenido?select=clave,valor&clave=like.encargo.*",
+      { headers: { apikey: n.clave, Authorization: "Bearer " + n.clave } }
+    );
+    if (!r.ok) return {};
+    var mapa = {};
+    (await r.json()).forEach(function (f) {
+      mapa[f.clave.slice("encargo.".length)] =
+        String(f.valor || "").split(",").map(function (s) { return s.trim(); })
+                             .filter(function (s) { return s !== ""; });
+    });
+    return mapa;
+  } catch (e) {
+    return {};
+  }
+}
+
+function marcarPorEncargo(lista, mapa) {
+  lista.forEach(function (prod) {
+    var ids = mapa[prod.carpetaColores] || [];
+    var cs  = prod.colores || [];
+    var cuantos = 0;
+    cs.forEach(function (c) {
+      if (!c || typeof c !== "object") return;
+      c.encargo = ids.indexOf(c.id) !== -1;
+      if (c.encargo) cuantos++;
+    });
+    prod.cuantosPorEncargo = cuantos;
+    prod.todoPorEncargo = cs.length > 0 && cuantos === cs.length;
+  });
+  return lista;
+}
+
 window.traerProductos = async function () {
-  return pegarColoresDeLaCarpeta(
+  var lista = pegarColoresDeLaCarpeta(
     window.PRODUCTOS_REALES.concat(window.PRODUCTOS_DEMO)
   );
+  return marcarPorEncargo(lista, await traerPorEncargo());
 };

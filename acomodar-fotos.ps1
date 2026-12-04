@@ -375,6 +375,7 @@ foreach ($p in ($grupos.Keys | Sort-Object)) {
 
     $nombre = Bonito ($base.Substring($p.Length + 1))
     $colores += [pscustomobject]@{
+      id     = $base.Substring($p.Length + 1)
       nombre = $nombre
       tono   = $info.tono
       luz    = $info.luz
@@ -392,7 +393,7 @@ foreach ($p in ($grupos.Keys | Sort-Object)) {
   $colores = $colores | Sort-Object -Property luz -Descending
 
   $items = $colores | ForEach-Object {
-    '    { nombre: "' + $_.nombre + '", tono: "' + $_.tono +
+    '    { id: "' + $_.id + '", nombre: "' + $_.nombre + '", tono: "' + $_.tono +
     '", foto: "' + $_.foto + '", mini: "' + $_.mini + '" }'
   }
   $lineasJs += '  "' + $p + '": [' + "`r`n" + ($items -join ",`r`n") + "`r`n  ]"

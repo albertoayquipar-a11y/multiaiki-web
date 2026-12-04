@@ -23,16 +23,24 @@
   var campos = [];                     // [{clave, etiqueta, grupo, tipo, actual}]
   var guardados = {};                  // lo que ya está en la nube
 
+  // Cómo se llama cada sección en el panel. Si aparece una que no está
+  // en esta lista, igual se dibuja: se usa su propio nombre.
   var GRUPOS = {
+    "cabecera":   "Barra de arriba",
+    "portada":    "Portada",
     "inicio":     "Portada",
     "franja":     "Las cuatro ventajas",
-    "materiales": "Materiales",
-    "comprar":    "Cómo comprar",
-    "tienda":     "La tienda",
-    "ubicacion":  "Ubicación y contacto",
+    "categorias": "Categorías",
+    "catalogo":   "Catálogo",
+    "nosotros":   "Nosotros",
+    "contacto":   "Contacto y ubicación",
     "pie":        "Pie de página"
   };
-  var ORDEN = ["inicio", "franja", "materiales", "comprar", "tienda", "ubicacion", "pie"];
+
+  // El orden NO es una lista fija: es el orden en que las secciones
+  // aparecen en la página. Así, si mañana se agrega una sección nueva,
+  // sale en el panel sola y en su sitio.
+  var ORDEN = [];
 
   var $ = function (id) { return document.getElementById(id); };
 
@@ -96,6 +104,7 @@
         var doc = new DOMParser().parseFromString(html, "text/html");
         var vistos = {};
         campos = [];
+        ORDEN = [];
 
         doc.querySelectorAll("[data-t], [data-img]").forEach(function (el) {
           var esFoto = el.hasAttribute("data-img");
@@ -103,12 +112,15 @@
           if (!clave || vistos[clave]) return;
           vistos[clave] = true;
 
+          var grupo = grupoDe(el);
+          if (ORDEN.indexOf(grupo) === -1) ORDEN.push(grupo);
+
           campos.push({
             clave:    clave,
             etiqueta: el.getAttribute("data-etiqueta") || clave,
             tipo:     esFoto ? "foto" : "texto",
             actual:   esFoto ? el.getAttribute("src") : el.textContent.trim(),
-            grupo:    grupoDe(el)
+            grupo:    grupo
           });
         });
       });
@@ -116,10 +128,21 @@
 
   function grupoDe(el) {
     var sec = el.closest("section");
-    if (!sec) return "pie";
+    if (!sec) {
+      if (el.closest("footer")) return "pie";
+      if (el.closest("header")) return "cabecera";
+      return "pie";
+    }
     if (sec.id) return sec.id;
+    if (sec.classList.contains("portada")) return "portada";
     if (sec.classList.contains("franja")) return "franja";
     return "pie";
+  }
+
+  function tituloDeGrupo(g) {
+    if (GRUPOS[g]) return GRUPOS[g];
+    var t = g.replace(/[-_]+/g, " ");
+    return t.charAt(0).toUpperCase() + t.slice(1);
   }
 
   function leerGuardados() {
@@ -133,6 +156,9 @@
     var caja = $("campos");
     caja.innerHTML = "";
 
+    var disp = grupoDisponibilidad();
+    if (disp) caja.appendChild(disp);
+
     ORDEN.forEach(function (g, i) {
       var delGrupo = campos.filter(function (c) { return c.grupo === g; });
       if (!delGrupo.length) return;
@@ -142,7 +168,7 @@
       if (i === 0) det.open = true;
 
       var sum = document.createElement("summary");
-      sum.textContent = GRUPOS[g] || g;
+      sum.textContent = tituloDeGrupo(g);
       det.appendChild(sum);
 
       var cuerpo = document.createElement("div");
@@ -151,6 +177,100 @@
       det.appendChild(cuerpo);
 
       caja.appendChild(det);
+    });
+  }
+
+  /* ---------- Qué hay y qué es por encargo ----------
+     Un interruptor por color. Lo que quede prendido se guarda como
+     "encargo.<producto>" = "azul-rey,ceniza" en la misma tabla. */
+  function grupoDisponibilidad() {
+    var porProducto = window.COLORES_ENCONTRADOS || {};
+    var prefijos = Object.keys(porProducto);
+    if (!prefijos.length) return null;
+
+    var det = document.createElement("details");
+    det.className = "grupo";
+    det.open = true;
+
+    var sum = document.createElement("summary");
+    sum.textContent = "Qué hay en tienda";
+    det.appendChild(sum);
+
+    var cuerpo = document.createElement("div");
+    cuerpo.className = "grupo-cuerpo";
+
+    var ayuda = document.createElement("p");
+    ayuda.className = "ayuda";
+    ayuda.textContent = "Marca los colores que hoy NO tienes en tienda. " +
+      "En la web salen como \u201cPor encargo\u201d: el cliente los sigue viendo " +
+      "y te escribe para preguntar en cuánto llegan.";
+    cuerpo.appendChild(ayuda);
+
+    prefijos.forEach(function (pref) {
+      var titulo = document.createElement("p");
+      titulo.className = "campo-nombre";
+      titulo.textContent = nombreDelProducto(pref);
+      cuerpo.appendChild(titulo);
+
+      var marcados = (guardados["encargo." + pref] || "")
+        .split(",").map(function (s) { return s.trim(); });
+
+      var reja = document.createElement("div");
+      reja.className = "reja-encargo";
+
+      porProducto[pref].forEach(function (c) {
+        var lab = document.createElement("label");
+        lab.className = "color-encargo";
+
+        var caja = document.createElement("input");
+        caja.type = "checkbox";
+        caja.className = "encargo-check";
+        caja.dataset.prefijo = pref;
+        caja.dataset.id = c.id;
+        caja.checked = marcados.indexOf(c.id) !== -1;
+
+        var foto = document.createElement("img");
+        foto.src = c.mini || c.foto;
+        foto.alt = "";
+        foto.loading = "lazy";
+
+        var texto = document.createElement("span");
+        texto.textContent = c.nombre;
+
+        lab.appendChild(caja);
+        lab.appendChild(foto);
+        lab.appendChild(texto);
+        reja.appendChild(lab);
+      });
+
+      cuerpo.appendChild(reja);
+    });
+
+    det.appendChild(cuerpo);
+    return det;
+  }
+
+  function nombreDelProducto(pref) {
+    var reales = window.PRODUCTOS_REALES || [];
+    for (var i = 0; i < reales.length; i++) {
+      if (reales[i].carpetaColores === pref) return reales[i].nombre;
+    }
+    return pref;
+  }
+
+  // Junta los interruptores en una fila por producto.
+  function filasDeEncargo() {
+    var por = {};
+    (window.COLORES_ENCONTRADOS ? Object.keys(window.COLORES_ENCONTRADOS) : [])
+      .forEach(function (pref) { por[pref] = []; });
+
+    [].slice.call(document.querySelectorAll(".encargo-check")).forEach(function (i) {
+      if (i.checked) por[i.dataset.prefijo].push(i.dataset.id);
+    });
+
+    // Van TODOS, también los vacíos: así desmarcar todo también se guarda.
+    return Object.keys(por).map(function (pref) {
+      return { clave: "encargo." + pref, valor: por[pref].join(",") };
     });
   }
 
@@ -224,11 +344,13 @@
       .filter(function (i) { return i.files && i.files[0]; })
       .map(subirFoto);
 
+    var encargos = filasDeEncargo();
+
     Promise.all(subidas)
       .then(function (fotos) {
         return pedir("/rest/v1/contenido", {
           metodo: "POST",
-          cuerpo: textos.concat(fotos),
+          cuerpo: textos.concat(fotos).concat(encargos),
           extra: { Prefer: "resolution=merge-duplicates,return=minimal" }
         });
       })

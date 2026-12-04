@@ -69,3 +69,50 @@ input[type="file"] { font-size: 14px; }
   .campo-foto { flex-direction: column; }
   .campo-foto .vista { width: 100%; flex: none; }
 }
+
+/* ---------- Qué hay en tienda ---------- */
+.reja-encargo {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 8px;
+  margin: 10px 0 26px;
+}
+
+.color-encargo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 56px;
+  padding: 6px 12px 6px 8px;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  background: var(--superficie);
+  cursor: pointer;
+  font-size: 16px;
+}
+.color-encargo:hover { border-color: var(--tinta-suave); }
+
+.color-encargo input {
+  width: 22px;
+  height: 22px;
+  flex: none;
+  accent-color: var(--acento);
+  cursor: pointer;
+}
+
+.color-encargo img {
+  width: 40px;
+  height: 30px;
+  flex: none;
+  object-fit: cover;
+  border-radius: 3px;
+  border: 1px solid var(--borde);
+}
+
+/* Marcado = no hay en tienda */
+.color-encargo:has(input:checked) {
+  border-color: var(--acento);
+  background: var(--acento-claro);
+}
+.color-encargo:has(input:checked) span { font-weight: 600; }
+.color-encargo:has(input:checked) img { opacity: .5; }

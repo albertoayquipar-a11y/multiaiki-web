@@ -53,8 +53,9 @@ window.CONTACTO = (function () {
     ultimoFoco = document.activeElement;
 
     var mensaje = producto
-      ? "Hola, los vi en su página web. Quisiera consultar por: " + producto.nombre +
-        " (" + producto.codigo + ")."
+      ? (producto.mensajeWasap ||
+         "Hola, los vi en su página web. Quisiera consultar por: " + producto.nombre +
+         " (" + producto.codigo + ").")
       : (window.CONFIG.mensaje || "Hola, los vi en su página web.");
 
     ventana.querySelectorAll("[data-wasap]").forEach(function (a) { a.dataset.wasap = mensaje; });

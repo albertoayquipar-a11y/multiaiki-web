@@ -95,6 +95,19 @@ Ojo: desde el primer **Guardar cambios**, manda la nube. Si después cambias un
 texto en `index.html` no se va a ver, porque el de la nube lo pisa. Para volver
 atrás, borra esa clave de la tabla `contenido` en Supabase.
 
+### Qué hay y qué es por encargo
+
+Arriba del todo, el panel tiene **"Qué hay en tienda"**: un interruptor por
+color. Marcas los que HOY no tienes y en la web salen como **"Por encargo"**:
+el cliente los sigue viendo, el botón le dice *Preguntar cuándo llega* y el
+WhatsApp te llega diciendo qué color quiere y que sabe que no hay.
+
+A propósito no dice "agotado": el que lee "agotado" se va, el que lee
+"por encargo" escribe. Y los que sí hay no llevan ningún cartel — poner
+"hay stock" en todo no dice nada y envejece mal.
+
+Se guarda en la nube, así que se cambia desde el celular y al instante.
+
 La **tira roja de aviso** (debajo de la portada) sirve para promociones: si la
 dejas vacía en el panel, desaparece sola.
 

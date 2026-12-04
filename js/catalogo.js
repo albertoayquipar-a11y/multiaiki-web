@@ -238,11 +238,16 @@
     var cs = conFoto(p);
     if (cs.length < 2) return "";
     var puntos = cs.map(function (c) {
-      return '<span style="background:' + escapar(c.tono || "#999") + '"' +
-             ' title="' + escapar(c.nombre) + '"></span>';
+      return '<span class="' + (c.encargo ? "punto-encargo" : "") + '"' +
+             ' style="background:' + escapar(c.tono || "#999") + '"' +
+             ' title="' + escapar(c.nombre) + (c.encargo ? " (por encargo)" : "") + '"></span>';
     }).join("");
+    var cuantos = cs.filter(function (c) { return c.encargo; }).length;
+    var cola = cuantos === 0 ? ""
+             : cuantos === cs.length ? " · todos por encargo"
+             : " · " + cuantos + " por encargo";
     return '<p class="tira-colores" aria-hidden="true">' + puntos + '</p>' +
-           '<p class="cuantos-colores">' + cs.length + ' colores</p>';
+           '<p class="cuantos-colores">' + cs.length + ' colores' + cola + '</p>';
   }
 
   /* ---------- Ficha en ventana (no se cambia de página) ---------- */
@@ -272,7 +277,8 @@
           bloque("Se usa para", (p.aplicaciones || []).join(", ")) +
           (p.demo ? '<p class="demo">Datos de demostración: confirma medidas y colores antes de publicar.</p>' : "") +
           '<div class="botones">' +
-            '<button class="boton boton-rojo boton-grande" id="ficha-consultar">Consultar este material</button>' +
+            '<button class="boton boton-rojo boton-grande" id="ficha-consultar">' +
+              textoDelBoton(elegido) + '</button>' +
           '</div>' +
         '</div>' +
       '</div>';
@@ -298,11 +304,14 @@
   function muestrario(p, muestras) {
     if (!muestras.length) return "";
     var botones = muestras.map(function (c, i) {
-      return '<button type="button" class="muestra' + (i === 0 ? " activa" : "") + '"' +
+      return '<button type="button" class="muestra' + (i === 0 ? " activa" : "") +
+             (c.encargo ? " encargo" : "") + '"' +
              ' data-i="' + i + '" aria-pressed="' + (i === 0) + '"' +
+             ' title="' + escapar(c.nombre) + (c.encargo ? " (por encargo)" : "") + '"' +
              ' style="background-color:' + escapar(c.tono || "#999") + '">' +
              '<img src="' + escapar(c.mini || c.foto) + '" alt="" loading="lazy">' +
-             '<span class="solo-lectores">' + escapar(c.nombre) + '</span>' +
+             '<span class="solo-lectores">' + escapar(c.nombre) +
+             (c.encargo ? ", por encargo" : "") + '</span>' +
              '</button>';
     }).join("");
 
@@ -312,7 +321,12 @@
                botones +
              '</div>' +
              '<p class="color-elegido" id="color-elegido" role="status">' +
-               escapar(muestras[0].nombre) +
+               letreroColor(muestras[0]) +
+             '</p>' +
+             '<p class="aviso-encargo" id="aviso-encargo"' +
+               (muestras[0].encargo ? "" : " hidden") + '>' +
+               'Este color lo trabajamos, pero hoy no está en tienda. ' +
+               'Escríbenos y te decimos en cuánto lo conseguimos.' +
              '</p>' +
            '</div>';
   }
@@ -338,9 +352,24 @@
         if (caja) caja.classList.remove("sin-foto");
         grande.src = c.foto;
         grande.alt = p.nombre + " " + c.nombre;
-        letra.textContent = c.nombre;
+        letra.innerHTML = letreroColor(c);
+
+        var nota = document.getElementById("aviso-encargo");
+        if (nota) nota.hidden = !c.encargo;
+
+        var consultar = document.getElementById("ficha-consultar");
+        if (consultar) consultar.textContent = textoDelBoton(c);
       });
     });
+  }
+
+  function letreroColor(c) {
+    return escapar(c.nombre) +
+           (c.encargo ? ' <span class="sello-encargo">Por encargo</span>' : "");
+  }
+
+  function textoDelBoton(c) {
+    return (c && c.encargo) ? "Preguntar cuándo llega" : "Consultar este material";
   }
 
   // Para el WhatsApp: que el mensaje diga el color que estaba mirando.
@@ -348,6 +377,11 @@
     var copia = {};
     Object.keys(p).forEach(function (k) { copia[k] = p[k]; });
     copia.nombre = p.nombre + " · " + c.nombre;
+    if (c.encargo) {
+      copia.mensajeWasap =
+        "Hola, los vi en su página web. Vi que " + copia.nombre +
+        " está por encargo. ¿En cuánto me lo pueden conseguir?";
+    }
     return copia;
   }
 
