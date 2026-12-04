@@ -552,4 +552,19 @@
       if (e.key === "Escape" && !ventana.hidden) cerrarFicha();
     });
   }
+
+  /* ---------- Lo que el asistente necesita de acá ----------
+     "Ver los cueros que tenemos": deja el catálogo filtrado por esa
+     familia, con el buscador limpio, y baja hasta ahí. */
+  window.CATALOGO = {
+    verFamilia: function (id) {
+      filtro = id;
+      texto  = "";
+      buscadores.forEach(function (i) { i.value = ""; });
+      dibujarFiltros();
+      dibujar();
+      var sec = document.getElementById("catalogo");
+      if (sec) sec.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  };
 })();
