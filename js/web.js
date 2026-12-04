@@ -67,14 +67,48 @@ window.WEB = (function () {
 
   /* ---------- Fotos que faltan ---------- */
   // En vez de un cuadro roto, se ve un hueco rayado que dice qué falta.
+  // Si la foto se llama .png o .jpeg en vez de .jpg, la buscamos igual.
+  // Así nadie tiene que renombrar nada a mano.
+  var EXTENSIONES = [".jpg", ".jpeg", ".png", ".webp", ".JPG", ".JPEG", ".PNG"];
+
   function marcarFotos(raiz) {
     (raiz || document).querySelectorAll(".foto img").forEach(function (img) {
+      if (img.dataset.vigilada) return;   // no amarrar dos veces el mismo <img>
+      img.dataset.vigilada = "1";
+
       function marcar() {
         var caja = img.closest(".foto");
         if (caja) caja.classList.add("sin-foto");
       }
-      if (img.complete && img.naturalWidth === 0) marcar();
-      img.addEventListener("error", marcar);
+
+      // Prueba la misma ruta con otra extensión. Solo para las fotos de la
+      // carpeta; las de la nube vienen con su dirección exacta.
+      function probarOtraExtension() {
+        var src = img.getAttribute("src") || "";
+        if (src.indexOf("fotos/") !== 0) return false;
+
+        var base = img.dataset.base;
+        if (!base) {
+          base = src.replace(/\.[^.\/]+$/, "");
+          img.dataset.base = base;
+          img.dataset.suExtension = (src.match(/\.[^.\/]+$/) || [""])[0];
+        }
+
+        var i = Number(img.dataset.intento || 0);
+        while (i < EXTENSIONES.length && EXTENSIONES[i] === img.dataset.suExtension) i++;
+        if (i >= EXTENSIONES.length) return false;
+
+        img.dataset.intento = i + 1;
+        img.src = base + EXTENSIONES[i];
+        return true;
+      }
+
+      function fallo() {
+        if (!probarOtraExtension()) marcar();
+      }
+
+      if (img.complete && img.naturalWidth === 0) fallo();
+      img.addEventListener("error", fallo);
       img.addEventListener("load", function () {
         var caja = img.closest(".foto");
         if (caja && img.naturalWidth > 0) caja.classList.remove("sin-foto");

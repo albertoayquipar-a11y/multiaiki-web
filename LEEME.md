@@ -36,6 +36,7 @@ Y abres `http://localhost:4600`. Para parar: `Ctrl+C`.
 | `CONECTAR-NUBE.bat` | Pega los datos de Supabase, los prueba y los guarda. |
 | `PROBAR-NUBE.bat` | Revisa que la nube esté bien. No cambia nada. |
 | `DESIGN.md` | La guía visual. Quien cambie el diseño, que lea esto primero. |
+| `PONER-FOTOS.bat` | **El botón de las fotos.** Abre la carpeta, acomoda lo que pongas y lo sube. |
 | `fotos/` | Las fotos. Lee `fotos/LEEME.txt`: ahí están los nombres exactos. |
 | `logo-multiaiki*.png` | El logo, en dos versiones: la normal y la clara para fondo oscuro. |
 
@@ -139,7 +140,8 @@ día necesitas sumar a alguien, créalo tú en Authentication → Users → Add 
 
 ## 7. Lo que falta
 
-- **Las fotos.** Es lo que más cambia el resultado. Lee `fotos/LEEME.txt`.
+- **Las fotos.** Es lo que más cambia el resultado. Doble clic a
+  **PONER-FOTOS.bat** y el resto va solo. Detalle en `fotos/LEEME.txt`.
 - **Confirmar los datos de los 12 productos** (medidas y colores).
 - **El horario** está puesto como suposición: Lun-Sáb 8:00 a. m. a 7:00 p. m.
 - **El formulario de datos** hoy abre WhatsApp con los datos ya escritos, porque

@@ -1,24 +1,56 @@
 FOTOS DE LA WEB — MULTIAIKI
 ===========================
 
+LA FORMA FÁCIL: doble clic a PONER-FOTOS.bat (está en la carpeta de arriba).
+Te abre esta carpeta, copias tus fotos, y el botón hace solo el resto:
+las endereza, las achica para que la web cargue rápido, y las sube a internet.
+
 Mientras falte una foto, en su lugar sale un cuadro rayado que dice qué archivo
 falta. Es a propósito: nunca se pone una foto de banco de imágenes, se nota y
-resta. Suelta aquí las fotos con ESTOS nombres y la web las toma sola.
+resta.
+
+
+LOS NOMBRES
+-----------
+Lo único que importa es el NOMBRE. La extensión da igual: puede ser .jpg, .png
+o .jpeg, la web la encuentra igual (y el botón la convierte a .jpg).
 
 LAS IMPORTANTES (sin estas la web se ve a medias)
-  portada.jpg      el estante lleno o los rollos parados
-  tienda.jpg       la tienda por dentro, con gente atendiendo si se puede
-  espumas.jpg      planchas de espuma apiladas
-  telas.jpg        rollos de tela parados
-  cueros.jpg       rollos de cuerina / napa
+  portada      el estante lleno o los rollos parados
+  tienda       la tienda por dentro, con gente atendiendo si se puede
+  espumas      planchas de espuma apiladas
+  telas        rollos de tela parados
+  cueros       rollos de cuerina / napa
 
 UNA POR PRODUCTO (van en las tarjetas del catálogo)
-  espuma-d18.jpg        espuma-d25.jpg        espuma-retazos.jpg
-  espuma-laminada.jpg   tela-chenille.jpg     tela-gamuza.jpg
-  tela-lino.jpg         tela-microfibra.jpg   cuero-vinilook.jpg
-  cuero-napa.jpg        cuero-automotriz.jpg  cuero-texturado.jpg
+  espuma-d18        espuma-d25        espuma-retazos
+  espuma-laminada   tela-chenille     tela-gamuza
+  tela-lino         tela-microfibra   cuero-vinilook
+  cuero-napa        cuero-automotriz  cuero-texturado
 
 Si cambias los nombres, cámbialos también en js/productos.js (campo "foto").
+
+
+QUÉ HACE EL BOTÓN
+-----------------
+- Endereza las fotos del celular (las que salen de costado).
+- Achica el lado más largo a 1600 píxeles. Más que eso no se nota en pantalla
+  y solo hace lenta la página.
+- Las guarda como .jpg liviano.
+- El original NUNCA se borra: se guarda en fotos\originales\. Esa carpeta no
+  se sube a internet, se queda en tu computadora.
+- Te dice cuáles faltan todavía.
+- Pregunta si las sube a la web. Si dices que sí, en uno o dos minutos ya se
+  ven en https://albertoayquipar-a11y.github.io/multiaiki-web/
+
+
+A MANO (si prefieres)
+---------------------
+Copia las fotos aquí con esos nombres y, desde la carpeta del proyecto:
+  git add fotos
+  git commit -m "Fotos"
+  git push
+
 
 CÓMO TOMARLAS (importa más que cualquier otra cosa de esta web)
 ---------------------------------------------------------------
@@ -29,5 +61,6 @@ CÓMO TOMARLAS (importa más que cualquier otra cosa de esta web)
 - Nada de fondo desordenado: cajas, bolsas y basura fuera del cuadro.
 - No les pongas filtro.
 
-Desde el panel también puedes subir las fotos de las secciones sin tocar esta
-carpeta: ahí se guardan en la nube. Las de los productos, por ahora, van aquí.
+Desde el panel también puedes cambiar las fotos de la portada y de la tienda
+sin tocar esta carpeta: ahí se guardan en la nube. Las de los productos y las
+de las categorías van aquí.
