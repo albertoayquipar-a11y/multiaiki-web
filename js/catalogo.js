@@ -237,11 +237,15 @@
   function tiraDeColores(p) {
     var cs = conFoto(p);
     if (cs.length < 2) return "";
-    var puntos = cs.map(function (c) {
+    var TOPE = 14;
+    var puntos = cs.slice(0, TOPE).map(function (c) {
       return '<span class="' + (c.encargo ? "punto-encargo" : "") + '"' +
              ' style="background:' + escapar(c.tono || "#999") + '"' +
              ' title="' + escapar(c.nombre) + (c.encargo ? " (por encargo)" : "") + '"></span>';
     }).join("");
+    if (cs.length > TOPE) {
+      puntos += '<span class="mas-colores">+' + (cs.length - TOPE) + '</span>';
+    }
     var cuantos = cs.filter(function (c) { return c.encargo; }).length;
     var cola = cuantos === 0 ? ""
              : cuantos === cs.length ? " · todos por encargo"
@@ -260,7 +264,7 @@
 
     ficha.innerHTML =
       '<div class="ficha-reja">' +
-        '<div>' +
+        '<div class="ficha-columna-foto">' +
           '<figure class="foto ficha-foto">' +
             '<img id="ficha-foto" src="' + escapar(primera) + '" alt="' + escapar(p.nombre) + '">' +
             '<figcaption class="falta">Falta la foto <code>' + escapar(primera) + '</code></figcaption>' +
@@ -301,25 +305,47 @@
   // grande cambia. Nadie sale de la ficha ni se pierde dónde estaba.
   var colorElegido = null;
 
+  // Para buscar sin que estorben las tildes: "burdeos" encuentra "Burdeós".
+  function sinTildes(s) {
+    return String(s || "").toLowerCase()
+      .normalize("NFD").replace(/[̀-ͯ]/g, "");
+  }
+
   function muestrario(p, muestras) {
     if (!muestras.length) return "";
     var botones = muestras.map(function (c, i) {
       return '<button type="button" class="muestra' + (i === 0 ? " activa" : "") +
              (c.encargo ? " encargo" : "") + '"' +
              ' data-i="' + i + '" aria-pressed="' + (i === 0) + '"' +
-             ' title="' + escapar(c.nombre) + (c.encargo ? " (por encargo)" : "") + '"' +
-             ' style="background-color:' + escapar(c.tono || "#999") + '">' +
-             '<img src="' + escapar(c.mini || c.foto) + '" alt="" loading="lazy">' +
-             '<span class="solo-lectores">' + escapar(c.nombre) +
-             (c.encargo ? ", por encargo" : "") + '</span>' +
+             ' data-busca="' + escapar(sinTildes(c.nombre)) + '"' +
+             ' title="' + escapar(c.nombre) + (c.encargo ? " (por encargo)" : "") + '">' +
+             '<span class="muestra-foto" style="background-color:' +
+               escapar(c.tono || "#999") + '">' +
+               '<img src="' + escapar(c.mini || c.foto) + '" alt="" loading="lazy">' +
+             '</span>' +
+             '<span class="muestra-nombre">' + escapar(c.nombre) +
+               (c.encargo ? '<span class="solo-lectores">, por encargo</span>' : "") +
+             '</span>' +
              '</button>';
     }).join("");
 
+    // Con pocos colores el buscador estorba; con 57 es lo primero que se busca.
+    var buscador = muestras.length > 12
+      ? '<input type="search" class="buscar-color" id="buscar-color"' +
+        ' placeholder="Buscar un color…" aria-label="Buscar un color por su nombre">'
+      : "";
+
     return '<div class="dato dato-colores">' +
-             '<span>Colores (' + muestras.length + ')</span>' +
+             '<div class="colores-cabecera">' +
+               '<span class="pastilla-colores">' + muestras.length + ' colores</span>' +
+               buscador +
+             '</div>' +
              '<div class="muestrario" role="group" aria-label="Colores de ' + escapar(p.nombre) + '">' +
                botones +
              '</div>' +
+             '<p class="sin-color" id="sin-color" hidden>' +
+               'Ningún color se llama así. Borra lo escrito para verlos todos.' +
+             '</p>' +
              '<p class="color-elegido" id="color-elegido" role="status">' +
                letreroColor(muestras[0]) +
              '</p>' +
@@ -333,6 +359,7 @@
 
   function armarMuestrario(p, muestras) {
     colorElegido = muestras[0];
+    engancharBuscador();
     var grande = document.getElementById("ficha-foto");
     var letra  = document.getElementById("color-elegido");
     var caja   = grande.closest(".foto");
@@ -360,6 +387,27 @@
         var consultar = document.getElementById("ficha-consultar");
         if (consultar) consultar.textContent = textoDelBoton(c);
       });
+    });
+  }
+
+  // Escribir "rojo" deja a la vista solo los rojos. No saca al elegido de
+  // su sitio: solo esconde los demás, así que nada se mueve raro.
+  function engancharBuscador() {
+    var buscar = document.getElementById("buscar-color");
+    if (!buscar) return;
+
+    buscar.addEventListener("input", function () {
+      var q = sinTildes(buscar.value.trim());
+      var visibles = 0;
+
+      ficha.querySelectorAll(".muestra").forEach(function (b) {
+        var sale = q === "" || (b.dataset.busca || "").indexOf(q) !== -1;
+        b.hidden = !sale;
+        if (sale) visibles++;
+      });
+
+      var nada = document.getElementById("sin-color");
+      if (nada) nada.hidden = visibles !== 0;
     });
   }
 

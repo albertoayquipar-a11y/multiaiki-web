@@ -561,3 +561,183 @@ img { max-width: 100%; }
   border-color: var(--acento);
   opacity: .55;
 }
+
+/* ===========================================================
+   Muestrario grande — cada color con su nombre
+   Con 57 colores, los cuadraditos pelados son una pared: no se
+   sabe cuál es cuál ni se puede pedir uno por teléfono. Así que
+   cada muestra lleva su nombre debajo, el elegido lleva un ✓, y
+   arriba hay un buscador para no bajar cincuenta cuadritos.
+   =========================================================== */
+.colores-cabecera {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.pastilla-colores,
+.ficha .dato .pastilla-colores {
+  display: inline-block;
+  margin: 0;
+  padding: 7px 15px;
+  border: 1px solid var(--acento);
+  border-radius: 999px;
+  background: var(--acento-claro);
+  color: var(--acento);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.buscar-color {
+  flex: 1 1 170px;
+  min-width: 150px;
+  height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  background: var(--superficie);
+  color: var(--tinta);
+  font-family: var(--texto);
+  font-size: 16px;
+}
+.buscar-color:focus-visible { outline: 2px solid var(--acento); outline-offset: 1px; }
+
+.muestrario {
+  grid-template-columns: repeat(auto-fill, minmax(86px, 1fr));
+  gap: 14px 10px;
+  margin: 0;
+}
+
+/* En pantalla grande el muestrario tiene su propio scroll: así la
+   ficha no se vuelve un kilómetro y la foto queda siempre a la vista. */
+@media (min-width: 721px) {
+  .muestrario { max-height: 38vh; overflow-y: auto; padding-right: 8px; }
+  .ficha-columna-foto { position: sticky; top: 0; align-self: start; }
+  .ficha-foto { aspect-ratio: 4 / 5; }
+}
+
+.muestra {
+  aspect-ratio: auto;
+  min-height: 0;
+  border: 0;
+  border-radius: 0;
+  overflow: visible;
+  background: transparent;
+  text-align: center;
+}
+.muestra[hidden] { display: none; }
+
+.muestra-foto,
+.ficha .dato .muestra-foto {
+  position: relative;
+  display: block;
+  margin: 0;
+  aspect-ratio: 1 / 1;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  overflow: hidden;
+  background-color: var(--suave);
+}
+
+.muestra-nombre,
+.ficha .dato .muestra-nombre {
+  display: block;
+  margin: 7px 0 0;
+  font-size: 13px;
+  line-height: 1.25;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--tinta-suave);
+  overflow-wrap: break-word;
+}
+
+/* El elegido: marco de color, nombre en negrita y un ✓ que no deja dudas. */
+.muestra.activa { border-color: transparent; box-shadow: none; }
+.muestra.activa .muestra-foto {
+  border-color: var(--acento);
+  box-shadow: 0 0 0 2px var(--acento);
+}
+.muestra.activa .muestra-nombre { color: var(--tinta); font-weight: 700; }
+.muestra.activa .muestra-foto::after {
+  content: "✓";
+  position: absolute;
+  top: 4px; left: 4px;
+  width: 22px; height: 22px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--acento);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* La muesca de "por encargo" se muda al recuadro de la foto. */
+.muestra.encargo::after { content: none; }
+.muestra.encargo .muestra-foto::before {
+  content: "";
+  position: absolute;
+  top: 0; right: 0;
+  border-width: 0 18px 18px 0;
+  border-style: solid;
+  border-color: transparent var(--acento) transparent transparent;
+}
+
+.sin-color {
+  margin: 14px 0 0;
+  font-size: 16px;
+  color: var(--tinta-suave);
+}
+
+/* En la tarjeta, los puntitos se cortan en 14 y el resto se cuenta. */
+.tira-colores .mas-colores {
+  width: auto;
+  height: 18px;
+  padding: 0 7px;
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--borde);
+  border-radius: 3px;
+  background: var(--suave);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--tinta-suave);
+}
+
+/* La ficha con muestrario necesita más ancho que una ventana normal:
+   si no, los colores salen de tres en tres y hay que bajar eternamente. */
+@media (min-width: 721px) {
+  .ventana-ancha { max-width: 1060px; }
+  .ventana-ancha .ficha-reja { grid-template-columns: 1fr 1.15fr; }
+  .muestrario { grid-template-columns: repeat(auto-fill, minmax(78px, 1fr)); }
+}
+
+/* En el celular la foto se queda pegada arriba: así, cuando tocas un
+   color que está abajo del todo, igual VES cómo cambia el material. */
+@media (max-width: 720px) {
+  .ficha-columna-foto {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    background: var(--fondo);
+    /* se estira hasta los bordes de la ventana para tapar lo que pasa
+       por detrás: si no, los nombres de la fila de atrás se asoman. */
+    margin: 0 -20px;
+    padding: 0 20px 12px;
+  }
+  /* la banda de arriba, para que nada se asome por el hueco */
+  .ficha-columna-foto::before {
+    content: "";
+    position: absolute;
+    left: 0; right: 0; bottom: 100%;
+    height: 30px;
+    background: var(--fondo);
+  }
+  .ficha-foto { aspect-ratio: 16 / 10; }
+  .muestrario { grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); }
+}
