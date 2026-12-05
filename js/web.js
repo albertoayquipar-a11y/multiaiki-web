@@ -180,11 +180,13 @@ window.WEB = (function () {
     if (!fondo) return;
 
     // La foto manda primero: se queda sola los segundos que diga
-    // config.js y recién después entra el video. Lo preparamos unos
-    // segundos antes, para que cuando le toque arranque al instante.
+    // config.js y recién después entra el video. Lo empezamos a bajar
+    // 8 segundos antes, para que cuando le toque ya esté listo. Si la
+    // conexión es lenta y no alcanza, no pasa nada: la foto se queda
+    // hasta que el video pueda correr de verdad.
     var espera = Number(cfg.bannerVideoEspera);
     if (!isFinite(espera) || espera < 0) espera = 0;
-    var alistar = Math.max(0, espera - 3);
+    var alistar = Math.max(0, espera - 8);
 
     if (alistar === 0) armar();
     else setTimeout(armar, alistar * 1000);
@@ -194,13 +196,13 @@ window.WEB = (function () {
 
       var video = document.createElement("video");
       video.className = "portada-video";
+      video.preload = "auto";     // antes del src: después ya no le hace caso
       video.src = archivo;
       video.loop = true;
       video.playsInline = true;
       video.muted = true;            // sin esto, el navegador no lo deja arrancar
       video.setAttribute("muted", "");
       video.setAttribute("aria-hidden", "true");
-      video.preload = "auto";
       video.tabIndex = -1;
       if (foto) video.poster = foto.getAttribute("src");
 
@@ -220,6 +222,7 @@ window.WEB = (function () {
       video.addEventListener("playing", yaAnda);
 
       fondo.insertBefore(video, fondo.firstChild);
+      video.load();               // que empiece a bajar ya, sin esperar el play
 
       var cuanto = (espera - alistar) * 1000;
       if (cuanto <= 0) darPlay();

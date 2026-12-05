@@ -175,10 +175,17 @@ bannerVideoEspera: 15,
 ```
 
 Quince segundos es lo que está puesto. Súbelo o bájalo a gusto; con `0` el
-video entra apenas puede. El video se descarga tres segundos antes de que le
-toque, para que arranque sin trabarse.
+video entra apenas puede. El archivo se empieza a bajar ocho segundos antes
+de que le toque, para que arranque sin trabarse. Si la conexión del cliente
+es lenta y no alcanza, la foto simplemente se queda más rato: nunca se ve un
+video trabado.
 
-**Ahora mismo hay uno puesto**: `fotos/portada.mp4`, 16 segundos, 2.4 MB.
+> Por eso el video tiene que ser **liviano de verdad**. El que está puesto
+> pesa 0.8 MB. Midiendo desde esta computadora, GitHub lo entrega a unos
+> 100 KB por segundo: 0.8 MB son 8 segundos, pero 2.4 MB eran 26 y no
+> llegaba nunca a tiempo.
+
+**Ahora mismo hay uno puesto**: `fotos/portada.mp4`, 16 segundos, 0.8 MB.
 Está armado con **tus propias fotos de Pranna** en acercamiento —camel,
 vino tinto, rojo intenso, grafito, negro, verde esmeralda y marfil— con un
 movimiento lento sobre el cuero y fundidos entre color y color. Cierra
