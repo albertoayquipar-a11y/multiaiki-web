@@ -195,7 +195,7 @@ que se ve es mercadería que sí tienes.
 Para rehacerlo con otros colores, el comando está en
 `PROMPT-VIDEO-BANNER.md`. Para quitarlo, deja `bannerVideo: ""`.
 
-> El video son 2.4 MB que también se descargan en el celular. Si algún día
+> El video son 0.8 MB que también se descargan en el celular. Si algún día
 > te parece mucho para tus clientes con datos, se puede dejar solo en
 > computadoras: es un renglón en `js/web.js`.
 
