@@ -1115,3 +1115,21 @@ img { max-width: 100%; }
 @media (prefers-reduced-motion: reduce) {
   .portada-video { display: none; }
 }
+
+
+/* ===========================================================
+   LA TIRA DE VENTAJAS, DESPEGADA DEL BANNER
+
+   La foto del banner termina en negro y la tira de abajo también
+   era negra (--fuerte, que en modo oscuro es casi negro puro):
+   parecía que las letras estaban escritas sobre la misma foto.
+   Tres cosas la separan:
+     · la tira tiene su propio gris, SIEMPRE más claro que la foto
+     · una línea del color de la marca cierra el banner
+     · más aire arriba y abajo de las letras
+   =========================================================== */
+.franja {
+  background: #222a2a;              /* fijo: más claro que el negro de la foto */
+  border-top: 3px solid var(--acento);
+  padding: clamp(44px, 5vw, 62px) 0;
+}
