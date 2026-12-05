@@ -144,7 +144,22 @@ bannerVideo: "",
 
 Pones ahí el archivo —por ejemplo `"fotos/portada.mp4"`— y ese video se
 reproduce solo, **sin sonido** y en bucle, encima del banner. Vacío, el
-banner se queda con la foto.
+banner se queda con la foto. El video no aparece de golpe: entra con un
+fundido sobre la foto, así no se nota el cambio.
+
+**Ahora mismo hay uno puesto**: `fotos/portada.mp4`, 16 segundos, 2.4 MB.
+Está armado con **tus propias fotos de Pranna** en acercamiento —camel,
+vino tinto, rojo intenso, grafito, negro, verde esmeralda y marfil— con un
+movimiento lento sobre el cuero y fundidos entre color y color. Cierra
+exactamente donde empieza, así que el bucle no da ningún salto. Todo lo
+que se ve es mercadería que sí tienes.
+
+Para rehacerlo con otros colores, el comando está en
+`PROMPT-VIDEO-BANNER.md`. Para quitarlo, deja `bannerVideo: ""`.
+
+> El video son 2.4 MB que también se descargan en el celular. Si algún día
+> te parece mucho para tus clientes con datos, se puede dejar solo en
+> computadoras: es un renglón en `js/web.js`.
 
 Tres reglas para que no te juegue en contra:
 

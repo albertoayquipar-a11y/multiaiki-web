@@ -171,6 +171,11 @@ window.WEB = (function () {
     var archivo = cfg.bannerVideo;
     if (!archivo) return;
 
+    // Si el visitante pidió menos movimiento, ni lo descargamos:
+    // el video no se le iba a mostrar igual y son 2 MB de sus datos.
+    var quieto = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (quieto && quieto.matches) return;
+
     var fondo = document.querySelector(".portada-fondo");
     if (!fondo) return;
 
@@ -190,6 +195,11 @@ window.WEB = (function () {
 
     // si no carga, que no quede un hueco negro encima de la foto
     video.addEventListener("error", function () { video.remove(); });
+
+    // aparece recién cuando ya está corriendo, encima de la foto
+    video.addEventListener("playing", function () {
+      video.classList.add("corriendo");
+    });
 
     fondo.insertBefore(video, fondo.firstChild);
 

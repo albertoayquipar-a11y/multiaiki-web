@@ -23,7 +23,7 @@ window.CONFIG = {
   // y es lo único que ven los celulares que ahorran datos.
   // Hazlo corto (6-12 segundos) y liviano (menos de 5 MB): si pesa, la
   // página tarda y el cliente se va antes de verla.
-  bannerVideo: "",
+  bannerVideo: "fotos/portada.mp4",
 
   // --- La nube (Supabase) -----------------------------------
   // Mientras estén vacíos, la web funciona igual con los textos

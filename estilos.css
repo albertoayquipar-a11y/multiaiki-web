@@ -1109,7 +1109,12 @@ img { max-width: 100%; }
   object-fit: cover;
   object-position: 68% center;
   border: 0;
+  /* Nace invisible y aparece recién cuando ya está corriendo: así el
+     cambio de la foto al video es un fundido y no un salto feo. */
+  opacity: 0;
+  transition: opacity .9s ease;
 }
+.portada-video.corriendo { opacity: 1; }
 
 /* Si alguien pidió menos movimiento, el video no se muestra. */
 @media (prefers-reduced-motion: reduce) {
