@@ -15,6 +15,16 @@ window.CONFIG = {
   // Dirección tal cual para el botón "Cómo llegar".
   mapa: "Calle Los Jazmines Mz N Lt 19B, Ate, Lima",
 
+  // --- El video del banner ----------------------------------
+  // Vacío = el banner se queda con la foto, y punto.
+  // Si pones aquí un archivo (por ejemplo "fotos/portada.mp4"), ese
+  // video se reproduce solo, sin sonido y en bucle, encima del banner.
+  // La foto sigue siendo lo primero que se ve mientras el video carga,
+  // y es lo único que ven los celulares que ahorran datos.
+  // Hazlo corto (6-12 segundos) y liviano (menos de 5 MB): si pesa, la
+  // página tarda y el cliente se va antes de verla.
+  bannerVideo: "",
+
   // --- La nube (Supabase) -----------------------------------
   // Mientras estén vacíos, la web funciona igual con los textos
   // que trae el archivo index.html. Cuando pegues estos dos datos,

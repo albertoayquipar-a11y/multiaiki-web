@@ -158,7 +158,43 @@ window.WEB = (function () {
     armarMenu();
     armarSaltos();
     marcarFotos();
+    ponerVideoDelBanner();
     traerDeLaNube();
+  }
+
+  /* ---------- El video del banner ----------
+     Solo si hay uno puesto en config.js. Va DETRÁS del velo y encima
+     de la foto; si el navegador no lo puede reproducir (datos, un
+     celular viejo, el ahorro de batería), la foto se queda y nadie
+     se entera. Nunca lleva sonido: una página que suena sola espanta. */
+  function ponerVideoDelBanner() {
+    var archivo = cfg.bannerVideo;
+    if (!archivo) return;
+
+    var fondo = document.querySelector(".portada-fondo");
+    if (!fondo) return;
+
+    var foto = fondo.querySelector("img");
+
+    var video = document.createElement("video");
+    video.className = "portada-video";
+    video.src = archivo;
+    video.autoplay = true;
+    video.loop = true;
+    video.playsInline = true;
+    video.muted = true;              // sin esto, el navegador no lo deja arrancar
+    video.setAttribute("muted", "");
+    video.setAttribute("aria-hidden", "true");
+    video.tabIndex = -1;
+    if (foto) video.poster = foto.getAttribute("src");
+
+    // si no carga, que no quede un hueco negro encima de la foto
+    video.addEventListener("error", function () { video.remove(); });
+
+    fondo.insertBefore(video, fondo.firstChild);
+
+    var promesa = video.play();
+    if (promesa && promesa.catch) promesa.catch(function () { video.remove(); });
   }
 
   if (document.readyState === "loading") {

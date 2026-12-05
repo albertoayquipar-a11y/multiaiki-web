@@ -123,7 +123,44 @@ quiere el cliente antes de contestarle.
 
 ---
 
-## 5. Los textos y las fotos (el panel)
+## 5. El banner de arriba (foto y video)
+
+La foto del banner cubre **todo** el ancho y el texto va encima, sobre un
+velo oscuro que se encarga de que siempre se lea, venga la foto que venga.
+
+- El archivo es `fotos/portada.webp`. Se puede cambiar desde el panel, o
+  dejando otra foto con ese nombre y apretando **PONER-FOTOS.bat**.
+- Que sea **apaisada y ancha** (2000 px de ancho o más). Una foto vertical
+  se va a recortar por los costados.
+- Lo importante que se vea, a la **derecha**: la izquierda la tapa el texto.
+
+### Ponerle un video
+
+En `js/config.js` hay un renglón:
+
+```js
+bannerVideo: "",
+```
+
+Pones ahí el archivo —por ejemplo `"fotos/portada.mp4"`— y ese video se
+reproduce solo, **sin sonido** y en bucle, encima del banner. Vacío, el
+banner se queda con la foto.
+
+Tres reglas para que no te juegue en contra:
+
+1. **Corto**: 6 a 12 segundos, en bucle. Nadie se queda mirando más.
+2. **Liviano**: menos de 5 MB. Si pesa, la página tarda y el cliente se va
+   antes de verla.
+3. **Nunca con sonido.** Una página que suena sola espanta, y además los
+   navegadores no la dejan arrancar.
+
+Si el video no carga (datos, celular viejo, ahorro de batería), se quita
+solo y queda la foto. Y a quien tenga activado "menos movimiento" en su
+teléfono no se le muestra.
+
+---
+
+## 6. Los textos y las fotos (el panel)
 
 Entras a `tudominio.com/panel.html` con tu correo y clave de Supabase. Cambias
 lo que quieras y tocas **Guardar cambios**: la web pública lo muestra al
@@ -156,7 +193,7 @@ dejas vacía en el panel, desaparece sola.
 
 ---
 
-## 6. La web publicada
+## 7. La web publicada
 
 **Ya está en internet, gratis:**
 
@@ -195,7 +232,7 @@ La dirección vieja sigue funcionando y redirige sola a la nueva.
 
 ---
 
-## 7. La nube (Supabase) — ya está conectada
+## 8. La nube (Supabase) — ya está conectada
 
 Proyecto `multiate-web`. En `js/config.js` está la URL y la clave
 **publishable**, que es pública a propósito: lo que protege los datos son las
@@ -210,7 +247,7 @@ día necesitas sumar a alguien, créalo tú en Authentication → Users → Add 
 
 ---
 
-## 8. Lo que falta
+## 9. Lo que falta
 
 - **Las fotos.** Es lo que más cambia el resultado. Doble clic a
   **PONER-FOTOS.bat** y el resto va solo. Detalle en `fotos/LEEME.txt`.
