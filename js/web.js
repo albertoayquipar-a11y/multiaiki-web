@@ -196,10 +196,17 @@ window.WEB = (function () {
     // si no carga, que no quede un hueco negro encima de la foto
     video.addEventListener("error", function () { video.remove(); });
 
-    // aparece recién cuando ya está corriendo, encima de la foto
-    video.addEventListener("playing", function () {
+    // Aparece recién cuando ya está corriendo, encima de la foto.
+    // Ojo: el aviso "playing" llegaba con varios segundos de atraso en la
+    // web publicada. El reloj del video no miente: apenas avanza, está
+    // andando de verdad.
+    function yaAnda() {
+      if (video.currentTime <= 0) return;
       video.classList.add("corriendo");
-    });
+      video.removeEventListener("timeupdate", yaAnda);
+    }
+    video.addEventListener("timeupdate", yaAnda);
+    video.addEventListener("playing", yaAnda);
 
     fondo.insertBefore(video, fondo.firstChild);
 
