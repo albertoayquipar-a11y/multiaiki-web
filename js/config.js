@@ -25,6 +25,12 @@ window.CONFIG = {
   // página tarda y el cliente se va antes de verla.
   bannerVideo: "fotos/portada.mp4",
 
+  // Segundos que la FOTO se queda sola antes de que entre el video.
+  // La foto es lo primero que ve el cliente y merece su tiempo en
+  // pantalla; recién después aparece el video, con un fundido.
+  // 0 = el video entra apenas puede.
+  bannerVideoEspera: 15,
+
   // --- La nube (Supabase) -----------------------------------
   // Mientras estén vacíos, la web funciona igual con los textos
   // que trae el archivo index.html. Cuando pegues estos dos datos,

@@ -26,6 +26,7 @@ window.ASESORIA = {
       nombre: "Mi auto",
       pie: "Asientos, puertas, cielo raso",
       icono: "auto",
+      foto: "fotos/asesoria-auto.webp",
       partes: [
         {
           id: "asientos",
@@ -96,6 +97,7 @@ window.ASESORIA = {
       nombre: "Muebles",
       pie: "Sofá, sillas, cabecera de cama",
       icono: "mueble",
+      foto: "fotos/asesoria-muebles.webp",
       partes: [
         {
           id: "sofa",
@@ -166,6 +168,7 @@ window.ASESORIA = {
       nombre: "Otro trabajo",
       pie: "Cuéntanos qué vas a tapizar",
       icono: "pregunta",
+      foto: "fotos/asesoria-otro.webp",
       directo: true,
       frase: "un trabajo que no estaba en la lista"
     }
@@ -203,9 +206,12 @@ window.ASESOR = (function () {
 
     var tarjetas = window.ASESORIA.proyectos.map(function (p) {
       return '<button type="button" class="asesor-opcion" data-proyecto="' + p.id + '">' +
-               icono(p.icono) +
-               '<strong>' + escapar(p.nombre) + '</strong>' +
-               '<small>' + escapar(p.pie) + '</small>' +
+               retrato(p) +
+               '<span class="asesor-cuerpo">' +
+                 icono(p.icono) +
+                 '<strong>' + escapar(p.nombre) + '</strong>' +
+                 '<small>' + escapar(p.pie) + '</small>' +
+               '</span>' +
              '</button>';
     }).join("");
 
@@ -213,6 +219,8 @@ window.ASESOR = (function () {
       '<p class="asesor-paso">Paso 1 de 2</p>' +
       '<h3 class="asesor-pregunta">¿Qué vas a tapizar?</h3>' +
       '<div class="asesor-opciones">' + tarjetas + '</div>';
+
+    if (window.WEB && window.WEB.marcarFotos) window.WEB.marcarFotos(caja);
 
     caja.querySelectorAll("[data-proyecto]").forEach(function (b) {
       b.addEventListener("click", function () { elegirProyecto(b.dataset.proyecto); });
@@ -318,6 +326,18 @@ window.ASESOR = (function () {
   function familia(id) {
     var f = (window.FAMILIAS || []).find(function (x) { return x.id === id; });
     return f || { id: id, nombre: id };
+  }
+
+  /* La foto de la tarjeta. Si el archivo no está, sale el rayado de
+     siempre con el nombre que hay que ponerle — igual que el resto de
+     la web. Va en <span> y no en <figure> porque esto vive dentro de
+     un <button>, y ahí un <figure> no es HTML válido. */
+  function retrato(p) {
+    if (!p.foto) return "";
+    return '<span class="foto asesor-foto">' +
+             '<img src="' + escapar(p.foto) + '" alt="" loading="lazy">' +
+             '<span class="falta">Falta la foto <code>' + escapar(p.foto) + '</code></span>' +
+           '</span>';
   }
 
   function icono(cual) {

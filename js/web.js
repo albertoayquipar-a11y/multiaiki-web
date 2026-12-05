@@ -179,39 +179,57 @@ window.WEB = (function () {
     var fondo = document.querySelector(".portada-fondo");
     if (!fondo) return;
 
-    var foto = fondo.querySelector("img");
+    // La foto manda primero: se queda sola los segundos que diga
+    // config.js y recién después entra el video. Lo preparamos unos
+    // segundos antes, para que cuando le toque arranque al instante.
+    var espera = Number(cfg.bannerVideoEspera);
+    if (!isFinite(espera) || espera < 0) espera = 0;
+    var alistar = Math.max(0, espera - 3);
 
-    var video = document.createElement("video");
-    video.className = "portada-video";
-    video.src = archivo;
-    video.autoplay = true;
-    video.loop = true;
-    video.playsInline = true;
-    video.muted = true;              // sin esto, el navegador no lo deja arrancar
-    video.setAttribute("muted", "");
-    video.setAttribute("aria-hidden", "true");
-    video.tabIndex = -1;
-    if (foto) video.poster = foto.getAttribute("src");
+    if (alistar === 0) armar();
+    else setTimeout(armar, alistar * 1000);
 
-    // si no carga, que no quede un hueco negro encima de la foto
-    video.addEventListener("error", function () { video.remove(); });
+    function armar() {
+      var foto = fondo.querySelector("img");
 
-    // Aparece recién cuando ya está corriendo, encima de la foto.
-    // Ojo: el aviso "playing" llegaba con varios segundos de atraso en la
-    // web publicada. El reloj del video no miente: apenas avanza, está
-    // andando de verdad.
-    function yaAnda() {
-      if (video.currentTime <= 0) return;
-      video.classList.add("corriendo");
-      video.removeEventListener("timeupdate", yaAnda);
+      var video = document.createElement("video");
+      video.className = "portada-video";
+      video.src = archivo;
+      video.loop = true;
+      video.playsInline = true;
+      video.muted = true;            // sin esto, el navegador no lo deja arrancar
+      video.setAttribute("muted", "");
+      video.setAttribute("aria-hidden", "true");
+      video.preload = "auto";
+      video.tabIndex = -1;
+      if (foto) video.poster = foto.getAttribute("src");
+
+      // si no carga, que no quede un hueco negro encima de la foto
+      video.addEventListener("error", function () { video.remove(); });
+
+      // Aparece recién cuando ya está corriendo, encima de la foto.
+      // Ojo: el aviso "playing" llegaba con varios segundos de atraso en la
+      // web publicada. El reloj del video no miente: apenas avanza, está
+      // andando de verdad.
+      function yaAnda() {
+        if (video.currentTime <= 0) return;
+        video.classList.add("corriendo");
+        video.removeEventListener("timeupdate", yaAnda);
+      }
+      video.addEventListener("timeupdate", yaAnda);
+      video.addEventListener("playing", yaAnda);
+
+      fondo.insertBefore(video, fondo.firstChild);
+
+      var cuanto = (espera - alistar) * 1000;
+      if (cuanto <= 0) darPlay();
+      else setTimeout(darPlay, cuanto);
+
+      function darPlay() {
+        var promesa = video.play();
+        if (promesa && promesa.catch) promesa.catch(function () { video.remove(); });
+      }
     }
-    video.addEventListener("timeupdate", yaAnda);
-    video.addEventListener("playing", yaAnda);
-
-    fondo.insertBefore(video, fondo.firstChild);
-
-    var promesa = video.play();
-    if (promesa && promesa.catch) promesa.catch(function () { video.remove(); });
   }
 
   if (document.readyState === "loading") {

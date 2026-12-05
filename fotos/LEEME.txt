@@ -53,6 +53,12 @@ UNA POR PRODUCTO (van en las tarjetas del catálogo)
   tela-lino         tela-microfibra   cuero-vinilook
   cuero-napa        cuero-automotriz  cuero-texturado
 
+LOS TRES BOTONES DE LA ASESORÍA ("¿Qué vas a tapizar?")
+  asesoria-auto      un interior de auto tapizado: asiento y costura
+  asesoria-muebles   un sofá o un juego de sala tapizado
+  asesoria-otro      el mostrador o los rollos, algo que diga "pregúntanos"
+  Se ven apaisadas y recortadas: lo importante, al centro.
+
 Si cambias los nombres, cámbialos también en js/productos.js (campo "foto").
 
 

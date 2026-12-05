@@ -117,6 +117,26 @@ un bloque así:
 El título y el texto de arriba de esa sección sí se cambian desde el
 panel, como todo lo demás.
 
+### Las fotos de los tres botones
+
+Los botones "Mi auto", "Muebles" y "Otro trabajo" llevan foto arriba.
+Mientras no estén, sale el rayado de siempre con el nombre que hay que
+ponerle. Son estas tres, en la carpeta `fotos`:
+
+| Archivo | Qué se ve |
+|---|---|
+| `asesoria-auto.webp` | un interior de auto tapizado: asiento y costura |
+| `asesoria-muebles.webp` | un sofá o un juego de sala tapizado |
+| `asesoria-otro.webp` | el mostrador o los rollos, algo que diga "pregúntanos" |
+
+Se dejan en `fotos` y se aprieta **PONER-FOTOS.bat**, igual que las demás.
+Salen apaisadas y recortadas, así que lo importante va al centro.
+
+> Estas tres NO se cambian desde el panel: el panel solo ve las fotos que
+> están escritas en `index.html`, y estos botones los arma `js/asesoria.js`
+> al vuelo. Van por archivo. Para usar otro nombre, se cambia el renglón
+> `foto:` de ese bloque en `js/asesoria.js`.
+
 El botón de WhatsApp manda el trabajo ya escrito: *"Voy a tapizar los
 asientos de mi auto y no sé qué material me conviene"*. Así sabes qué
 quiere el cliente antes de contestarle.
@@ -146,6 +166,17 @@ Pones ahí el archivo —por ejemplo `"fotos/portada.mp4"`— y ese video se
 reproduce solo, **sin sonido** y en bucle, encima del banner. Vacío, el
 banner se queda con la foto. El video no aparece de golpe: entra con un
 fundido sobre la foto, así no se nota el cambio.
+
+**La foto va primero.** El renglón de abajo dice cuántos segundos se queda
+ella sola antes de que entre el video:
+
+```js
+bannerVideoEspera: 15,
+```
+
+Quince segundos es lo que está puesto. Súbelo o bájalo a gusto; con `0` el
+video entra apenas puede. El video se descarga tres segundos antes de que le
+toque, para que arranque sin trabarse.
 
 **Ahora mismo hay uno puesto**: `fotos/portada.mp4`, 16 segundos, 2.4 MB.
 Está armado con **tus propias fotos de Pranna** en acercamiento —camel,

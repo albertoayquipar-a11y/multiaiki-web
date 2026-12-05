@@ -1138,3 +1138,26 @@ img { max-width: 100%; }
   border-top: 3px solid var(--acento);
   padding: clamp(44px, 5vw, 62px) 0;
 }
+
+
+/* ===========================================================
+   LA FOTO DE LAS TARJETAS DE ASESORÍA
+
+   Va pegada arriba, de borde a borde de la tarjeta. Mientras no
+   esté el archivo, sale el rayado de "falta la foto" con el nombre
+   que hay que ponerle, igual que en el resto de la web.
+   =========================================================== */
+.asesor-opcion { padding: 0; overflow: hidden; }
+.asesor-cuerpo { display: block; padding: 18px 20px 22px; }
+
+.asesor-foto,
+.asesor-opcion .foto.asesor-foto {
+  aspect-ratio: 16 / 10;
+  border: 0;
+  border-bottom: 1px solid var(--borde);
+  border-radius: 0;
+}
+.asesor-opcion:hover .asesor-foto { border-bottom-color: var(--acento); }
+
+/* Con foto arriba, el icono ya no necesita tanto cuerpo. */
+.asesor-opcion .asesor-icono { width: 30px; height: 30px; margin-bottom: 10px; }
