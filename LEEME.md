@@ -318,6 +318,14 @@ multiaiki.com, hay que cambiar la dirección en las líneas `og:url` y
 `og:image` de `index.html`: WhatsApp necesita la dirección completa.
 - **Confirmar los datos de los 12 productos** (medidas y colores).
 - **El horario** está puesto como suposición: Lun-Sáb 8:00 a. m. a 7:00 p. m.
+  Por eso NO está en la ficha para Google (el bloque `application/ld+json`
+  de `index.html`). Cuando esté confirmado, se agrega ahí
+  `"openingHours": "Mo-Sa 08:00-19:00"` con el horario real.
+- **La ficha para Google** repite la dirección y el teléfono. Si cambian
+  desde el panel, hay que cambiarlos también en ese bloque de `index.html`.
+- Para que la tienda salga en **Google Maps** con fotos, horario y reseñas,
+  lo que de verdad sirve es crear el **Perfil de Empresa de Google**
+  (business.google.com) y poner ahí el enlace de esta web.
 - **El formulario de datos** hoy abre WhatsApp con los datos ya escritos, porque
   no hay servidor que los reciba. No dice "guardado" cuando no guardó nada.
   Cuando haya base de datos o Google Sheets, se agrega en `js/contacto.js`.

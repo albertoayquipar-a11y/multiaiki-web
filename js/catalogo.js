@@ -52,7 +52,7 @@
       b.className = "tarjeta-categoria";
       b.innerHTML =
         '<span class="foto">' +
-          '<img src="fotos/' + f.id + '.jpg" alt="">' +
+          '<img src="fotos/' + f.id + '.jpg" alt="" loading="lazy" decoding="async">' +
           '<span class="falta">Falta la foto <code>fotos/' + f.id + '.jpg</code></span>' +
         '</span>' +
         '<span class="cuerpo">' +
@@ -251,8 +251,10 @@
     art.className = "tarjeta-producto";
     art.innerHTML =
       '<figure class="foto">' +
+        // loading="lazy": la foto se baja recién cuando la tarjeta se
+        // acerca a la pantalla. En el celular con datos se nota.
         '<img src="' + escapar(foto) + '" alt="' + escapar(p.nombre) +
-          (hallado ? " " + escapar(hallado.nombre) : "") + '">' +
+          (hallado ? " " + escapar(hallado.nombre) : "") + '" loading="lazy" decoding="async">' +
         '<figcaption class="falta">Falta la foto <code>' + escapar(foto) + '</code></figcaption>' +
         (p.destacado ? '<span class="sello">Destacado</span>' : '') +
       '</figure>' +

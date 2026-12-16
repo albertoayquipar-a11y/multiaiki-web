@@ -118,7 +118,7 @@ img { max-width: 100%; }
 
 .topline {
   background: var(--fuerte); color: #e8e8e8; margin: 0;
-  padding: 9px 20px; font-size: 13px; max-width: none;
+  padding: 9px 20px; font-size: 15px; max-width: none;
   display: flex; justify-content: space-between; gap: 16px;
 }
 
@@ -283,7 +283,7 @@ html:not(.revisar) .foto .falta code { display: none; }
 .tarjeta-categoria .cuerpo { display: block; padding: 20px; }
 .tarjeta-categoria strong { display: block; font-family: var(--titulo); font-size: 23px; margin-bottom: 6px; }
 .tarjeta-categoria small { display: block; font-size: 15px; color: var(--tinta-suave); line-height: 1.5; }
-.tarjeta-categoria .cuantos { display: inline-block; margin-top: 14px; font-size: 14px; font-weight: 600; color: var(--acento); }
+.tarjeta-categoria .cuantos { display: inline-block; margin-top: 14px; font-size: 15px; font-weight: 600; color: var(--acento); }
 
 /* ===========================================================
    Catálogo
@@ -309,11 +309,11 @@ html:not(.revisar) .foto .falta code { display: none; }
 .tarjeta-producto .foto { border: 0; border-radius: 0; border-bottom: 1px solid var(--borde); }
 .tarjeta-producto .sello {
   position: absolute; top: 10px; left: 10px; z-index: 2;
-  background: var(--acento); color: #fff; font-size: 12px; font-weight: 600;
+  background: var(--acento); color: #fff; font-size: 13px; font-weight: 600;
   letter-spacing: .06em; text-transform: uppercase; padding: 5px 10px; border-radius: 3px;
 }
 .tarjeta-producto .cuerpo { display: flex; flex-direction: column; flex: 1; padding: 18px; }
-.tarjeta-producto .familia { font-size: 13px; color: var(--tinta-suave); margin: 0 0 6px; letter-spacing: .04em; }
+.tarjeta-producto .familia { font-size: 15px; color: var(--tinta-suave); margin: 0 0 6px; letter-spacing: .04em; }
 .tarjeta-producto h3 { margin: 0 0 8px; }
 .tarjeta-producto .resumen { font-size: 15px; color: var(--tinta-suave); margin: 0 0 18px; }
 .tarjeta-producto .acciones { display: flex; gap: 10px; margin-top: auto; }
@@ -400,7 +400,7 @@ body.sin-scroll .wasap-fijo { display: none; }
 .ficha .dato { border-top: 1px solid var(--borde); padding: 12px 0; }
 .ficha .dato span { display: block; font-size: 13px; text-transform: uppercase; letter-spacing: .1em; color: var(--tinta-suave); margin-bottom: 3px; }
 .ficha .dato p { margin: 0; font-size: 16px; }
-.ficha .demo { margin-top: 16px; font-size: 13px; color: var(--tinta-suave); font-style: italic; }
+.ficha .demo { margin-top: 16px; font-size: 15px; color: var(--tinta-suave); font-style: italic; }
 
 .opciones { display: grid; gap: 12px; margin-top: 20px; }
 .opcion {
@@ -424,7 +424,7 @@ body.sin-scroll .wasap-fijo { display: none; }
 }
 #contacto-forma textarea { min-height: 90px; resize: vertical; }
 #contacto-forma .mal { border-color: var(--acento); }
-#contacto-forma .error { display: block; margin-top: 6px; font-size: 14px; font-style: normal; color: var(--acento); }
+#contacto-forma .error { display: block; margin-top: 6px; font-size: 15px; font-style: normal; color: var(--acento); }
 .forma-botones { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 22px; }
 .forma-botones .boton { flex: 1; }
 .aviso-forma { margin: 18px 0 0; padding: 14px; border-left: 4px solid var(--acento); background: var(--suave); font-size: 16px; }
@@ -475,7 +475,7 @@ body.sin-scroll .wasap-fijo { display: none; }
 
   .desktop { display: none !important; }
   .movil   { display: flex !important; }
-  .topline { font-size: 12px; justify-content: center; text-align: center; }
+  .topline { justify-content: center; text-align: center; }
 
   .barra-fila { min-height: 64px; }
   .logo { height: 27px; }
@@ -569,7 +569,7 @@ body.sin-scroll .wasap-fijo { display: none; }
   border: 1px solid var(--acento);
   border-radius: var(--radio);
   color: var(--acento);
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: .1em;
@@ -683,7 +683,7 @@ body.sin-scroll .wasap-fijo { display: none; }
 .ficha .dato .muestra-nombre {
   display: block;
   margin: 7px 0 0;
-  font-size: 13px;
+  font-size: 15px;
   line-height: 1.25;
   letter-spacing: 0;
   text-transform: none;
@@ -740,7 +740,7 @@ body.sin-scroll .wasap-fijo { display: none; }
   border: 1px solid var(--borde);
   border-radius: 3px;
   background: var(--suave);
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 700;
   color: var(--tinta-suave);
 }
@@ -815,7 +815,7 @@ body.sin-scroll .wasap-fijo { display: none; }
   border-radius: 999px;
   background: rgba(18, 18, 18, .6);
   color: #fff;
-  font-size: 14px;
+  font-size: 15px;
   letter-spacing: .04em;
 }
 .contador-color b { font-weight: 700; }

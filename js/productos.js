@@ -63,8 +63,7 @@ window.PRODUCTOS_DEMO = [
     colores: ["Celeste"],
     medidas: "Plancha de 2 m × 1,90 m · espesores de 1 a 4 pulgadas",
     aplicaciones: ["Asientos", "Respaldares", "Cojines"],
-    foto: "fotos/espuma-d18.jpg",
-    destacado: true
+    foto: "fotos/espuma-d18.jpg"
   },
   {
     codigo: "ESP-D25",
@@ -109,8 +108,7 @@ window.PRODUCTOS_DEMO = [
     colores: ["Plomo", "Beige", "Azul", "Vino", "Chocolate"],
     medidas: "1,40 m de ancho · por metro o rollo completo",
     aplicaciones: ["Juegos de sala", "Sillas", "Cabeceras"],
-    foto: "fotos/tela-chenille.jpg",
-    destacado: true
+    foto: "fotos/tela-chenille.jpg"
   },
   {
     codigo: "TEL-GAM",
@@ -155,8 +153,7 @@ window.PRODUCTOS_DEMO = [
     colores: ["Negro", "Blanco", "Marrón", "Plomo", "Vino"],
     medidas: "1,40 m de ancho · por metro o rollo",
     aplicaciones: ["Muebles", "Sillas de restaurante", "Tapizado en general"],
-    foto: "fotos/cuero-vinilook.jpg",
-    destacado: true
+    foto: "fotos/cuero-vinilook.jpg"
   },
   {
     codigo: "CUE-NAP",

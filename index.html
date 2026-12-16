@@ -21,6 +21,31 @@
 <meta property="og:image:alt" content="Cueros de tapicería en negro, rojo, gris y beige con el logo de MULTIAIKI">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#283030">
+<link rel="canonical" href="https://albertoayquipar-a11y.github.io/multiaiki-web/">
+<!-- La ficha del negocio para Google (dirección, teléfono, qué vende).
+     Si cambia la dirección o el teléfono, cambiarlo también aquí: el panel
+     no toca este bloque. El HORARIO no va todavía porque es una suposición
+     (ver LEEME); cuando esté confirmado, se agrega "openingHours". -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Store",
+  "name": "MULTIAIKI",
+  "description": "Espumas, telas para tapicería y cueros sintéticos. Corte a medida, por metro o al por mayor.",
+  "url": "https://albertoayquipar-a11y.github.io/multiaiki-web/",
+  "image": "https://albertoayquipar-a11y.github.io/multiaiki-web/fotos/compartir.jpg",
+  "logo": "https://albertoayquipar-a11y.github.io/multiaiki-web/logo-multiaiki.png",
+  "telephone": "+51987548044",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Cal. Los Jazmines Mz. N Lt. 19B",
+    "addressLocality": "Ate",
+    "addressRegion": "Lima",
+    "addressCountry": "PE"
+  },
+  "areaServed": "Lima"
+}
+</script>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -205,7 +230,7 @@
   <section class="seccion" id="nosotros">
     <div class="contenedor reja-dos">
       <figure class="foto">
-        <img src="fotos/tienda.jpg" alt="Interior de la tienda MULTIAIKI" data-img="tienda.foto" data-etiqueta="Foto de la tienda por dentro">
+        <img src="fotos/tienda.jpg" loading="lazy" decoding="async" alt="Interior de la tienda MULTIAIKI" data-img="tienda.foto" data-etiqueta="Foto de la tienda por dentro">
         <figcaption class="falta">Falta la foto <code>fotos/tienda.jpg</code></figcaption>
       </figure>
       <div>
@@ -272,7 +297,8 @@
 <footer class="pie">
   <div class="contenedor pie-fila">
     <p><img class="logo logo-pie" src="logo-multiaiki-claro.png" alt="MULTIAIKI" width="556" height="86"> <span data-t="pie.texto" data-etiqueta="Texto del pie de página">Materiales, productos y soluciones — Ate, Lima</span></p>
-    <p class="pie-legal"><a href="panel.html">Panel</a></p>
+    <!-- El panel no se enlaza aquí: el cliente no lo necesita.
+         Se entra directo escribiendo la dirección .../panel.html -->
   </div>
 </footer>
 
