@@ -227,6 +227,18 @@ img { max-width: 100%; }
 .foto.sin-foto .falta { display: flex; }
 .foto code { font-size: 12px; background: var(--fondo); padding: 1px 5px; border-radius: 3px; }
 
+/* Lo que ve el CLIENTE cuando falta una foto: un hueco liso con trama
+   de tela, sin textos ni nombres de archivo. El aviso con el nombre
+   ("Falta la foto fotos/...") solo aparece abriendo la web con ?revisar */
+html:not(.revisar) .foto .falta {
+  font-size: 0;
+  background-color: var(--suave);
+  background-image:
+    repeating-linear-gradient(45deg,  transparent 0 6px, color-mix(in srgb, var(--borde) 55%, transparent) 6px 7px),
+    repeating-linear-gradient(-45deg, transparent 0 6px, color-mix(in srgb, var(--borde) 55%, transparent) 6px 7px);
+}
+html:not(.revisar) .foto .falta code { display: none; }
+
 /* ===========================================================
    Portada
    =========================================================== */
@@ -348,6 +360,20 @@ img { max-width: 100%; }
 .pie strong em { color: var(--marca-rojo); font-style: normal; }
 .pie a { color: #adadad; }
 
+/* Botón fijo de WhatsApp: abajo a la derecha, siempre a mano.
+   Usa el mismo estilo que el botón rojo; el anillo del color del fondo
+   lo despega de lo que tenga detrás, sin usar sombra (DESIGN.md). */
+.wasap-fijo {
+  position: fixed; z-index: 45;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: max(16px, env(safe-area-inset-bottom));
+  min-height: 56px; padding: 0 22px 0 18px; border-radius: 28px;
+  font-size: 17px;
+  box-shadow: 0 0 0 3px var(--fondo);
+}
+.wasap-fijo svg { flex: 0 0 auto; }
+body.sin-scroll .wasap-fijo { display: none; }
+
 /* ===========================================================
    Ventanas (ficha y contacto)
    =========================================================== */
@@ -416,7 +442,28 @@ img { max-width: 100%; }
   .reja-dos { grid-template-columns: 1fr; }
   .reja-contacto { grid-template-columns: 1fr; }
   .buscador-barra { display: none; }
+  /* sin buscador en la barra, va el de abajo (el mismo del celular) */
+  .buscador-movil { display: flex !important; }
   .mapa { aspect-ratio: 4 / 3; }
+}
+
+/* ===========================================================
+   Menú de hamburguesa: desde 900 px para abajo.
+   Antes cambiaba recién en 760 y entre 761 y 800 px el botón
+   "Contactar" se salía de la pantalla.
+   =========================================================== */
+@media (max-width: 900px) {
+  .barra-fila { gap: 12px; }
+  .menu-boton { display: inline-flex; }
+  .menu {
+    position: absolute; left: 0; right: 0; top: 100%;
+    flex-direction: column; align-items: stretch; gap: 0;
+    background: var(--superficie); border-bottom: 1px solid var(--borde);
+    padding: 8px 20px 20px; display: none; box-shadow: 0 16px 30px rgba(0,0,0,.12);
+  }
+  .menu.abierto { display: flex; }
+  .menu > a { padding: 16px 0; border-bottom: 1px solid var(--borde); font-size: 18px; }
+  .menu > .boton { margin-top: 16px; }
 }
 
 /* ===========================================================
@@ -430,20 +477,8 @@ img { max-width: 100%; }
   .movil   { display: flex !important; }
   .topline { font-size: 12px; justify-content: center; text-align: center; }
 
-  .barra-fila { min-height: 64px; gap: 12px; }
+  .barra-fila { min-height: 64px; }
   .logo { height: 27px; }
-  .menu-boton { display: inline-flex; }
-  .menu {
-    position: absolute; left: 0; right: 0; top: 100%;
-    flex-direction: column; align-items: stretch; gap: 0;
-    background: var(--superficie); border-bottom: 1px solid var(--borde);
-    padding: 8px 20px 20px; display: none; box-shadow: 0 16px 30px rgba(0,0,0,.12);
-  }
-  .menu.abierto { display: flex; }
-  .menu > a { padding: 16px 0; border-bottom: 1px solid var(--borde); font-size: 18px; }
-  .menu > .boton { margin-top: 16px; }
-
-  .buscador-movil { display: flex !important; }
 
   .reja-productos { grid-template-columns: 1fr; }
   .franja-reja { grid-template-columns: 1fr; gap: 22px; }
@@ -451,6 +486,7 @@ img { max-width: 100%; }
   .datos { grid-template-columns: 1fr; gap: 2px 0; }
   .datos dt { margin-top: 14px; }
   .pie-fila { flex-direction: column; }
+  .pie { padding-bottom: 104px; }   /* que el botón fijo de WhatsApp no tape el pie */
 
   .ventana { padding: 0; align-items: flex-end; }
   .ventana-caja { max-width: none; max-height: 92vh; border-radius: 14px 14px 0 0; padding: 26px 20px 30px; }
@@ -1161,3 +1197,91 @@ img { max-width: 100%; }
 
 /* Con foto arriba, el icono ya no necesita tanto cuerpo. */
 .asesor-opcion .asesor-icono { width: 30px; height: 30px; margin-bottom: 10px; }
+
+
+/* ===========================================================
+   LA COLA DEL BANNER
+
+   Varias láminas ocupando el mismo hueco; se ve la que tenga
+   .activa y las demás esperan en opacidad 0. Abajo, botoncitos
+   redondos para saltar a la que uno quiera.
+   =========================================================== */
+.portada-lamina,
+.portada .foto.portada-lamina {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  aspect-ratio: auto;
+  background: transparent;
+  opacity: 0;
+  transition: opacity 800ms ease;
+}
+.portada-lamina.activa,
+.portada .foto.portada-lamina.activa { opacity: 1; }
+
+/* El velo oscuro se puede quitar: hay láminas que ya traen sus letras. */
+.portada-fondo::after { transition: opacity 600ms ease; }
+.portada.sin-velo .portada-fondo::after { opacity: 0; }
+
+.portada-texto { transition: opacity 500ms ease; }
+.portada-texto.escondido { opacity: 0; pointer-events: none; }
+
+/* ---------- Los botoncitos ----------
+   Chiquitos a la vista (11 px) pero con 44 px de zona para el dedo,
+   que es la regla de esta web. El puntito lleva sombra oscura para
+   que también se vea cuando la lámina de abajo es clara. */
+.portada-puntos {
+  display: flex;
+  gap: 2px;
+  margin-top: 22px;
+  margin-left: -11px;       /* para que el primero quede a ras del texto */
+}
+.portada-punto {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.portada-punto::before {
+  content: "";
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .38);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, .75), 0 1px 4px rgba(0, 0, 0, .55);
+  transition: background 200ms ease, transform 200ms ease;
+}
+.portada-punto:hover::before { background: rgba(255, 255, 255, .75); }
+.portada-punto[aria-current]::before { background: #fff; transform: scale(1.3); }
+.portada-punto:focus-visible { outline: 2px solid #fff; outline-offset: -8px; border-radius: 50%; }
+
+
+/* ---------- Las láminas que traen sus propias letras ----------
+   La de Paraíso es un banner larguísimo (3 a 1). Recortándola a lo
+   ancho del celular se perdían el logo y las densidades. Entonces
+   se muestra ENTERA, y lo que sobra a los lados se rellena con la
+   misma imagen borrosa, que es lo que hacen los videos verticales. */
+.portada-lamina[data-sola="si"] img {
+  position: relative;
+  z-index: 1;
+  object-fit: contain;
+  object-position: center;
+}
+.portada-lamina[data-sola="si"]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: var(--lamina);
+  background-size: cover;
+  background-position: center;
+  filter: blur(34px) brightness(.85);
+  transform: scale(1.12);
+}
+.portada-lamina[data-sola="si"] .falta { z-index: 2; }

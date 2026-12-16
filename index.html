@@ -5,10 +5,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MULTIAIKI · Materiales, productos y soluciones</title>
 <meta name="description" content="Espumas, telas para tapicería y cueros sintéticos. Catálogo, corte a medida y atención directa por WhatsApp. Ate, Lima.">
+<!-- La vista previa cuando alguien comparte el enlace por WhatsApp o Facebook.
+     WhatsApp exige la dirección COMPLETA de la imagen (con https://...).
+     El día que se use multiaiki.com, cambiar la dirección en og:url y og:image. -->
+<meta property="og:site_name" content="MULTIAIKI">
+<meta property="og:locale" content="es_PE">
 <meta property="og:title" content="MULTIAIKI · Materiales, productos y soluciones">
 <meta property="og:description" content="Espumas, telas para tapicería y cueros sintéticos. Catálogo y atención directa.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="logo-multiaiki.png">
+<meta property="og:url" content="https://albertoayquipar-a11y.github.io/multiaiki-web/">
+<meta property="og:image" content="https://albertoayquipar-a11y.github.io/multiaiki-web/fotos/compartir.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cueros de tapicería en negro, rojo, gris y beige con el logo de MULTIAIKI">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#283030">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -64,11 +75,28 @@
   <!-- BANNER -->
   <section class="portada">
 
-    <!-- La foto cubre TODO el banner; el texto va encima. -->
-    <figure class="foto portada-fondo">
-      <img src="fotos/portada.webp" alt="Cueros y telas de tapicería" data-img="hero.foto" data-etiqueta="Foto del banner (sale a todo lo ancho)">
-      <figcaption class="falta">Falta la foto <code>fotos/portada.webp</code></figcaption>
-    </figure>
+    <!-- LA COLA DEL BANNER.
+         Cada <figure> es una lámina que pasa sola, y los botoncitos
+         redondos de abajo saltan a la que uno quiera. Para agregar otra,
+         se copia un bloque entero y se le cambia la foto.
+           data-foco  = qué parte de la foto se conserva al recortar
+                        (importa en el celular, donde recorta mucho)
+           data-sola  = "si" cuando la imagen ya trae sus propias letras:
+                        entonces se esconde el título y se quita el velo
+                        oscuro, para no escribir encima de lo que ya dice. -->
+    <div class="portada-fondo" id="portada-cola">
+
+      <figure class="foto portada-lamina activa" data-foco="68% center">
+        <img src="fotos/portada.webp" alt="Cueros y telas de tapicería" data-img="hero.foto" data-etiqueta="Banner 1 — foto (sale a todo lo ancho)">
+        <figcaption class="falta">Falta la foto <code>fotos/portada.webp</code></figcaption>
+      </figure>
+
+      <figure class="foto portada-lamina" data-foco="left center" data-sola="si">
+        <img src="fotos/portada-2.webp" alt="Espumas Zebra de Paraíso: Zebra 14, 16 y 20" data-img="hero.foto2" data-etiqueta="Banner 2 — foto (trae sus propias letras)">
+        <figcaption class="falta">Falta la foto <code>fotos/portada-2.webp</code></figcaption>
+      </figure>
+
+    </div>
 
     <div class="contenedor portada-reja">
       <div class="portada-texto">
@@ -80,6 +108,9 @@
           <button class="boton boton-linea boton-grande" data-contactar>Contactar</button>
         </div>
       </div>
+
+      <!-- Los botoncitos redondos. Los pone solo js/web.js, uno por lámina. -->
+      <div class="portada-puntos" id="portada-puntos" role="group" aria-label="Imágenes del banner"></div>
 
     </div>
   </section>
@@ -244,6 +275,15 @@
     <p class="pie-legal"><a href="panel.html">Panel</a></p>
   </div>
 </footer>
+
+<!-- ============ BOTÓN FIJO DE WHATSAPP ============
+     Siempre a mano, abajo a la derecha. Va en ladrillo y no en verde
+     (lo dice DESIGN.md): el ícono y la palabra ya dicen qué es.
+     Se esconde solo cuando hay una ventana abierta. -->
+<a class="wasap-fijo boton boton-rojo" data-wasap href="#" rel="noopener">
+  <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.6-6.1c-.3-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.1-.2 0-.4.1-.5l.4-.5c.1-.2.2-.3.3-.5v-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.8.8-1 1.9-.6 3a9.3 9.3 0 0 0 4.1 4.6c1.6.9 2.7.9 3.4.8.6-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.5-.2Z"/></svg>
+  <span>WhatsApp</span>
+</a>
 
 <!-- ============ VENTANA: FICHA DEL PRODUCTO ============ -->
 <div class="ventana" id="ventana-producto" hidden>

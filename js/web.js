@@ -66,10 +66,15 @@ window.WEB = (function () {
   }
 
   /* ---------- Fotos que faltan ---------- */
-  // En vez de un cuadro roto, se ve un hueco rayado que dice qué falta.
+  // En vez de un cuadro roto, se ve un hueco liso con textura de tela.
+  // El cliente NO ve el nombre del archivo: eso queda solo para ti.
+  // Para ver qué fotos faltan y cómo se llaman, abre la web con
+  // ?revisar al final, por ejemplo:  .../multiaiki-web/?revisar
   // Si la foto se llama .png o .jpeg en vez de .jpg, la buscamos igual.
   // Así nadie tiene que renombrar nada a mano.
   var EXTENSIONES = [".jpg", ".jpeg", ".png", ".webp", ".JPG"];
+  var REVISAR = /[?&]revisar\b/.test(location.search);
+  if (REVISAR) document.documentElement.classList.add("revisar");
 
   function marcarFotos(raiz) {
     (raiz || document).querySelectorAll(".foto img").forEach(function (img) {
@@ -78,7 +83,11 @@ window.WEB = (function () {
 
       function marcar() {
         var caja = img.closest(".foto");
-        if (caja) caja.classList.add("sin-foto");
+        if (!caja) return;
+        caja.classList.add("sin-foto");
+        // el aviso con el nombre del archivo no se lee en voz alta al cliente
+        var aviso = caja.querySelector(".falta");
+        if (aviso && !REVISAR) aviso.setAttribute("aria-hidden", "true");
       }
 
       // Prueba la misma ruta con otra extensión. Solo para las fotos de la
@@ -158,7 +167,7 @@ window.WEB = (function () {
     armarMenu();
     armarSaltos();
     marcarFotos();
-    ponerVideoDelBanner();
+    armarBanner();
     traerDeLaNube();
   }
 
@@ -167,72 +176,161 @@ window.WEB = (function () {
      de la foto; si el navegador no lo puede reproducir (datos, un
      celular viejo, el ahorro de batería), la foto se queda y nadie
      se entera. Nunca lleva sonido: una página que suena sola espanta. */
-  function ponerVideoDelBanner() {
-    var archivo = cfg.bannerVideo;
-    if (!archivo) return;
+  function armarBanner() {
+    var cola = document.getElementById("portada-cola");
+    if (!cola) return;
 
-    // Si el visitante pidió menos movimiento, ni lo descargamos:
-    // el video no se le iba a mostrar igual y son 2 MB de sus datos.
-    var quieto = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)");
-    if (quieto && quieto.matches) return;
+    var fila    = document.getElementById("portada-puntos");
+    var portada = document.querySelector(".portada");
+    var texto   = portada && portada.querySelector(".portada-texto");
 
-    var fondo = document.querySelector(".portada-fondo");
-    if (!fondo) return;
+    var segundos = Number(cfg.bannerSegundos);
+    if (!isFinite(segundos) || segundos <= 0) segundos = 12;
 
-    // La foto manda primero: se queda sola los segundos que diga
-    // config.js y recién después entra el video. Lo empezamos a bajar
-    // 8 segundos antes, para que cuando le toque ya esté listo. Si la
-    // conexión es lenta y no alcanza, no pasa nada: la foto se queda
-    // hasta que el video pueda correr de verdad.
-    var espera = Number(cfg.bannerVideoEspera);
-    if (!isFinite(espera) || espera < 0) espera = 0;
-    var alistar = Math.max(0, espera - 8);
+    // Quien pidió "menos movimiento" no recibe ni el paso solo ni el video:
+    // se queda con la primera lámina y los botoncitos, que sí responden.
+    var quieto = !!(window.matchMedia &&
+                    window.matchMedia("(prefers-reduced-motion: reduce)").matches);
 
-    if (alistar === 0) armar();
-    else setTimeout(armar, alistar * 1000);
+    var laminas = [];
+    var i = 0, reloj = null;
+    var video = null, videoPedido = false;
 
-    function armar() {
-      var foto = fondo.querySelector("img");
+    cola.querySelectorAll(".portada-lamina").forEach(function (el) {
+      var img = el.querySelector("img");
+      if (img && el.dataset.foco) img.style.objectPosition = el.dataset.foco;
+      // la lámina "sola" se muestra entera, y el hueco que queda se
+      // rellena con la misma imagen borrosa (lo pinta el CSS)
+      if (img && el.dataset.sola === "si") {
+        el.style.setProperty("--lamina", 'url("' + img.getAttribute("src") + '")');
+      }
+      if (img) img.addEventListener("error", function () {
+        // se cayó una foto: fuera de la cola, y que siga la de al lado
+        pintarPuntos();
+        mostrar(i);
+      });
+      laminas.push({ el: el, sola: el.dataset.sola === "si", video: false });
+    });
 
-      var video = document.createElement("video");
-      video.className = "portada-video";
-      video.preload = "auto";     // antes del src: después ya no le hace caso
-      video.src = archivo;
+    if (!laminas.length) return;
+
+    // Solo cuentan las que de verdad tienen foto.
+    function vivas() {
+      return laminas.filter(function (l) {
+        return !l.el.classList.contains("sin-foto");
+      });
+    }
+
+    /* ---------- Mostrar una ---------- */
+    function mostrar(n) {
+      var v = vivas();
+      if (!v.length) return;
+
+      i = ((n % v.length) + v.length) % v.length;
+      var actual = v[i];
+
+      laminas.forEach(function (l) {
+        var activa = (l === actual);
+        l.el.classList.toggle("activa", activa);
+        if (!l.video) return;
+        if (activa) { var p = l.el.play(); if (p && p.catch) p.catch(function () {}); }
+        else l.el.pause();
+      });
+
+      // Una lámina "sola" trae sus propias letras: fuera el título y el velo.
+      var sola = !!actual.sola;
+      if (portada) portada.classList.toggle("sin-velo", sola);
+      if (texto) {
+        texto.classList.toggle("escondido", sola);
+        try { texto.inert = sola; } catch (e) {}
+      }
+
+      pintarSeleccion();
+
+      // El video se empieza a bajar una lámina antes de que le toque.
+      if (!videoPedido && i >= v.filter(function (l) { return !l.video; }).length - 1) {
+        prepararVideo();
+      }
+
+      programar();
+    }
+
+    function programar() {
+      clearTimeout(reloj);
+      if (quieto) return;
+      var v = vivas();
+      if (v.length < 2) return;
+      var actual = v[i];
+      var dura = (actual.video && isFinite(actual.el.duration) && actual.el.duration > 1)
+                 ? actual.el.duration : segundos;
+      reloj = setTimeout(function () { mostrar(i + 1); }, dura * 1000);
+    }
+
+    /* ---------- Los botoncitos redondos ---------- */
+    function pintarPuntos() {
+      if (!fila) return;
+      var v = vivas();
+      if (v.length < 2) { fila.innerHTML = ""; fila.hidden = true; return; }
+      fila.hidden = false;
+      fila.innerHTML = v.map(function (l, k) {
+        return '<button type="button" class="portada-punto" data-lamina="' + k +
+               '" aria-label="Imagen ' + (k + 1) + ' de ' + v.length + '"></button>';
+      }).join("");
+      fila.querySelectorAll("[data-lamina]").forEach(function (b) {
+        b.addEventListener("click", function () { mostrar(Number(b.dataset.lamina)); });
+      });
+      pintarSeleccion();
+    }
+
+    function pintarSeleccion() {
+      if (!fila) return;
+      fila.querySelectorAll("[data-lamina]").forEach(function (b, k) {
+        if (k === i) b.setAttribute("aria-current", "true");
+        else b.removeAttribute("aria-current");
+      });
+    }
+
+    /* ---------- El video es una lámina más ----------
+       Entra a la cola recién cuando puede correr de verdad. Si no carga
+       (datos, celular viejo), simplemente nunca entra y nadie se entera. */
+    function prepararVideo() {
+      if (videoPedido) return;
+      videoPedido = true;
+      if (!cfg.bannerVideo || quieto) return;
+
+      video = document.createElement("video");
+      video.className = "portada-lamina portada-video";
+      video.preload = "auto";          // antes del src: después ya no le hace caso
+      video.src = cfg.bannerVideo;
       video.loop = true;
       video.playsInline = true;
-      video.muted = true;            // sin esto, el navegador no lo deja arrancar
+      video.muted = true;              // sin esto, el navegador no lo deja arrancar
       video.setAttribute("muted", "");
       video.setAttribute("aria-hidden", "true");
       video.tabIndex = -1;
-      if (foto) video.poster = foto.getAttribute("src");
 
-      // si no carga, que no quede un hueco negro encima de la foto
-      video.addEventListener("error", function () { video.remove(); });
+      video.addEventListener("error", soltarVideo);
+      video.addEventListener("canplay", function () {
+        if (laminas.some(function (l) { return l.video; })) return;
+        laminas.push({ el: video, sola: false, video: true });
+        pintarPuntos();
+        programar();                   // por si había una sola lámina y no había reloj
+      });
 
-      // Aparece recién cuando ya está corriendo, encima de la foto.
-      // Ojo: el aviso "playing" llegaba con varios segundos de atraso en la
-      // web publicada. El reloj del video no miente: apenas avanza, está
-      // andando de verdad.
-      function yaAnda() {
-        if (video.currentTime <= 0) return;
-        video.classList.add("corriendo");
-        video.removeEventListener("timeupdate", yaAnda);
-      }
-      video.addEventListener("timeupdate", yaAnda);
-      video.addEventListener("playing", yaAnda);
-
-      fondo.insertBefore(video, fondo.firstChild);
-      video.load();               // que empiece a bajar ya, sin esperar el play
-
-      var cuanto = (espera - alistar) * 1000;
-      if (cuanto <= 0) darPlay();
-      else setTimeout(darPlay, cuanto);
-
-      function darPlay() {
-        var promesa = video.play();
-        if (promesa && promesa.catch) promesa.catch(function () { video.remove(); });
-      }
+      cola.appendChild(video);
+      video.load();
     }
+
+    function soltarVideo() {
+      laminas = laminas.filter(function (l) { return !l.video; });
+      if (video) video.remove();
+      video = null;
+      pintarPuntos();
+      mostrar(i);
+    }
+
+    pintarPuntos();
+    mostrar(0);
   }
 
   if (document.readyState === "loading") {

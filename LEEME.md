@@ -304,6 +304,18 @@ día necesitas sumar a alguien, créalo tú en Authentication → Users → Add 
 
 - **Las fotos.** Es lo que más cambia el resultado. Doble clic a
   **PONER-FOTOS.bat** y el resto va solo. Detalle en `fotos/LEEME.txt`.
+  Mientras falte una foto, el cliente ve un hueco liso con trama de tela,
+  sin textos. **Para ver qué fotos faltan y con qué nombre van**, abre la
+  web con `?revisar` al final:
+  `https://albertoayquipar-a11y.github.io/multiaiki-web/?revisar`
+
+### La vista previa al compartir el enlace
+
+Cuando alguien pasa la web por WhatsApp o Facebook, sale
+`fotos/compartir.jpg` (1200×630, la foto del banner con el logo). Está
+hecha a mano y no la toca PONER-FOTOS.bat. El día que se use
+multiaiki.com, hay que cambiar la dirección en las líneas `og:url` y
+`og:image` de `index.html`: WhatsApp necesita la dirección completa.
 - **Confirmar los datos de los 12 productos** (medidas y colores).
 - **El horario** está puesto como suposición: Lun-Sáb 8:00 a. m. a 7:00 p. m.
 - **El formulario de datos** hoy abre WhatsApp con los datos ya escritos, porque
