@@ -61,12 +61,15 @@ window.CONTACTO = (function () {
     ventana.querySelectorAll("[data-wasap]").forEach(function (a) { a.dataset.wasap = mensaje; });
     window.WEB.armarEnlaces(ventana);
 
+    // Una familia entera (por ejemplo "Espumas") no tiene código.
     sobre.textContent = producto
-      ? "Sobre: " + producto.nombre + " · " + producto.codigo
+      ? "Sobre: " + producto.nombre + (producto.codigo ? " · " + producto.codigo : "")
       : "";
     sobre.hidden = !producto;
 
-    $("f-producto").value = producto ? producto.nombre + " (" + producto.codigo + ")" : "";
+    $("f-producto").value = producto
+      ? producto.nombre + (producto.codigo ? " (" + producto.codigo + ")" : "")
+      : "";
 
     verForma(!!directoADatos);
     ventana.hidden = false;

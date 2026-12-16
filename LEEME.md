@@ -59,8 +59,17 @@ Hay **dos listas** en ese archivo:
 
 - `PRODUCTOS_REALES` — material de verdad, con fotos del rollo. Hoy: **Pranna**,
   con sus 12 colores.
-- `PRODUCTOS_DEMO` — los 12 de relleno. Su ficha avisa "datos de demostración".
-  Se borran el día que ya no hagan falta.
+- `PRODUCTOS_DEMO` — los 12 de relleno. **Hoy NO se muestran** en la web:
+  arriba del archivo dice `window.MOSTRAR_DEMO = false;`. Se guardan como
+  molde para cargar los productos de verdad (se copia un bloque a
+  `PRODUCTOS_REALES` y se le ponen los datos reales). Con `true` vuelven a
+  salir, con el aviso "datos de demostración" en su ficha.
+
+Mientras una familia (espumas, telas) no tenga nada en `PRODUCTOS_REALES`,
+la web no muestra una lista vacía: su tarjeta de categoría dice
+"Pregúntanos qué hay" y abre el WhatsApp con la pregunta escrita, su filtro
+no aparece, y al final del catálogo una tarjeta invita a preguntar por lo
+que todavía no está en la web.
 
 **Un producto con muchos colores** (como Pranna) no lleva los colores escritos
 aquí: lleva `carpetaColores: "pranna"`. Los colores salen SOLOS de la carpeta

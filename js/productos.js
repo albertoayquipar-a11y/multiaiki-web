@@ -33,6 +33,13 @@
      destacado     true para que salga primero
    =========================================================== */
 
+/* ¿Se muestran los productos de demostración en la web?
+     false = NO (así está hoy): el catálogo muestra solo lo real.
+     true  = sí, con el aviso de "datos de demostración" en su ficha.
+   La lista PRODUCTOS_DEMO de abajo se guarda igual, para usarla de
+   molde cuando se carguen los datos de verdad. */
+window.MOSTRAR_DEMO = false;
+
 window.FAMILIAS = [
   { id: "espumas", nombre: "Espumas",             descripcion: "Planchas y retazos para asientos, respaldares y cojines." },
   { id: "telas",   nombre: "Telas para tapicería", descripcion: "Telas para forrar y tapizar, por metro o en rollo completo." },
@@ -268,7 +275,7 @@ function marcarPorEncargo(lista, mapa) {
 
 window.traerProductos = async function () {
   var lista = pegarColoresDeLaCarpeta(
-    window.PRODUCTOS_REALES.concat(window.PRODUCTOS_DEMO)
+    window.PRODUCTOS_REALES.concat(window.MOSTRAR_DEMO ? window.PRODUCTOS_DEMO : [])
   );
   return marcarPorEncargo(lista, await traerPorEncargo());
 };

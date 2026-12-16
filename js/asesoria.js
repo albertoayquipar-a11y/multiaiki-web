@@ -262,11 +262,16 @@ window.ASESOR = (function () {
 
     var fichas = parte.recomienda.map(function (r) {
       var fam = familia(r.familia);
+      // Si esa familia todavía no tiene nada en la web, el botón no
+      // promete una lista: abre el contacto con la pregunta escrita.
+      var hay = !(window.CATALOGO && window.CATALOGO.cuantosEn) ||
+                window.CATALOGO.cuantosEn(r.familia) > 0;
       return '<li class="asesor-ficha">' +
                '<div class="asesor-ficha-cabeza">' +
                  '<strong>' + escapar(fam.nombre) + '</strong>' +
                  '<button type="button" class="asesor-ver" data-familia="' +
-                   escapar(r.familia) + '">Ver los que tenemos</button>' +
+                   escapar(r.familia) + '">' +
+                   (hay ? "Ver los que tenemos" : "Preguntar qué hay") + '</button>' +
                '</div>' +
                '<p>' + escapar(r.porque) + '</p>' +
              '</li>';

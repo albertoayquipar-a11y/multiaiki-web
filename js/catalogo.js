@@ -46,7 +46,11 @@
     rejaCat.innerHTML = "";
 
     familias.forEach(function (f) {
-      var cuantos = productos.filter(function (p) { return p.familia === f.id; }).length;
+      var cuantos = cuantosEn(f.id);
+      // Una familia sin productos cargados todavía no lleva a una lista
+      // vacía: abre el contacto con la pregunta ya escrita.
+      var etiquetaCuantos = cuantos === 0 ? "Pregúntanos qué hay"
+                          : cuantos + (cuantos === 1 ? " material" : " materiales");
 
       var b = document.createElement("button");
       b.className = "tarjeta-categoria";
@@ -58,10 +62,11 @@
         '<span class="cuerpo">' +
           '<strong>' + f.nombre + '</strong>' +
           '<small>' + f.descripcion + '</small>' +
-          '<span class="cuantos">' + cuantos + ' materiales</span>' +
+          '<span class="cuantos">' + etiquetaCuantos + '</span>' +
         '</span>';
 
       b.addEventListener("click", function () {
+        if (cuantos === 0) { preguntarPorFamilia(f); return; }
         filtro = f.id;
         texto = "";
         buscadores.forEach(function (i) { i.value = ""; });
@@ -81,7 +86,11 @@
     if (!cajaFiltros) return;
     cajaFiltros.innerHTML = "";
 
-    var lista = [{ id: "todas", nombre: "Todas" }].concat(familias);
+    // Solo las familias que tienen algo cargado: un filtro que lleva a
+    // una lista vacía no le sirve a nadie.
+    var lista = [{ id: "todas", nombre: "Todas" }].concat(
+      familias.filter(function (f) { return cuantosEn(f.id) > 0; })
+    );
     lista.forEach(function (f) {
       var b = document.createElement("button");
       b.className = "filtro" + (filtro === f.id ? " activo" : "");
@@ -213,6 +222,49 @@
     return f ? f.nombre : id;
   }
 
+  function cuantosEn(id) {
+    return productos.filter(function (p) { return p.familia === id; }).length;
+  }
+
+  function preguntarPorFamilia(f) {
+    window.CONTACTO.abrir({
+      nombre: f.nombre,
+      mensajeWasap: "Hola, los vi en su página web. Quisiera saber qué " +
+                    f.nombre.toLowerCase() + " tienen."
+    });
+  }
+
+  /* La tarjeta del final: el catálogo en línea todavía no tiene todo
+     lo que hay en tienda, y se dice de frente. Nombra solas las familias
+     que aún no tienen nada cargado. */
+  function tarjetaPreguntar() {
+    var faltan = familias.filter(function (f) { return cuantosEn(f.id) === 0; })
+                         .map(function (f) { return f.nombre.toLowerCase(); });
+    var art = document.createElement("article");
+    art.className = "tarjeta-producto tarjeta-preguntar";
+    art.innerHTML =
+      '<div class="cuerpo">' +
+        '<h3>¿Buscas otro material?</h3>' +
+        '<p class="resumen">' +
+          (faltan.length
+            ? "En tienda también tenemos " + unirConY(faltan) + ". Todavía no están en la web: "
+            : "En tienda hay más de lo que está en la web. ") +
+          "pregúntanos y te decimos qué hay, en qué colores y a cuánto." +
+        '</p>' +
+        '<div class="acciones">' +
+          '<button class="boton boton-rojo" data-preguntar>Preguntar por WhatsApp</button>' +
+        '</div>' +
+      '</div>';
+    art.querySelector("[data-preguntar]").addEventListener("click", function () {
+      window.CONTACTO.abrir(null);
+    });
+    return art;
+  }
+
+  function unirConY(xs) {
+    return xs.length < 2 ? xs.join("") : xs.slice(0, -1).join(", ") + " y " + xs[xs.length - 1];
+  }
+
   /* ---------- Dibujar la lista ---------- */
   function dibujar() {
     var palabras = sinTildes(texto).split(/\s+/).filter(Boolean);
@@ -232,6 +284,7 @@
 
     rejaProd.innerHTML = "";
     lista.forEach(function (p) { rejaProd.appendChild(tarjeta(p)); });
+    if (filtro === "todas" && !palabras.length) rejaProd.appendChild(tarjetaPreguntar());
 
     vacio.hidden = lista.length !== 0;
     conteo.textContent = lista.length === 0
@@ -626,7 +679,12 @@
      "Ver los cueros que tenemos": deja el catálogo filtrado por esa
      familia, con el buscador limpio, y baja hasta ahí. */
   window.CATALOGO = {
+    cuantosEn: function (id) { return cuantosEn(id); },
     verFamilia: function (id) {
+      if (cuantosEn(id) === 0) {
+        var f = familias.find(function (x) { return x.id === id; });
+        if (f) { preguntarPorFamilia(f); return; }
+      }
       filtro = id;
       texto  = "";
       buscadores.forEach(function (i) { i.value = ""; });
